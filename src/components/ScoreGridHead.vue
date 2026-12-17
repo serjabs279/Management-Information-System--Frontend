@@ -32,19 +32,29 @@ function buildEmptyGroupLabel(columnGroup) {
         <th
           v-if="columnGroup.activities.length > 0"
           scope="colgroup"
-          :colspan="columnGroup.activities.length"
+          :colspan="columnGroup.activities.length + columnGroup.summaryColumns.length"
           :class="[HEADER_CELL_CLASS, 'border-l border-line text-center']"
         >
           {{ buildGroupLabel(columnGroup) }}
         </th>
-        <th
-          v-else
-          scope="col"
-          rowspan="2"
-          :class="[HEADER_CELL_CLASS, 'border-l border-line text-center font-normal normal-case']"
-        >
-          {{ buildEmptyGroupLabel(columnGroup) }}
-        </th>
+        <template v-else>
+          <th
+            scope="col"
+            rowspan="2"
+            :class="[HEADER_CELL_CLASS, 'border-l border-line text-center font-normal normal-case']"
+          >
+            {{ buildEmptyGroupLabel(columnGroup) }}
+          </th>
+          <th
+            v-for="summaryColumn in columnGroup.summaryColumns"
+            :key="summaryColumn.key"
+            scope="col"
+            rowspan="2"
+            :class="[HEADER_CELL_CLASS, 'border-l border-line text-right font-normal normal-case']"
+          >
+            {{ summaryColumn.label }}
+          </th>
+        </template>
       </template>
       <th
         v-for="gradeColumn in gradeColumns"
@@ -87,6 +97,14 @@ function buildEmptyGroupLabel(columnGroup) {
               <Trash2 :size="14" aria-hidden="true" />
             </button>
           </span>
+        </th>
+        <th
+          v-for="summaryColumn in columnGroup.activities.length > 0 ? columnGroup.summaryColumns : []"
+          :key="summaryColumn.key"
+          scope="col"
+          :class="[HEADER_CELL_CLASS, 'border-l border-line text-right normal-case']"
+        >
+          {{ summaryColumn.label }}
         </th>
       </template>
     </tr>

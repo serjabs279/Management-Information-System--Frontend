@@ -2,6 +2,7 @@ import {
   BANK_ACCOUNT_KEY,
   buildSensitivePayload,
   findSensitiveFieldError,
+  stripIdSeparators,
 } from '@/utils/governmentIdForm.js'
 import {
   CIVIL_STATUS_OPTIONS,
@@ -264,6 +265,10 @@ function findPayErrors(formValues) {
   return payErrors
 }
 
+export function findHrEmployeePayErrors(formValues) {
+  return findPayErrors(formValues)
+}
+
 export function findHrEmployeeFormErrors(formValues, todayIso) {
   return {
     ...findPersonalErrors(formValues, todayIso),
@@ -308,6 +313,13 @@ function buildPayPayload(formValues) {
     payment_method: toTextOrNull(formValues.payment_method),
     bank_name: toTextOrNull(formValues.bank_name),
   }
+}
+
+export function buildHrEmployeePayPayload(formValues) {
+  const payPayload = buildPayPayload(formValues)
+  const typedBankAccount = toText(formValues[BANK_ACCOUNT_KEY])
+  if (typedBankAccount === '') return payPayload
+  return { ...payPayload, [BANK_ACCOUNT_KEY]: stripIdSeparators(typedBankAccount) }
 }
 
 export function buildHrEmployeePayload(formValues, isCreating) {

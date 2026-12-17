@@ -1,5 +1,5 @@
 <script setup>
-const QUARTER_LABEL = 'Quarter'
+const QUARTER_LABEL = 'Grading period'
 const QUARTER_SELECT_ID = 'class-record-quarter'
 const SELECT_CLASS =
   'rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'

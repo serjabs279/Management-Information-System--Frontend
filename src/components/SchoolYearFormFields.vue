@@ -1,12 +1,17 @@
 <script setup>
 import { computed } from 'vue'
 import { TERM_TYPE_OPTIONS } from '@/utils/termDisplay.js'
+import { TRANSMUTATION_OPTIONS } from '@/utils/transmutationDisplay.js'
 
 const NAME_FIELD = 'name'
 const START_DATE_FIELD = 'start_date'
 const END_DATE_FIELD = 'end_date'
 const DESCRIPTION_FIELD = 'description'
 const TERM_TYPE_FIELD = 'term_type'
+const TRANSMUTATION_FIELD = 'transmutation_policy'
+const TRANSMUTATION_LABEL = 'Transmutation'
+const TRANSMUTATION_HINT = 'Used by every class and report card in this school year.'
+const TRANSMUTATION_HINT_ID = 'school-year-transmutation_policy-hint'
 const TERM_TYPE_LABEL = 'Term type'
 const TERM_TYPE_LOCKED_HINT = 'Locked: this school year already has terms.'
 const TERM_TYPE_HINT_ID = 'school-year-term_type-hint'
@@ -125,6 +130,32 @@ const termTypeDescribedBy = computed(() => {
       </p>
       <p v-if="getFieldError(TERM_TYPE_FIELD)" :id="getErrorId(TERM_TYPE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TERM_TYPE_FIELD) }}
+      </p>
+    </div>
+    <div>
+      <label :for="getFieldId(TRANSMUTATION_FIELD)" class="mb-1 block text-sm font-semibold text-ink">
+        {{ TRANSMUTATION_LABEL }}
+      </label>
+      <select
+        :id="getFieldId(TRANSMUTATION_FIELD)"
+        :value="modelValue[TRANSMUTATION_FIELD]"
+        :class="INPUT_CLASS"
+        :disabled="isDisabled"
+        :aria-invalid="Boolean(getFieldError(TRANSMUTATION_FIELD))"
+        :aria-describedby="getDescribedBy(TRANSMUTATION_FIELD) || TRANSMUTATION_HINT_ID"
+        @change="updateField(TRANSMUTATION_FIELD, $event.target.value)"
+      >
+        <option
+          v-for="transmutationOption in TRANSMUTATION_OPTIONS"
+          :key="transmutationOption.value"
+          :value="transmutationOption.value"
+        >
+          {{ transmutationOption.label }}
+        </option>
+      </select>
+      <p :id="TRANSMUTATION_HINT_ID" class="mt-1 text-xs text-ink-muted">{{ TRANSMUTATION_HINT }}</p>
+      <p v-if="getFieldError(TRANSMUTATION_FIELD)" :id="getErrorId(TRANSMUTATION_FIELD)" class="mt-1 text-xs text-danger">
+        {{ getFieldError(TRANSMUTATION_FIELD) }}
       </p>
     </div>
     <div>

@@ -51,6 +51,18 @@ describe('transmuteInitialGrade on the shared fixture', () => {
   })
 })
 
+describe('transmuteInitialGrade on the three DepEd tables', () => {
+  it('(14b) maps the same initial grade with each policy', () => {
+    expect(transmuteInitialGrade(9000, 'prior_2026')).toBe(93)
+    expect(transmuteInitialGrade(9000, 'matatag_2026')).toBe(91)
+    expect(transmuteInitialGrade(9000, 'none')).toBe(90)
+    expect(transmuteInitialGrade(7400, 'prior_2026')).toBe(83)
+    expect(transmuteInitialGrade(7400, 'matatag_2026')).toBe(78)
+    expect(transmuteInitialGrade(7460, 'none')).toBe(75)
+    expect(transmuteInitialGrade(0, 'prior_2026')).toBe(60)
+  })
+})
+
 describe('sumComponentTotals', () => {
   it('(15) counts blank and missing scores as 0 and still adds the highest total', () => {
     const activities = [

@@ -14,7 +14,7 @@ const FORM_ID = 'employee-rate-change-form'
 const MODAL_TITLE = 'Change rate'
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
-const PAY_BASIS_HINT = 'Edit the employee and set it under Pay.'
+const PAY_BASIS_HINT = 'Set the pay basis in Payroll engine > Employee pay.'
 const NOT_SET_LABEL = 'Not set'
 
 const LOAD_FAILED_MESSAGE = 'Could not load the rate history.'

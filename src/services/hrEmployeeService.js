@@ -4,6 +4,7 @@ const HR_EMPLOYEES_PATH = '/hr/employees'
 const LINKABLE_USERS_PATH = '/hr/linkable-users'
 const USER_SEGMENT = '/user'
 const SEPARATE_SEGMENT = '/separate'
+const PAY_DETAILS_SEGMENT = '/pay-details'
 const REVEAL_SEGMENT = '/reveal'
 const AUDIT_LOGS_SEGMENT = '/audit-logs'
 const INVALID_EMPLOYEE_ID_MESSAGE = 'A valid employee id is required.'
@@ -50,6 +51,11 @@ export async function createHrEmployee(employeePayload) {
 
 export async function updateHrEmployee(employeeId, employeePayload) {
   const response = await http.put(buildEmployeePath(employeeId), employeePayload)
+  return response.data
+}
+
+export async function updateHrEmployeePayDetails(employeeId, payPayload) {
+  const response = await http.put(buildEmployeePath(employeeId) + PAY_DETAILS_SEGMENT, payPayload)
   return response.data
 }
 

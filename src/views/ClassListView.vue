@@ -2,15 +2,16 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import { NotebookPen, Printer } from '@lucide/vue'
+import { Download, NotebookPen, Printer } from '@lucide/vue'
 import ClassListHeader from '@/components/ClassListHeader.vue'
 import RosterTable from '@/components/RosterTable.vue'
-import { fetchClassRoster } from '@/services/classListService.js'
+import { fetchClassRoster, fetchClassRosterExport } from '@/services/classListService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { CLASS_RECORD_ROUTE_NAME, MY_CLASSES_ROUTE_NAME } from '@/routeNames.js'
 import { buildClassHeaderItems, buildScheduleSummaryLines, buildSubjectText } from '@/utils/classListDisplay.js'
 import { buildClassPrintHeaderItems } from '@/utils/classListPrint.js'
 import { buildRosterColumns, buildRosterGroups, hasGuardianFields } from '@/utils/rosterDisplay.js'
+import { downloadBlobFile, readBlobErrorMessage, readFileNameFromDisposition } from '@/utils/fileDownload.js'
 import { toRecordId } from '@/utils/sectionForm.js'
 import SheetHeaderSkeleton from '@/components/SheetHeaderSkeleton.vue'
 import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
@@ -27,6 +28,9 @@ const NOT_FOUND_TEXT = 'This class does not exist.'
 const FORBIDDEN_TEXT = 'You cannot open this class list.'
 const EMPTY_ROSTER_TEXT = 'No students in this class yet.'
 const LOAD_FAILED_MESSAGE = 'Could not load the class list.'
+const EXPORT_FAILED_MESSAGE = 'Could not export the roster.'
+const TSEK_ROSTER_LABEL = 'TSEK roster'
+const ROSTER_TEXT_LABEL = 'Roster text'
 const SECONDARY_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const BACK_LINK_CLASS =
@@ -40,6 +44,7 @@ const rosterGroups = ref({ listedRows: [], leftRows: [] })
 const isRosterLoading = ref(false)
 const isNotFound = ref(false)
 const isForbidden = ref(false)
+const isExporting = ref(false)
 let rosterRequestId = 0
 
 const classId = computed(() => toRecordId(route.params.classId))
@@ -95,6 +100,26 @@ function printClassList() {
   window.print()
 }
 
+async function exportRoster(format) {
+  if (isExporting.value) return
+  isExporting.value = true
+  try {
+    const exportResponse = await fetchClassRosterExport(classId.value, { format })
+    const fallbackName = `Roster-${classId.value}.${format === 'text' ? 'txt' : 'json'}`
+    const fileName = readFileNameFromDisposition(exportResponse.contentDisposition, fallbackName)
+    downloadBlobFile(fileName, exportResponse.blob)
+  } catch (error) {
+    const status = error.response?.status
+    if (status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN) {
+      toastRequestError(error, EXPORT_FAILED_MESSAGE)
+    } else {
+      toast.error(await readBlobErrorMessage(error, EXPORT_FAILED_MESSAGE))
+    }
+  } finally {
+    isExporting.value = false
+  }
+}
+
 watch(classId, loadRoster, { immediate: true })
 </script>
 
@@ -130,6 +155,14 @@ watch(classId, loadRoster, { immediate: true })
           <NotebookPen :size="16" aria-hidden="true" />
           {{ CLASS_RECORD_LABEL }}
         </RouterLink>
+        <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isExporting" @click="exportRoster('json')">
+          <Download :size="16" aria-hidden="true" />
+          {{ TSEK_ROSTER_LABEL }}
+        </button>
+        <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isExporting" @click="exportRoster('text')">
+          <Download :size="16" aria-hidden="true" />
+          {{ ROSTER_TEXT_LABEL }}
+        </button>
         <button type="button" :class="SECONDARY_BUTTON_CLASS" @click="printClassList">
           <Printer :size="16" aria-hidden="true" />
           Print

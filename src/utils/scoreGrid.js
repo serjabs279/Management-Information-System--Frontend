@@ -31,6 +31,14 @@ export function findScoreError(scoreText, highestScore) {
   return ''
 }
 
+export function isScoreAboveHighest(scoreText, highestScore) {
+  const trimmedText = String(scoreText ?? '').trim()
+  if (!NUMBER_PATTERN.test(trimmedText)) return false
+  const scoreTenths = toTenths(trimmedText)
+  if (scoreTenths === null) return false
+  return scoreTenths > highestScore * TENTHS_PER_POINT
+}
+
 function listActivities(classRecord) {
   return Array.isArray(classRecord?.activities) ? classRecord.activities : []
 }

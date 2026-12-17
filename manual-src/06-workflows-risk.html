@@ -1,0 +1,490 @@
+<div class="part">
+<h1>Part 9 &mdash; A day in the life</h1>
+<p class="lead">Four short stories. Each one shows the order of the clicks in a real situation.</p>
+
+<h2>9.1 The registrar on enrollment day</h2>
+<p><b>07:40.</b> The registrar logs in and checks the badge: school year 2026&ndash;2027, first trimester. Correct.</p>
+<p><b>07:45.</b> A parent arrives with a Grade 7 child and a birth certificate.</p>
+<ol>
+  <li><b>People &rarr; Students &rarr; Add student.</b> Type the name and details. Save.</li>
+  <li>Open the student's <b>Requirements</b>. Mark the birth certificate as submitted and upload the scan.</li>
+  <li><b>People &rarr; Enrollment &rarr; Enroll student.</b> Search the name, pick section "Grade 7 &ndash; Rizal", save.</li>
+  <li>The system accepts the enrollment, so there is no hold from an earlier year.</li>
+  <li>The parent asks about the bill. The registrar opens <b>Billing &rarr; Assessments</b> and sees no bill yet. She explains that the billing office assesses after enrollment, and writes the queue number.</li>
+</ol>
+<p><b>09:10.</b> A student without a card. The registrar opens <b>RFID Cards</b>, clicks <b>Start scanning</b>, taps the new card, picks the student, saves. The student can now tap at the gate.</p>
+<p><b>11:30.</b> Three families have no birth certificate. She opens <b>Missing requirements</b>, filters Grade 7 and the requirement type, prints the list, and gives it to the office assistant for calls.</p>
+<p><b>16:50.</b> She logs out, not just closes the window.</p>
+
+<h2>9.2 The cashier at the counter</h2>
+<p><b>08:00.</b> The cashier logs in and opens <b>Billing &rarr; Payments</b>.</p>
+<p><b>08:05.</b> A parent pays 8,000 pesos in cash for a Grade 9 student.</p>
+<ol>
+  <li><b>Record payment.</b> Search the student, choose the current bill.</li>
+  <li>Amount 8,000. Method cash. Save.</li>
+  <li>The system gives <code>AR-000001</code>. She prints the receipt and gives it to the parent.</li>
+</ol>
+<p><b>10:20.</b> A check payment. She types the check number as the reference. The system refuses a blank reference, so she cannot forget.</p>
+<p><b>14:00.</b> She sees that the 8,000 was entered on the wrong student.</p>
+<ol>
+  <li>Find the payment, click <b>Void</b>, type "wrong student", confirm.</li>
+  <li>Record the payment again on the correct student.</li>
+  <li>Both actions carry her name and the time.</li>
+</ol>
+<p><b>17:00.</b> <b>Day-end.</b> The expected cash is 23,500. She counts the drawer: 23,000. Short by 500. She recounts, finds a 500 note under the tray, updates the denomination counts. The difference is zero. She submits.</p>
+<p><b>17:05.</b> A parent arrives to pay. The system refuses the payment because the day is closed. She explains, and the payment is dated the next day, or the accountant reopens the day.</p>
+
+<h2>9.3 The teacher at the end of a quarter</h2>
+<p><b>Monday.</b> The teacher opens <b>My classes</b>, then the class record for Mathematics 7, quarter 2.</p>
+<ol>
+  <li>Under written work she adds "Quiz 3", highest score 30.</li>
+  <li>She types the 42 scores and saves. One score is 31, and the system refuses it. She fixes it to 13, a typo, and saves again.</li>
+  <li>Under performance task she adds "Group project", highest score 50, and enters the scores.</li>
+  <li>Under quarterly assessment she adds "Quarterly exam", highest score 60. The system allows only one exam.</li>
+</ol>
+<p><b>Friday.</b> She checks the computed quarterly grades, finds one blank cell for an absent student, and decides to leave it blank with a note in her own record. She clicks <b>Submit quarter</b>.</p>
+<p><b>Next week.</b> A score was encoded as 15 instead of 51. She asks the registrar to reopen quarter 2 with the reason "wrong score, student 24". The registrar reopens, the teacher corrects, she submits again. The reopen and both submits are in the history.</p>
+
+<h2>9.4 The accountant at month-end</h2>
+<ol>
+  <li><b>Accounting &rarr; Unposted events.</b> Two events are waiting because the "miscellaneous income" account was not mapped. She sets the mapping on <b>Posting settings</b>, then posts the pending events.</li>
+  <li><b>Closeouts.</b> She verifies the four cashier closeouts of the month. One is short by 120 pesos with a remark; she notes it for the school head.</li>
+  <li><b>Deposits.</b> She creates two deposits, ticks the verified closeouts, types the slip references, and saves.</li>
+  <li><b>Trial balance.</b> Balanced. She prints it.</li>
+  <li><b>Income statement</b> for the month, and <b>Balance sheet</b> as of month-end. She prints both.</li>
+  <li><b>AR aging.</b> The tie-out difference is zero. She exports the over-90 list for follow-up.</li>
+  <li><b>Periods.</b> She closes the month.</li>
+</ol>
+<p>Total time: about one hour. The signed printouts go into the month's folder.</p>
+</div>
+
+<div class="part">
+<h1>Part 10 &mdash; When something goes wrong</h1>
+
+<h2>10.1 Error messages and messages you may see</h2>
+<table>
+  <tr><th style="width:52mm">What you see</th><th>What it means</th><th>What to do</th></tr>
+  <tr><td>You are sent back to the login screen</td><td>Your session was cleared, or the account was deactivated.</td><td>Log in again. If it repeats, ask the admin to check your account.</td></tr>
+  <tr><td>"This action is unauthorized" or a red 403 message</td><td>Your role is not allowed to do this.</td><td>Ask the person with the right role. Do not ask for a new role unless your job really needs it.</td></tr>
+  <tr><td>"The given data was invalid" with red text under fields</td><td>The form has a problem. The text under the field says which.</td><td>Read that text, fix the field, save again. Nothing was saved.</td></tr>
+  <tr><td>An amount is refused on a payment</td><td>The amount is more than the remaining balance.</td><td>Check the ledger. Take the correct amount, or overpayment must be handled another way.</td></tr>
+  <tr><td>A payment has no reference number error</td><td>The method is not cash, so a reference is required.</td><td>Type the check number, transfer reference or OR number.</td></tr>
+  <tr><td>"The student is on hold; settle the previous balance"</td><td>An earlier school year is unpaid.</td><td>Record a promissory note, or collect the old balance, then enroll again.</td></tr>
+  <tr><td>The quarter is locked</td><td>It was already submitted.</td><td>Ask the registrar to reopen it with a reason.</td></tr>
+  <tr><td>The class or room is already booked</td><td>The teacher, room or section has another class at that time.</td><td>Change the time, the teacher or the room. The message names the clash.</td></tr>
+  <tr><td>The business day is closed</td><td>Your closeout for that day was submitted.</td><td>Ask the accountant to reopen the day, or use the next business date.</td></tr>
+  <tr><td>An account, subject, section or plan cannot be deleted</td><td>It is already used in a record.</td><td>Deactivate it instead. History needs it.</td></tr>
+  <tr><td>A voucher cannot be approved</td><td>You are the person who prepared it, or you are not an admin.</td><td>Ask another admin to approve.</td></tr>
+  <tr><td>The report card has no grades</td><td>The class record for that quarter was not submitted.</td><td>Ask the teacher to submit the quarter.</td></tr>
+  <tr><td>"No school year is active"</td><td>The active year was switched off, or none was set.</td><td>The admin sets an active year.</td></tr>
+  <tr><td>"Student not found" at the gate</td><td>The card UID is not linked to a student.</td><td>Assign the card on the RFID Cards page.</td></tr>
+  <tr><td>The page looks empty</td><td>A filter is hiding rows, or the active year is wrong.</td><td>Clear the filters. Check the school year badge.</td></tr>
+  <tr><td>The screen will not save and nothing is red</td><td>Likely a lost network connection.</td><td>Do not click twice. Refresh, check whether the record exists, then retry once.</td></tr>
+</table>
+
+<h2>10.2 The ten questions new users ask</h2>
+<h3>1. I forgot my password. What now?</h3>
+<p>Ask the admin. There is no self-service reset. The admin sets a temporary password on <b>User accounts</b>.</p>
+
+<h3>2. Why can I not see the Billing menu?</h3>
+<p>Your role does not include it. A teacher and an HR officer never see billing.</p>
+
+<h3>3. Can I delete a wrong payment?</h3>
+<p>No. Void it with a reason. The record stays, marked cancelled, because the cash history must be complete.</p>
+
+<h3>4. Why does the student not appear in the assessment list?</h3>
+<p>Only enrolled students with no current bill appear. Check the enrollment first, then the school year filter.</p>
+
+<h3>5. Why is the attendance list missing a student?</h3>
+<p>The student did not tap, has no card, or the card is linked to another student. Check the card, then use the manual process your school agreed on.</p>
+
+<h3>6. Can I fix a wrong attendance time?</h3>
+<p>Not from the screen. The system records taps, and there is no edit button. Use the school's paper exception log and tell the admin, because this is a known gap (risk R20).</p>
+
+<h3>7. Why did a discount not change the bill?</h3>
+<p>The bill is a frozen snapshot. Add the discount, confirm the re-assessment, and print the new statement.</p>
+
+<h3>8. Why can the cashier not record a payment after 5 p.m.?</h3>
+<p>The cashier closed the day. The day is locked until the accountant reopens it.</p>
+
+<h3>9. Can two people use the same login?</h3>
+<p>They can, but do not. Every record names the account, so a shared login makes the record useless as proof.</p>
+
+<h3>10. Is my work saved if my laptop dies?</h3>
+<p>Yes, once the screen says it saved. Nothing is stored only in the browser. But the server itself needs a backup plan, which is risk R3 in the next part.</p>
+</div>
+
+<div class="part">
+<h1>Part 11 &mdash; Risk report</h1>
+<p class="lead">This part lists what can go wrong with the system, in plain words, with the fix for each item. It is written for school managers, not for programmers.</p>
+
+<div class="box info">
+  <span class="label">What this report is based on</span>
+  <p>This review read the source code of the website and the server, the route and role rules, the login and password code, the session settings, the database rules, and the automated test suite. It did <b>not</b> include a live penetration test, a review of the real server configuration, a review of the school's written policies, or a review of the mobile app code. A production server can be better or worse than the example settings in the code.</p>
+</div>
+
+<h2>11.1 How to read the risk report</h2>
+<p>Each risk has four labels:</p>
+<table>
+  <tr><th style="width:30mm">Label</th><th>Meaning</th></tr>
+  <tr><td><b>What it is</b></td><td>The weak point, in one sentence.</td></tr>
+  <tr><td><b>What it means</b></td><td>The same thing in everyday words, with an example.</td></tr>
+  <tr><td><b>Level</b></td><td>Critical: stop and fix now. High: fix this term. Medium: plan it. Low: keep an eye on it.</td></tr>
+  <tr><td><b>Fix</b></td><td>The practical action, and who owns it.</td></tr>
+</table>
+<p>The level combines how likely the problem is with how much damage it does. A rare problem that leaks every student record is still critical.</p>
+
+<h2>11.2 Summary table of all risks</h2>
+<table>
+  <tr><th style="width:12mm">ID</th><th>Risk</th><th style="width:22mm">Area</th><th style="width:20mm">Level</th></tr>
+  <tr><td>R1</td><td>No limit on login attempts: passwords can be guessed by a machine</td><td>Access</td><td><span class="tag sev-critical">Critical</span></td></tr>
+  <tr><td>R2</td><td>Login sessions never expire, and the key is kept in the browser</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R3</td><td>No backup and restore procedure; one server holds everything</td><td>Data safety</td><td><span class="tag sev-critical">Critical</span></td></tr>
+  <tr><td>R4</td><td>Weak example passwords and a demo account</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R5</td><td>No second factor at login</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R6</td><td>One person can hold every role; no forced separation of duties</td><td>Controls</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R7</td><td>Almost no audit trail for changes to bills, grades, setup and master data</td><td>Controls</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R8</td><td>The gate scan address is open to anyone on the network</td><td>Attendance</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R9</td><td>Error details can leak if the live server is left in debug mode</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R10</td><td>Privacy law duties are not built into the system</td><td>Privacy</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R11</td><td>RFID cards can be copied and do not prove who is holding them</td><td>Attendance</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R12</td><td>Personal data is easy to print, export and leave on a desk</td><td>Privacy</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R13</td><td>No HTTPS rule, so passwords and data can travel in clear text</td><td>Access</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R14</td><td>Weak password rules and temporary passwords shown on screen</td><td>Access</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R15</td><td>A cashier can void a payment alone; an accountant can reopen a day alone</td><td>Cash</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R16</td><td>No attendance correction process for a forgotten card</td><td>Attendance</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R17</td><td>Notifications depend on a background worker that nobody watches</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R18</td><td>E-mail sending is not set up, so mail-based alerts do not arrive</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R19</td><td>Uploaded files and the database are stored on the same server, with no off-site copy</td><td>Data safety</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R20</td><td>Fixed 07:30 late rule and no trimester grading support</td><td>Rules</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R21</td><td>No monitoring or alerting; failures are found by users</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R22</td><td>Outside services (push, real-time) receive student data</td><td>Privacy</td><td><span class="tag sev-low">Low</span></td></tr>
+  <tr><td>R23</td><td>The payroll module records inputs but does not produce payslips</td><td>Scope</td><td><span class="tag sev-low">Low</span></td></tr>
+</table>
+
+<h2>11.3 The risks in detail</h2>
+
+<div class="risk">
+<h3>R1 &mdash; No limit on login attempts <span class="tag sev-critical">Critical</span></h3>
+<table>
+  <tr><td>What it is</td><td>The login page accepts an unlimited number of attempts. Only the gate scan addresses are rate-limited, not the login.</td></tr>
+  <tr><td>What it means</td><td>A person or a simple script can try thousands of passwords on one account. Passwords must be at least 8 characters, but nothing stops <code>password1</code> or the school name plus a year. There is also no lockout after repeated failures and no record of failed attempts.</td></tr>
+  <tr><td>Example</td><td>A former employee knows the admin's e-mail. A free tool tries common passwords overnight. By morning it has the admin account, which can approve vouchers and change any record.</td></tr>
+  <tr><td>Why it matters</td><td>The admin account is the master key. Every other control in this report can be bypassed with it.</td></tr>
+  <tr><td>Fix</td><td>Add a login rate limit and a temporary lockout after about 5 failures, and log failed attempts. Until then, use long passwords of at least 12 characters with a number and a symbol, and keep the admin account for one named person only.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R2 &mdash; Sessions never expire, and the key sits in the browser <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The login token has no expiry setting, and the website keeps the token and the user record in the browser's local storage.</td></tr>
+  <tr><td>What it means</td><td>Once you log in, the browser can act as you until you press Log out. Closing the tab does not end the session. Anyone who opens that browser profile later is you. A malicious script on the page could also read the stored token.</td></tr>
+  <tr><td>Example</td><td>The cashier closes the window at 5 p.m. without logging out. The cleaning staff uses the same computer at 7 p.m., presses the browser's restore button, and the cashier's dashboard appears, logged in.</td></tr>
+  <tr><td>Why it matters</td><td>Shared office computers are normal in schools. A stolen session can record, void or approve money movements.</td></tr>
+  <tr><td>Fix</td><td>Set a token lifetime (for example 8 hours) and a shorter idle timeout on the server. Train every user to log out. Turn on the operating system's screen lock after 2 minutes. Consider a browser profile per role.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R3 &mdash; No backup and restore procedure <span class="tag sev-critical">Critical</span></h3>
+<table>
+  <tr><td>What it is</td><td>Nothing in the code takes a scheduled backup, tests a restore, or copies data to a second place. The development copy uses a single database file on one disk.</td></tr>
+  <tr><td>What it means</td><td>One failed disk, one accidental deletion, one stolen laptop or one bad update can erase the school's enrollment, billing, accounting and HR records. There is no second copy to go back to.</td></tr>
+  <tr><td>Example</td><td>The server's disk fails in June, at the peak of enrollment. The last export anyone remembers is from March. Fees, payments and grades for three months are gone, and parents have receipts the school cannot match.</td></tr>
+  <tr><td>Why it matters</td><td>This is the risk most likely to end the system's use in the school, and it is also the cheapest to fix.</td></tr>
+  <tr><td>Fix</td><td>Take a daily automatic database backup, keep 30 days, and store a copy on a different machine or in cloud storage. Once a month, restore a backup into a test copy and check that the data is complete. Write the restore steps on one page and name the person who does it. Do this before the next enrollment season.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R4 &mdash; Weak example passwords and a demo account <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example settings ship with an admin address and the password <code>123</code>, and the seed data creates a demo cashier account.</td></tr>
+  <tr><td>What it means</td><td>If the live server is set up from the example file and nobody changes it, the first password anyone would guess opens the master account. The demo cashier is a second known login.</td></tr>
+  <tr><td>Example</td><td>The system is installed in a hurry in July. The installer copies the example file, seeds the data and forgets the admin password. In August a student tries <code>admin@gmail.com</code> with <code>123</code> and gets in.</td></tr>
+  <tr><td>Why it matters</td><td>It is a complete bypass of the login screen with no skill needed.</td></tr>
+  <tr><td>Fix</td><td>At install time, set a long unique admin password and a real admin address. Delete or deactivate the demo cashier. Add a first-login forced password change for every new staff account, as the mobile app already does.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R5 &mdash; No second factor at login <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>A password is the only proof of identity. There is no code by phone, no authenticator app, no device approval.</td></tr>
+  <tr><td>What it means</td><td>If a password is guessed, seen over a shoulder, written on a note or reused from another site, the account is open. Adding a second step means a stolen password alone is not enough.</td></tr>
+  <tr><td>Example</td><td>The accountant uses the same password for the MIS and for an online shop. The shop is breached, the password appears in a list, and someone logs into the school's books.</td></tr>
+  <tr><td>Why it matters</td><td>The admin and accountant accounts can move money and change the books. They deserve the strongest login.</td></tr>
+  <tr><td>Fix</td><td>Plan a second factor for admin, accountant and HR accounts first. In the meantime, use unique passwords stored in a password manager, and never reuse a school password anywhere else.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R6 &mdash; One person can hold every role <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>An account can carry several roles at once. A small school can easily give one person admin, registrar, cashier and accountant.</td></tr>
+  <tr><td>What it means</td><td>Many good controls in this system assume two people: the cashier counts and the accountant verifies; one person prepares a voucher and another approves it. If one person holds both roles, the check becomes a formality, and an error or theft leaves no independent witness.</td></tr>
+  <tr><td>Example</td><td>The registrar is also the cashier. She enrolls a student, records the payment, voids it later, and closes the day. Nothing in the system stops her. The school discovers the gap only when a parent complains about a balance.</td></tr>
+  <tr><td>Why it matters</td><td>Separation of duties is the cheapest fraud control a school has. Combining roles removes it.</td></tr>
+  <tr><td>Fix</td><td>Write a rule: no one holds both a money role and a money-checking role. Keep the admin account for one named person, used only for approvals. Review the role list every year.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R7 &mdash; Almost no audit trail for important changes <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>Employee sensitive-field reveals and HR records have an audit log. Most other changes do not keep a before-and-after history: edits to students, fee schedules, assessments, discounts, grades after a reopen, and setup records.</td></tr>
+  <tr><td>What it means</td><td>The system records who created a record and who posted or voided money. It does not reliably record who changed a fee amount, a discount, a student's details or a grade, or what the value was before. You can see the current state, not the story.</td></tr>
+  <tr><td>Example</td><td>A parent disputes a 2,000-peso discount that disappeared. The bill shows no discount. Nobody can prove whether it was never granted or granted and later removed, or by whom.</td></tr>
+  <tr><td>Why it matters</td><td>In a dispute, in an audit, or in a privacy complaint, "we cannot tell" is a bad answer. It also makes quiet misuse hard to detect.</td></tr>
+  <tr><td>Fix</td><td>Add a change log for master data and money records: who, when, field, old value, new value. Until then, keep printed statements at each change of bill, and a paper log of discounts granted with a signature.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R8 &mdash; The gate scan address is open to the network <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The attendance scan address (<code>POST /api/scan</code>) needs no login. It only has a request limit of 60 per minute per address. Any device that can reach the server can call it.</td></tr>
+  <tr><td>What it means</td><td>The card reader has to work without a password, which is reasonable. The side effect is that anyone on the school network who knows a card number can mark that student present from a phone, or send a flood of fake taps to bury the real ones.</td></tr>
+  <tr><td>Example</td><td>A student learns their own card number from the reader, writes a small script, and marks themselves present from home every morning through a school Wi-Fi connection.</td></tr>
+  <tr><td>Why it matters</td><td>Attendance data drives parent notifications and is used in school records. Fake taps make the data untrustworthy.</td></tr>
+  <tr><td>Fix</td><td>Give the reader a shared secret key in a request header, and put the scan address on the school network only, not the public internet. Add a review report of taps per device or per address.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R9 &mdash; Error details can leak in debug mode <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example server settings turn on debug mode, which shows technical details of errors. There is no written production checklist that says to turn it off.</td></tr>
+  <tr><td>What it means</td><td>Debug pages can show file paths, database queries and configuration values to whoever triggers the error. That is a map for an attacker and a leak of internal detail for everyone else.</td></tr>
+  <tr><td>Example</td><td>A malformed link produces a full error page listing the server folder names and part of a database query. A curious student screenshots it and shares it.</td></tr>
+  <tr><td>Why it matters</td><td>It turns a small bug into an information leak, and it looks unprofessional to parents.</td></tr>
+  <tr><td>Fix</td><td>Set debug off on the live server, test one forced error to confirm that only a friendly message appears, and write the setting into the deployment checklist. Log the detail to a file only the administrator can read.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R10 &mdash; Privacy law duties are not built in <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The system holds names, addresses, birth dates, government numbers, bank details, grades and attendance of children. It has no consent record, no privacy notice, no retention or deletion rule, no data export for a person, and no breach procedure.</td></tr>
+  <tr><td>What it means</td><td>Under the Data Privacy Act, a school is a personal information controller. It must tell people what it collects and why, keep the data safe, keep it only as long as needed, and report a serious breach. The software does not do any of this for you; it is policy and paperwork that the school must add.</td></tr>
+  <tr><td>Example</td><td>A parent asks for a copy of everything the school holds about their child, and asks for it to be deleted after transfer. Staff must assemble it by hand from six screens, and there is no agreed answer on deletion because grades and money records must be kept.</td></tr>
+  <tr><td>Why it matters</td><td>This is a legal duty with fines, not only a good practice. Schools also face reputational damage when a child's data leaks.</td></tr>
+  <tr><td>Fix</td><td>Adopt a privacy notice, a consent form at enrollment, a retention schedule (for example keep money and grade records 10 years, delete applicant data after one year), an access-request procedure, and a breach response plan with a named officer. Name a Data Protection Officer.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R11 &mdash; RFID cards can be copied and do not prove identity <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The card holds only a number. Cheap cards can be read and copied. No photo, PIN or second check is involved in a gate tap.</td></tr>
+  <tr><td>What it means</td><td>One student can hand a card to a friend, or copy it, and the friend's arrival is recorded as the owner's. The system cannot tell who held the card.</td></tr>
+  <tr><td>Example</td><td>A student who arrives late asks a classmate to tap their card at 07:15. The record says present, the parent gets "arrived" at 07:15, and the late arrival is invisible.</td></tr>
+  <tr><td>Why it matters</td><td>Attendance becomes advisory, not evidence. The parent notification becomes wrong information.</td></tr>
+  <tr><td>Fix</td><td>Treat the gate as a convenience system. Keep a teacher's daily roll check for the official record. Use cards that are harder to copy if the budget allows. Remove lost cards at once.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R12 &mdash; Personal data is easy to print and export <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Report cards, statements, class lists, closeouts and attendance records all print, and attendance exports to a CSV file. There is no watermark, no "confidential" marking and no export log.</td></tr>
+  <tr><td>What it means</td><td>A file on a desktop or a stack of paper on a counter can leave the school without anyone noticing. A CSV file is easy to forward by chat.</td></tr>
+  <tr><td>Example</td><td>The registrar exports the attendance of all students to a CSV for a report, saves it on the shared drive, and the file is still there two years later, readable by every staff account.</td></tr>
+  <tr><td>Why it matters</td><td>Most real data leaks in schools are not hackers; they are ordinary files in the wrong place.</td></tr>
+  <tr><td>Fix</td><td>Set a rule: exports go to a named folder, get deleted after use, and are never sent by personal chat. Add a "confidential" footer to printouts. Clean the printer tray. Restrict shared-drive folders by role.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R13 &mdash; No HTTPS rule <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example addresses use plain <code>http</code>. Nothing in the system forces an encrypted connection.</td></tr>
+  <tr><td>What it means</td><td>Without HTTPS, the password at login and every page of student data travel readable across the network. Anyone with access to the same Wi-Fi can capture them.</td></tr>
+  <tr><td>Example</td><td>Staff use the school's open guest Wi-Fi. A visitor runs a small capture tool and collects several login sessions in one morning.</td></tr>
+  <tr><td>Why it matters</td><td>It undoes the value of strong passwords, because the password itself is visible on the way in.</td></tr>
+  <tr><td>Fix</td><td>Serve the system only over HTTPS with a valid certificate, force the redirect, and keep staff on a separate network from guests. Test that <code>http</code> redirects to <code>https</code>.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R14 &mdash; Weak password rules and temporary passwords on screen <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Staff passwords need only 8 characters. There is no check for common passwords, no expiry, no reuse history, and no forced change at first login. Temporary passwords are shown once on the screen.</td></tr>
+  <tr><td>What it means</td><td>People choose easy passwords, keep them for years, and reuse them. A temporary password can be photographed or read by the next person at the counter.</td></tr>
+  <tr><td>Example</td><td>The new cashier's temporary password is <code>mis12345</code>. It is written on a sticky note stuck to the monitor for a month.</td></tr>
+  <tr><td>Why it matters</td><td>Weak passwords are the most common way accounts are taken over.</td></tr>
+  <tr><td>Fix</td><td>Raise the minimum to 12 characters, block the 100 most common passwords, force a change at first staff login, and hand temporary passwords in a sealed envelope. Never write them on the monitor.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R15 &mdash; A cashier can void a payment alone; an accountant can reopen a day alone <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>A cashier may void any payment they recorded on the same day, with a reason but no second approval. An accountant may reopen a closed day, with a reason but no second approval.</td></tr>
+  <tr><td>What it means</td><td>The rules are sensible for ordinary mistakes, and better than most schools have. But a dishonest cashier can take cash, void the payment, then close the day with the money missing and a vague reason. A dishonest accountant can reopen a verified day and change its record.</td></tr>
+  <tr><td>Example</td><td>A cashier receives 5,000 pesos, voids the receipt as "wrong entry", keeps the cash and closes the day short. The only trace is a void reason that nobody reads.</td></tr>
+  <tr><td>Why it matters</td><td>It is a small but real path to cash loss, and it relies on someone noticing a reason text.</td></tr>
+  <tr><td>Fix</td><td>Require a supervisor's approval for any void above a set amount, and for every reopen. Review the void list and the reopen list every week, with the school head's initials.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R16 &mdash; No way to correct attendance for a forgotten card <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Attendance comes only from taps. There is no manual entry or edit screen, and no "late slip" function.</td></tr>
+  <tr><td>What it means</td><td>A student who forgets the card, or whose card is broken, is absent until the card is fixed. Staff must correct this outside the system, so the official record and the system record disagree.</td></tr>
+  <tr><td>Example</td><td>Ten students forget their cards on the first rainy day. The system shows ten absences. The teacher's paper roll shows them present. The parent app shows absent, and parents call the office all morning.</td></tr>
+  <tr><td>Why it matters</td><td>A wrong attendance record damages trust in the whole system, quickly.</td></tr>
+  <tr><td>Fix</td><td>Add a supervised manual attendance entry with a reason and an audit trail. Until then, keep a paper exception log signed by the teacher, and use it when attendance is reviewed.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R17 &mdash; Notifications depend on an unwatched background worker <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Parent and student messages are sent by a background queue. If the worker is not running, the tap is still recorded but the message is not sent. A failed send is written to a log file.</td></tr>
+  <tr><td>What it means</td><td>Silent failure. Parents simply do not get the arrival message, and nobody at school notices unless someone checks the log.</td></tr>
+  <tr><td>Example</td><td>The server restarts after a power cut. The web service comes back, the queue worker does not. A whole week of taps sends no notifications, and parents assume the system is broken.</td></tr>
+  <tr><td>Why it matters</td><td>The notification is a promised service to parents. Quiet failure looks like the school stopped caring.</td></tr>
+  <tr><td>Fix</td><td>Run the queue worker as a supervised service that restarts itself, and set up a daily check that the last 24 hours of taps produced messages. Show a warning in the app when a scan was recorded but the notification failed.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R18 &mdash; E-mail is not really sent <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example settings send e-mail to a log file instead of a mail server.</td></tr>
+  <tr><td>What it means</td><td>Any feature that depends on e-mail, such as a future password reset or a notice to a parent, quietly writes to a file. Nobody receives it.</td></tr>
+  <tr><td>Example</td><td>The office tells parents "watch your e-mail for the statement". No mail is ever sent, because the mail setting was never changed.</td></tr>
+  <tr><td>Fix</td><td>Configure a real mail account, send one test message to a real inbox, and write the test into the setup checklist. Keep phone and paper as fallbacks.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R19 &mdash; Files and database sit on one machine, with no off-site copy <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Uploaded requirement scans, HR documents and contracts are stored on the server's own disk. The database is on the same machine.</td></tr>
+  <tr><td>What it means</td><td>A fire, theft or disk failure takes the records and the paperwork in one event. A cloud storage option exists in the code, but the needed package is not installed, so the school cannot switch to it yet.</td></tr>
+  <tr><td>Example</td><td>The office computer is stolen. The database backup is on a USB stick in the same drawer. Both are gone.</td></tr>
+  <tr><td>Fix</td><td>Keep one copy of the database and the uploaded files off site, encrypted. Finish the cloud storage setup, or copy the backup folder to a cloud drive nightly. Test a restore.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R20 &mdash; Fixed late rule and no trimester grading <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The late cut-off is one setting (07:30 by default) for the whole school. Grading is built on four quarters and refuses a trimester school year.</td></tr>
+  <tr><td>What it means</td><td>Different grade levels or shifts cannot use different cut-offs. A school that grades by trimester cannot use the class record and report cards as built.</td></tr>
+  <tr><td>Example</td><td>The Senior High shift starts at 08:00, so an 07:45 arrival is marked late, which is wrong for that shift. Or a trimester school reaches the class record and finds it will not open.</td></tr>
+  <tr><td>Why it matters</td><td>It forces manual workarounds in the most visible part of the system.</td></tr>
+  <tr><td>Fix</td><td>Decide the rule before the year starts. Ask for a per-shift cut-off and trimester grading support if the school needs them. Until then, tell parents and teachers the rule in writing.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R21 &mdash; No monitoring or alerting <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>There is no health check, no uptime monitor and no alert when errors increase. Problems are found when a user cannot work.</td></tr>
+  <tr><td>What it means</td><td>An outage at 08:00 on enrollment day is discovered at the counter, with a queue of parents. A slow disk or a full disk is discovered when saving fails.</td></tr>
+  <tr><td>Example</td><td>The disk fills with log files over a weekend. On Monday the first payment cannot be saved, and the cashier calls the admin, who is not on site.</td></tr>
+  <tr><td>Why it matters</td><td>Downtime during enrollment and collection days costs the school real money and goodwill.</td></tr>
+  <tr><td>Fix</td><td>Add a simple uptime check every 5 minutes with an alert to the admin's phone, a disk-space alert, and a weekly look at the error log. Keep one named person on call in enrollment week.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R22 &mdash; Outside services receive student data <span class="tag sev-low">Low</span></h3>
+<table>
+  <tr><td>What it is</td><td>Phone notifications go through a push service, and the card assignment screen uses a real-time message service. Both are outside the school's servers.</td></tr>
+  <tr><td>What it means</td><td>Small pieces of student data, such as a name and an arrival time, pass through a supplier. The supplier's terms, location and security become part of the school's privacy duty.</td></tr>
+  <tr><td>Example</td><td>A parent notification reads "Jose arrived at 07:22". That message is stored briefly by the push provider.</td></tr>
+  <tr><td>Why it matters</td><td>It is a normal and small exposure, but it must be listed in the privacy notice and covered by a supplier agreement.</td></tr>
+  <tr><td>Fix</td><td>List the suppliers in the privacy notice, keep the message text to the minimum, and check that the accounts are under school control, not a personal e-mail.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R23 &mdash; Payroll is setup only <span class="tag sev-low">Low</span></h3>
+<table>
+  <tr><td>What it is</td><td>The HR and payroll module records employees, rates, statutory tables, schedules, recurring items and loans. It does not compute or print a payslip, and it does not post a payroll run to the books.</td></tr>
+  <tr><td>What it means</td><td>A school that expects the MIS to run payroll will still need a spreadsheet or another system. Two sets of numbers mean two chances to disagree.</td></tr>
+  <tr><td>Example</td><td>HR records a loan deduction, then the payroll clerk computes pay in a spreadsheet and forgets the loan. The employee is overpaid for three months.</td></tr>
+  <tr><td>Why it matters</td><td>It is a scope gap, not a fault. It becomes a risk only if staff assume the payslip is done.</td></tr>
+  <tr><td>Fix</td><td>Say clearly in training that payslips are outside the system for now. Keep one owner for the loan list. Ask for the payroll run as the next phase if the school wants one system.</td></tr>
+</table>
+</div>
+
+<h2>11.4 What the system already does well</h2>
+<p>A fair report lists the strong points too. These controls reduce risk today:</p>
+<table>
+  <tr><th style="width:52mm">Control</th><th>Why it matters</th></tr>
+  <tr><td>Roles are checked on the server, not only hidden in the menu</td><td>Typing a web address directly does not open a page your role cannot use. Both the menu and the server enforce the same list.</td></tr>
+  <tr><td>Money records are never edited or deleted</td><td>Payments, closeouts, deposits, claims and posted journal entries are voided or reversed with a reason. The history stays complete.</td></tr>
+  <tr><td>Document numbers have no gaps</td><td>Receipts (AR), journal vouchers (JV), deposits (DS), claims (GC) and disbursement vouchers (DV) are allocated inside the save. A failed save does not burn a number.</td></tr>
+  <tr><td>Bills and grades are frozen snapshots</td><td>A later change to a fee schedule or a subject weight does not rewrite an old bill or a submitted grade.</td></tr>
+  <tr><td>Two-person rules exist where they matter most</td><td>A voucher preparer cannot approve their own voucher; a cashier cannot verify their own closeout; only an admin posts the year-end close.</td></tr>
+  <tr><td>The server computes the grades</td><td>The browser cannot send a made-up quarterly grade. The server applies the weights and rounds the result.</td></tr>
+  <tr><td>Duplicate scans are ignored</td><td>A double read by the gate reader within 60 seconds cannot create two records.</td></tr>
+  <tr><td>Files are private</td><td>Uploaded documents open through the system with a login, not through a public link. File types are checked twice.</td></tr>
+  <tr><td>Login does not reveal which accounts exist</td><td>A wrong password and an unknown address give the same message, so an attacker cannot build a list of valid accounts easily.</td></tr>
+  <tr><td>The mobile app forces a password change</td><td>A student or parent with a temporary password cannot use the app until they set their own.</td></tr>
+  <tr><td>Strong automated tests</td><td>About 3,760 server tests and about 2,000 website tests run on every change. Most of the rules above are protected by a test, so a future change is less likely to break them.</td></tr>
+</table>
+
+<h2>11.5 The ten actions to take first</h2>
+<ol>
+  <li><b>Back up daily and test a restore.</b> Do it this week. (R3)</li>
+  <li><b>Add a login rate limit and lockout.</b> Five failures, then a short block. (R1)</li>
+  <li><b>Set a session lifetime and train everyone to log out.</b> (R2)</li>
+  <li><b>Change the admin password, remove the demo cashier, and turn debug off on the live server.</b> (R4, R9)</li>
+  <li><b>Put the system behind HTTPS and keep staff off the guest network.</b> (R13)</li>
+  <li><b>Close the gate scan address with a shared key and a network rule.</b> (R8)</li>
+  <li><b>Write the separation-of-duties rule and review the role list.</b> (R6)</li>
+  <li><b>Add a change log for bills, discounts, grades and setup records.</b> (R7)</li>
+  <li><b>Adopt the privacy notice, consent form, retention schedule and breach plan.</b> Name a Data Protection Officer. (R10)</li>
+  <li><b>Add a supervised manual attendance entry, and a weekly review of voids and reopens.</b> (R15, R16)</li>
+</ol>
+
+<div class="box">
+  <span class="label">A realistic schedule</span>
+  <p>Items 1 to 4 in the first two weeks. Items 5 to 7 before the next enrollment. Items 8 to 10 in the next term. Give each item one named owner and a date, or it will not happen.</p>
+</div>
+
+<h2 style="page-break-before: always">11.6 Risk register you can copy</h2>
+<p>Copy this table into a spreadsheet. Add an owner and a due date for each line. Review it every quarter.</p>
+<table>
+  <tr><th>ID</th><th>Risk</th><th>Level</th><th>Owner</th><th>Action</th><th>Due</th><th>Status</th></tr>
+  <tr><td>R1</td><td>No login attempt limit</td><td>Critical</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R2</td><td>Sessions never expire</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R3</td><td>No backup and restore</td><td>Critical</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R4</td><td>Weak example passwords</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R5</td><td>No second factor</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R6</td><td>All roles in one person</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R7</td><td>No change log</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R8</td><td>Open gate scan address</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R9</td><td>Debug mode can leak detail</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R10</td><td>Privacy duties not built in</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R11</td><td>Cards can be copied</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R12</td><td>Print and export exposure</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R13</td><td>No HTTPS rule</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R14</td><td>Weak password rules</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R15</td><td>Single-person void and reopen</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R16</td><td>No attendance correction</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R17</td><td>Unwatched queue worker</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R18</td><td>E-mail not configured</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R19</td><td>Files on one machine</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R20</td><td>Fixed late rule, no trimester</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R21</td><td>No monitoring</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R22</td><td>Outside services see data</td><td>Low</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R23</td><td>Payroll is setup only</td><td>Low</td><td></td><td></td><td></td><td>Open</td></tr>
+</table>
+
+<div class="box warn">
+  <span class="label">One last word for the school head</span>
+  <p>The software is well built in the places that are hard to fix later: money history, numbering, grade snapshots and role checks. Its weak places are the ones that need a decision from people, not from code: backups, password habits, separation of duties, privacy paperwork and monitoring. Those are cheap to fix now and very expensive to fix after an incident.</p>
+</div>
+</div>
+
+</body>
+</html>

@@ -21,6 +21,7 @@ const props = defineProps({
   scoreDraft: { type: Object, default: null },
   cellErrors: { type: Object, default: () => ({}) },
   canEdit: { type: Boolean, default: false },
+  emptyText: { type: String, default: 'No students in this class yet.' },
 })
 
 const emit = defineEmits(['update:score', 'edit-activity', 'delete-activity'])
@@ -29,7 +30,29 @@ const gridRoot = ref(null)
 
 const activities = computed(() => props.columnGroups.flatMap((columnGroup) => columnGroup.activities))
 const isEditable = computed(() => props.canEdit && props.scoreDraft !== null)
-const columnCount = computed(() => 1 + activities.value.length + props.gradeColumns.length)
+const SUMMARY_CELL_CLASS = 'border-l border-line px-3 py-1.5 text-right tabular-nums text-ink'
+const ACTIVITY_CELL_CLASS = 'border-l border-line px-2 py-1.5 text-center tabular-nums'
+const cells = computed(() => {
+  let activityIndex = 0
+  return props.columnGroups.flatMap((columnGroup) => {
+    const activityCells = columnGroup.activities.map((activity) => ({
+      type: 'activity',
+      key: `activity-${activity.id}`,
+      activity,
+      columnIndex: activityIndex++,
+    }))
+    if (columnGroup.activities.length === 0) {
+      return [{ type: 'empty', key: `empty-${columnGroup.component}`, colspan: 1 + columnGroup.summaryColumns.length }]
+    }
+    const summaryCells = columnGroup.summaryColumns.map((summaryColumn) => ({
+      type: 'summary',
+      key: `summary-${summaryColumn.key}`,
+      columnKey: summaryColumn.key,
+    }))
+    return [...activityCells, ...summaryCells]
+  })
+})
+const columnCount = computed(() => 1 + cells.value.length + props.gradeColumns.length)
 const navigateCell = computed(() => createCellNavigator(props.gradeRows.length, activities.value.length))
 const leftGroupLabel = computed(() => `Left the class (${props.leftRows.length})`)
 
@@ -105,32 +128,45 @@ function onCellKeydown(keyboardEvent, cellPosition) {
       <tbody>
         <tr v-if="gradeRows.length === 0">
           <td :colspan="columnCount" class="border-t border-line px-4 py-8 text-center text-ink-muted">
-            No students in this class yet.
+            {{ emptyText }}
           </td>
         </tr>
         <tr v-for="(gradeRow, rowIndex) in gradeRows" :key="gradeRow.key" :class="['border-t border-line', PRINT_ROW_CLASS]">
           <th scope="row" class="sticky left-0 bg-surface px-3 py-1.5 text-left font-semibold text-ink">
             {{ gradeRow.name }}
           </th>
-          <td v-for="(activity, columnIndex) in activities" :key="activity.id" :class="getCellClass(gradeRow, activity)">
-            <template v-if="isEditable">
+          <td
+            v-for="cell in cells"
+            :key="cell.key"
+            :colspan="cell.colspan ?? 1"
+            :class="
+              cell.type === 'activity'
+                ? getCellClass(gradeRow, cell.activity)
+                : cell.type === 'empty'
+                  ? ACTIVITY_CELL_CLASS
+                  : SUMMARY_CELL_CLASS
+            "
+          >
+            <template v-if="cell.type === 'summary'">{{ gradeRow.grades[cell.columnKey] }}</template>
+            <template v-else-if="cell.type === 'empty'" />
+            <template v-else-if="isEditable">
               <input
                 type="text"
                 inputmode="decimal"
                 autocomplete="off"
-                :value="getDraftText(gradeRow, activity)"
+                :value="getDraftText(gradeRow, cell.activity)"
                 :data-row="rowIndex"
-                :data-column="columnIndex"
-                :class="getInputClass(gradeRow, activity)"
-                :aria-label="`${gradeRow.name}, ${activity.title}`"
-                :aria-invalid="Boolean(getCellError(gradeRow, activity))"
-                :title="getCellError(gradeRow, activity) || undefined"
-                @input="emit('update:score', { cellKey: getCellKey(gradeRow, activity), scoreText: $event.target.value })"
-                @keydown="onCellKeydown($event, { rowIndex, columnIndex })"
+                :data-column="cell.columnIndex"
+                :class="getInputClass(gradeRow, cell.activity)"
+                :aria-label="`${gradeRow.name}, ${cell.activity.title}`"
+                :aria-invalid="Boolean(getCellError(gradeRow, cell.activity))"
+                :title="getCellError(gradeRow, cell.activity) || undefined"
+                @input="emit('update:score', { cellKey: getCellKey(gradeRow, cell.activity), scoreText: $event.target.value })"
+                @keydown="onCellKeydown($event, { rowIndex, columnIndex: cell.columnIndex })"
               />
-              <span class="hidden print:inline">{{ getDraftText(gradeRow, activity) }}</span>
+              <span class="hidden print:inline">{{ getDraftText(gradeRow, cell.activity) }}</span>
             </template>
-            <template v-else>{{ getReadOnlyText(gradeRow, activity) }}</template>
+            <template v-else>{{ getReadOnlyText(gradeRow, cell.activity) }}</template>
           </td>
           <td
             v-for="gradeColumn in gradeColumns"
@@ -154,11 +190,12 @@ function onCellKeydown(keyboardEvent, cellPosition) {
         <tr v-for="leftRow in leftRows" :key="leftRow.key" :class="['border-t border-line text-ink-muted', PRINT_ROW_CLASS]">
           <th scope="row" class="sticky left-0 bg-surface px-3 py-1.5 text-left font-semibold">{{ leftRow.name }}</th>
           <td
-            v-for="activity in activities"
-            :key="activity.id"
-            class="border-l border-line px-2 py-1.5 text-center tabular-nums"
+            v-for="cell in cells"
+            :key="cell.key"
+            :colspan="cell.colspan ?? 1"
+            :class="cell.type === 'summary' ? SUMMARY_CELL_CLASS : ACTIVITY_CELL_CLASS"
           >
-            {{ getReadOnlyText(leftRow, activity) }}
+            {{ cell.type === 'activity' ? getReadOnlyText(leftRow, cell.activity) : leftRow.grades[cell.columnKey] }}
           </td>
           <td
             v-for="gradeColumn in gradeColumns"

@@ -23,21 +23,37 @@ const SECONDARY_BUTTON_CLASS =
 const LINK_CLASS =
   'rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
+const SECTION_LABEL = 'Section'
+const SELECT_CLASS =
+  'rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
+
 defineProps({
   advisoryBlock: { type: Object, required: true },
   rosterColumns: { type: Array, required: true },
   printHeaderItems: { type: Array, required: true },
   linkQuery: { type: Object, default: () => ({}) },
+  sectionOptions: { type: Array, default: () => [] },
+  selectedSectionId: { type: String, default: '' },
 })
 
-const emit = defineEmits(['print'])
+const emit = defineEmits(['print', 'select-section'])
 </script>
 
 <template>
   <section class="rounded-lg border border-line bg-surface print:border-0">
-    <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
       <h2 class="text-sm font-bold text-ink">{{ PANEL_TITLE }} · {{ advisoryBlock.sectionText }}</h2>
-      <div class="flex items-center gap-2 print:hidden">
+      <div class="flex flex-wrap items-center gap-2 print:hidden">
+        <label v-if="sectionOptions.length > 1" class="flex items-center gap-1.5 text-sm font-semibold text-ink">
+          {{ SECTION_LABEL }}
+          <select
+            :value="selectedSectionId"
+            :class="SELECT_CLASS"
+            @change="emit('select-section', $event.target.value)"
+          >
+            <option v-for="option in sectionOptions" :key="option.id" :value="String(option.id)">{{ option.label }}</option>
+          </select>
+        </label>
         <RouterLink
           :to="{
             name: SECTION_REPORT_CARDS_ROUTE_NAME,
@@ -63,6 +79,10 @@ const emit = defineEmits(['print'])
       <div class="flex gap-2">
         <dt class="text-ink-muted">Room</dt>
         <dd class="font-semibold text-ink">{{ advisoryBlock.roomText }}</dd>
+      </div>
+      <div class="flex gap-2">
+        <dt class="text-ink-muted">Program</dt>
+        <dd class="font-semibold text-ink">{{ advisoryBlock.programText }}</dd>
       </div>
       <div class="flex gap-2">
         <dt class="text-ink-muted">Enrolled</dt>

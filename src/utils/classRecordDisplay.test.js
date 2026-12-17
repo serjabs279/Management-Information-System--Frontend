@@ -7,6 +7,7 @@ import {
   buildLeftRows,
   buildStatusInfo,
   buildWeightsText,
+  filterGradeRows,
   groupActivityColumns,
 } from '@/utils/classRecordDisplay.js'
 import { buildCellKey, buildScoreDraft } from '@/utils/scoreGrid.js'
@@ -56,6 +57,8 @@ describe('groupActivityColumns and weights', () => {
     expect(groups.map((group) => group.weightText)).toEqual(['30%', '50%', '20%'])
     expect(groups.map((group) => group.activities.length)).toEqual([0, 1, 0])
     expect(groups[0].label).toBe('Written work')
+    expect(groups[0].summaryColumns.map((column) => column.label)).toEqual(['Total', 'P.S.', 'W.S.'])
+    expect(groups[0].summaryColumns.map((column) => column.key)).toEqual(['ww_total', 'ww_percentage', 'ww_weighted'])
   })
 
   it('(2) builds the weights text', () => {
@@ -69,11 +72,18 @@ describe('buildGradeRows', () => {
     const classRecord = buildTypicalRecord()
     const [gradeRow] = buildGradeRows(classRecord, buildScoreDraft(classRecord))
     expect(gradeRow.grades).toEqual({
+      ww_total: '40.5',
+      ww_percentage: TYPICAL_CASE.expected.ww.percentage,
       ww_weighted: TYPICAL_CASE.expected.ww.weighted,
+      pt_total: '40',
+      pt_percentage: TYPICAL_CASE.expected.pt.percentage,
       pt_weighted: TYPICAL_CASE.expected.pt.weighted,
+      qa_total: '30',
+      qa_percentage: TYPICAL_CASE.expected.qa.percentage,
       qa_weighted: TYPICAL_CASE.expected.qa.weighted,
       initial_grade: TYPICAL_CASE.expected.initial_grade,
       quarterly_grade: String(TYPICAL_CASE.expected.quarterly_grade),
+      remarks: 'Passed',
     })
     expect(gradeRow.name).toBe('Cruz, Ana B.')
   })
@@ -83,14 +93,47 @@ describe('buildGradeRows', () => {
     const scoreDraft = buildScoreDraft(classRecord)
     scoreDraft[buildCellKey(7, 1)] = 'abc'
     const [gradeRow] = buildGradeRows(classRecord, scoreDraft)
-    expect(Object.values(gradeRow.grades)).toEqual(['—', '—', '—', '—', '—'])
+    expect(Object.values(gradeRow.grades)).toEqual(Array(12).fill('—'))
   })
 
   it('(5) reads the server grades without a draft', () => {
     const [gradeRow] = buildGradeRows(buildTypicalRecord(), null)
     expect(gradeRow.grades.initial_grade).toBe('79.30')
     expect(gradeRow.grades.quarterly_grade).toBe('87')
+    expect(gradeRow.grades.ww_total).toBe('40.5')
+    expect(gradeRow.grades.pt_percentage).toBe('80.00')
+    expect(gradeRow.grades.qa_weighted).toBe('15.00')
+    expect(gradeRow.grades.remarks).toBe('Passed')
     expect(gradeRow.scoreByActivityId[1]).toBe('15.5')
+  })
+
+  it('(5d) uses the effective score of a reassessed cell', () => {
+    const classRecord = buildTypicalRecord()
+    classRecord.reassessment = { is_enabled: true, policy: 'highest', mastery_threshold: 75, intervention_threshold: 50 }
+    for (const activity of classRecord.activities) activity.allows_reassessment = true
+    classRecord.students[0].scores[0] = { ...classRecord.students[0].scores[0], reassessment_score: '20.0', effective_score: '20.00' }
+
+    const [gradeRow] = buildGradeRows(classRecord, null)
+
+    expect(gradeRow.grades.ww_total).toBe('45')
+  })
+
+  it('(5b) marks a failing quarterly grade and shows a dash without a grade', () => {
+    const classRecord = buildTypicalRecord()
+    classRecord.students[0].quarterly_grade = 74
+    expect(buildGradeRows(classRecord, null)[0].grades.remarks).toBe('Failed')
+    classRecord.students[0].quarterly_grade = null
+    expect(buildGradeRows(classRecord, null)[0].grades.remarks).toBe('—')
+  })
+
+  it('(5c) filters grade rows by name or LRN', () => {
+    const classRecord = buildTypicalRecord()
+    classRecord.students[0].lrn = '109827364512'
+    const rows = buildGradeRows(classRecord, null)
+    expect(filterGradeRows(rows, 'cruz')).toHaveLength(1)
+    expect(filterGradeRows(rows, '3645')).toHaveLength(1)
+    expect(filterGradeRows(rows, '  ')).toHaveLength(1)
+    expect(filterGradeRows(rows, 'lopez')).toHaveLength(0)
   })
 
   it('(6) builds left rows read-only from the server', () => {

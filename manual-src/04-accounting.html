@@ -1,0 +1,179 @@
+<div class="part">
+<h1>Part 6 &mdash; Accounting</h1>
+<p class="lead">This part is for the accountant and the admin. It turns daily school events into double-entry books, and it controls the cash.</p>
+
+<div class="box info">
+  <span class="label">Double entry in one minute</span>
+  <p>Every entry has two sides: what came in or went out (debit) and where it came from or went to (credit). The two sides must be equal. A payment of 5,000 pesos: debit cash 5,000, credit tuition income 5,000. The books cannot be saved unless the two sides match.</p>
+</div>
+
+<h2>6.1 Chart of accounts</h2>
+<p>The chart of accounts is the list of all accounts the school uses. Each account has a code, a name, a type and a normal balance.</p>
+<table>
+  <tr><th style="width:30mm">Type</th><th>Meaning</th><th>Examples</th></tr>
+  <tr><td>Asset</td><td>What the school owns or is owed.</td><td>Cash on hand, cash in bank, accounts receivable, equipment.</td></tr>
+  <tr><td>Liability</td><td>What the school owes.</td><td>Accounts payable, withholding tax payable, loans.</td></tr>
+  <tr><td>Equity</td><td>The owner's share.</td><td>Fund balance, retained earnings.</td></tr>
+  <tr><td>Income</td><td>Money earned.</td><td>Tuition income, miscellaneous income, government subsidy.</td></tr>
+  <tr><td>Expense</td><td>Money spent to run the school.</td><td>Salaries, utilities, supplies, disallowance.</td></tr>
+</table>
+
+<h3>Add an account</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Chart of accounts</b>.</li>
+  <li>Click <b>Add account</b>. Type the code (for example <code>5110</code>) and the name.</li>
+  <li>Choose the type and, if offered, the subtype. Tick <b>contra</b> only for an account that reduces its group, such as a discount against income.</li>
+  <li>Save.</li>
+</ol>
+<p>An account that is used in an entry or a voucher cannot be deleted. Deactivate it instead. Inactive accounts stay in old reports.</p>
+
+<h2>6.2 Journal entries</h2>
+<p>A journal entry is a manual bookkeeping record. Use it for things the system does not record by itself: depreciation, an adjustment, a correction.</p>
+
+<h3>Make an entry</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Journal entries</b>.</li>
+  <li>Click <b>New journal entry</b>.</li>
+  <li>Set the entry date and type a clear description. Add a reference if you have one, such as an invoice number.</li>
+  <li>Add at least two lines. On each line choose the account, and type an amount in the debit column <i>or</i> the credit column, never both.</li>
+  <li>Check that the debit total equals the credit total.</li>
+  <li>Save as a <b>draft</b>, then click <b>Post</b> when it is final.</li>
+</ol>
+
+<h3>Draft and posted</h3>
+<table>
+  <tr><th style="width:26mm">State</th><th>What it means</th></tr>
+  <tr><td>Draft</td><td>Can still be edited or deleted. No number yet. Not in any report.</td></tr>
+  <tr><td>Posted</td><td>Has a number like <code>JV-000123</code>. Cannot be edited or deleted. It counts in the ledgers and reports.</td></tr>
+</table>
+
+<h3>Reverse an entry</h3>
+<p>You cannot erase a posted entry. To correct it, click <b>Reverse</b>, type the reason and the date. The system makes a new entry with the debits and credits swapped, posts it, and links it to the original. The original stays visible with a note that it was reversed.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>The accountant posts JV-000123 for 50,000 pesos to repairs, then sees it belongs to utilities. She reverses it with the reason "wrong account". JV-000124 appears with the opposite lines, and the corrected entry is posted as JV-000125. The paper trail shows all three, which is exactly what an auditor wants.</p>
+</div>
+
+<h2>6.3 Posting settings and unposted events</h2>
+<p>The system posts billing events to the books automatically: an assessment creates a receivable, a payment creates cash and reduces the receivable. The <b>posting settings</b> page decides which account each kind of event uses.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Posting settings</b>.</li>
+  <li>Each row is a purpose, for example "tuition income" or "cash on hand". Choose the account for each purpose.</li>
+  <li>Save.</li>
+</ol>
+<p>If a purpose has no account, the event cannot be posted. The <b>Unposted events</b> panel lists events waiting for a posting, usually because a mapping was missing or the posting job did not run. Fix the mapping, then click <b>Post pending</b>.</p>
+
+<div class="box warn">
+  <span class="label">Do this before the first payment of the year</span>
+  <p>Set the posting accounts at the start of each school year. If they are missing, payments still record fine at the counter, but the books quietly fall behind. Check the unposted list every week.</p>
+</div>
+
+<h2>6.4 General ledger and financial reports</h2>
+
+<h3>General ledger</h3>
+<p>Choose an account and a date range. The ledger shows every posted line that touched the account, in date order, with a running balance. This is the account's full story.</p>
+
+<h3>Trial balance</h3>
+<p>A list of every account with its total debit and credit as of a date. The two totals must be equal. If they are not, the books have a fault. Use the type filter to see one group, and tick "include zero" to see accounts with no activity.</p>
+
+<h3>Income statement</h3>
+<p>Income minus expenses for a period, ending in net income. Choose the from and to dates. The report separates revenue, contra revenue (discounts), other income, operating expenses and other expenses.</p>
+
+<h3>Balance sheet</h3>
+<p>What the school owns, owes and is worth as of one date. Assets must equal liabilities plus equity. The report shows the net income of the current year separately from prior years.</p>
+
+<h3>AR aging</h3>
+<p>The list of unpaid student balances, split into buckets: current, 1&ndash;30 days, 31&ndash;60, 61&ndash;90, over 90. Filter by school year, grade level or student. At the bottom, a tie-out compares the aging total with the receivable balance in the books and shows the difference. A difference means some charges were never posted.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>At month-end the accountant prints the trial balance and sees it is balanced. She prints the AR aging: total unpaid 1,250,000 pesos, of which 180,000 is over 90 days. She sends the over-90 list to the registrar for follow-up calls. The tie-out difference is zero, so she knows the books and the student bills agree.</p>
+</div>
+
+<h2>6.5 Cash control: closeouts and bank deposits</h2>
+<p>Part 5 covered the cashier side of a closeout. This is the accountant side.</p>
+
+<h3>Verify closeouts</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Closeouts</b>. Filter by date or by cashier.</li>
+  <li>Open a closeout and compare the expected amount with the counted amount. Read the over/short figure.</li>
+  <li>Click <b>Verify</b>. Verified closeouts can be deposited.</li>
+</ol>
+
+<h3>Make a bank deposit</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Deposits</b>. The panel "Undeposited collections" shows the verified closeouts and their total.</li>
+  <li>Click <b>Add deposit</b>. Choose the bank account and the deposit date.</li>
+  <li>Tick the closeouts you are depositing. The cash and check amounts are filled in; adjust them to match the slip.</li>
+  <li>Type the slip reference and save. The deposit gets a number like <code>DS-000001</code>.</li>
+</ol>
+<p>Void a deposit with a reason if it was made in error. The closeouts become undeposited again.</p>
+
+<div class="box">
+  <span class="label">Two pairs of eyes</span>
+  <p>The cashier counts and submits. The accountant verifies and deposits. No single person should do both, even if the system would let an admin do it. Write this rule into the office policy.</p>
+</div>
+
+<h2>6.6 Government claims and receivables</h2>
+<p>Some students study free because a government program pays. The claim module tracks that money from claim to collection.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Government claims</b>.</li>
+  <li>Click <b>Add claim</b>. Choose the school year and the government discount type.</li>
+  <li>The system lists the eligible students: those with that government discount. Tick the ones to include. A line can be refused with a reason, for example a missing document.</li>
+  <li>Save. The claim gets a number like <code>GC-000001</code>.</li>
+  <li>Click <b>Submit</b> when the claim goes to the agency.</li>
+  <li>When money arrives, click <b>Record collection</b> and type the amount and date.</li>
+</ol>
+<p><b>Government receivables</b> shows what each agency still owes, by claim and by aging. Void a collection with a reason if a deposit bounces.</p>
+
+<h2>6.7 Payees, disbursements and the check register</h2>
+
+<h3>Payees</h3>
+<p>A payee is anyone the school pays: a supplier, a utility, a person. Open <b>Accounting &rarr; Payees</b> and add the name, TIN, address, contact details and a default expense account. A payee used by a voucher cannot be deleted.</p>
+
+<h3>Disbursement vouchers</h3>
+<p>A voucher is the paper that authorises a payment out.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Disbursements</b> and click <b>New voucher</b>.</li>
+  <li>Choose the payee. Set the voucher date.</li>
+  <li>Add up to 50 lines: expense (or asset, or liability) account and amount. Add the withholding tax if the payment is subject to it. The net payable is gross minus withholding.</li>
+  <li>Choose how it will be paid: cash, check or bank transfer.</li>
+  <li>Save as a draft. The draft has no number yet.</li>
+  <li>The <b>admin</b> opens it and clicks <b>Approve</b>. The voucher gets a number like <code>DV-000001</code>. The preparer cannot approve their own voucher.</li>
+  <li>The accountant clicks <b>Release</b> and types the release date and the check number or bank reference. The cash is now out, and the books update.</li>
+</ol>
+<table>
+  <tr><th style="width:26mm">State</th><th>What it means</th></tr>
+  <tr><td>Draft</td><td>Being prepared. Editable. No number. No money moved.</td></tr>
+  <tr><td>Approved</td><td>Allowed to pay. Has a number. Editable only within limits.</td></tr>
+  <tr><td>Released</td><td>Paid. A check number or bank reference exists. In the books.</td></tr>
+  <tr><td>Cancelled</td><td>Stopped before payment, with a reason. Keeps its number if it had one.</td></tr>
+  <tr><td>Voided</td><td>Reversed after release, with a reason.</td></tr>
+</table>
+
+<h3>Check register</h3>
+<p>A list of every check released, in check number and date order, with the payee and amount. Print it for the bank reconciliation.</p>
+
+<h2>6.8 Accounting periods and year-end close</h2>
+
+<h3>Periods</h3>
+<p>The <b>Periods</b> page shows the twelve months of a year with their state. Closing a month stops new entries dated inside it, which protects a report you already gave to the board.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Periods</b> and choose the year.</li>
+  <li>Close the month. If the system warns that some events are unposted, decide: post them first, or close anyway with the warning acknowledged.</li>
+  <li>To change a closed month, the <b>admin</b> reopens it with a written reason.</li>
+</ol>
+
+<h3>Year-end close</h3>
+<ol>
+  <li>The accountant clicks <b>Prepare year-end close</b>. The system checks the year and shows the closing entries it will make.</li>
+  <li>The <b>admin</b> reviews and clicks <b>Post year-end close</b>. Income and expense accounts are closed to equity, and the new year starts clean.</li>
+  <li>If it must be undone, the admin uses <b>Undo</b> with a reason.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">A year-end close is a one-way door in practice</span>
+  <p>Undo exists, but it leaves a trail and can confuse anyone who already read the closed reports. Print the final trial balance, income statement and balance sheet, and have the school head sign them, before the close.</p>
+</div>
+</div>

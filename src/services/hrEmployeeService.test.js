@@ -13,6 +13,7 @@ import {
   separateHrEmployee,
   unlinkEmployeeUser,
   updateHrEmployee,
+  updateHrEmployeePayDetails,
 } from '@/services/hrEmployeeService.js'
 
 vi.mock('@/services/http.js', () => ({
@@ -65,6 +66,12 @@ describe('employee writes', () => {
     expect(http.post).toHaveBeenCalledWith('/hr/employees', { last_name: 'Cruz' })
     expect(http.put).toHaveBeenCalledWith('/hr/employees/9', { last_name: 'Cruz' })
     expect(http.delete).toHaveBeenCalledWith('/hr/employees/9')
+  })
+
+  it('updates the pay details on their own endpoint', async () => {
+    http.put.mockResolvedValue({ data: { employee: { id: 9 } } })
+    await expect(updateHrEmployeePayDetails(9, { pay_basis: 'monthly' })).resolves.toEqual({ employee: { id: 9 } })
+    expect(http.put).toHaveBeenCalledWith('/hr/employees/9/pay-details', { pay_basis: 'monthly' })
   })
 
   it('links and unlinks the login', async () => {

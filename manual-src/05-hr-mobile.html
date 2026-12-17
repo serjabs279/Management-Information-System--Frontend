@@ -1,0 +1,183 @@
+<div class="part">
+<h1>Part 7 &mdash; HR and Payroll</h1>
+<p class="lead">This part holds employee records and the payroll setup. It does not compute a full payslip run yet. It records the employee, the rate, the statutory tables, the schedule and the recurring items and loans that a payslip will use.</p>
+
+<h2>7.1 Departments, positions and document types</h2>
+<p>These three lists are the vocabulary of the HR pages. Fill them first.</p>
+<ul>
+  <li><b>Departments</b> &ndash; the units of the school: Administration, Registrar, Finance, Academics, Maintenance.</li>
+  <li><b>Positions</b> &ndash; the job titles, linked to a department: Teacher I, Cashier, Registrar, Utility.</li>
+  <li><b>Document types</b> &ndash; the kinds of employee paper you keep: contract, NBI clearance, medical certificate, diploma.</li>
+</ul>
+<ol>
+  <li>Open <b>HR &rarr; Departments</b> and add each unit.</li>
+  <li>Open <b>HR &rarr; Positions</b>. Add a position and choose its department.</li>
+  <li>Open <b>HR &rarr; Document types</b>. Add each type.</li>
+</ol>
+<p>All three have search and an active/inactive filter. Deactivate instead of delete when the item has been used.</p>
+
+<h2>7.2 Employees</h2>
+<p>This is the employee master file, separate from the login accounts.</p>
+
+<h3>Add an employee</h3>
+<ol>
+  <li>Open <b>HR &rarr; Employees</b>.</li>
+  <li>Click <b>Add employee</b>. Fill the personal details, the position, the department, the date hired and the employment status.</li>
+  <li>Save. The employee page opens.</li>
+</ol>
+
+<h3>The employee page</h3>
+<p>One page holds everything about the person, in panels:</p>
+<table>
+  <tr><th style="width:40mm">Panel</th><th>What it holds</th></tr>
+  <tr><td>Details</td><td>Name, contact, position, department, status. Edit here.</td></tr>
+  <tr><td>Rate history</td><td>Each rate change with its date, amount and who recorded it. Add a change; old rates stay.</td></tr>
+  <tr><td>Documents</td><td>Uploaded files by document type. PDF, JPG or PNG only, with a size limit. Files are stored privately and open through the system, not a public link.</td></tr>
+  <tr><td>Contracts</td><td>The employment contract file, start and end dates. The list feeds Expiring contracts.</td></tr>
+  <tr><td>Sensitive fields</td><td>Government numbers and bank details. Hidden by default. Click <b>Reveal</b> to see one field; the system writes an entry in the audit log with your name and the time.</td></tr>
+  <tr><td>History</td><td>The audit log of changes to this employee.</td></tr>
+  <tr><td>Pay schedule</td><td>Which pay schedule the employee follows, and from when.</td></tr>
+  <tr><td>Recurring items</td><td>Regular additions and deductions: allowances, rent, uniform loan.</td></tr>
+  <tr><td>Loans</td><td>Company loans, the balance, the payments and any adjustment.</td></tr>
+  <tr><td>Login link</td><td>Links the employee to a user account, so the person and the login are one record.</td></tr>
+</table>
+
+<h3>Link an employee to a login</h3>
+<ol>
+  <li>On the employee page, open the <b>Login link</b> panel.</li>
+  <li>Click <b>Link user</b> and choose from the accounts that are not yet linked.</li>
+  <li>Save. Unlink the same way if the person changes job.</li>
+</ol>
+
+<h3>Separate an employee</h3>
+<p><b>Separate</b> records that the person left: the last day, the reason. The record stays for history, and the person drops out of the active list.</p>
+
+<div class="box warn">
+  <span class="label">Sensitive fields are a serious duty</span>
+  <p>The reveal action is logged, but the value is then on your screen and can be photographed. Reveal only what the task needs, and never with a visitor in the room. See risk R12.</p>
+</div>
+
+<h2>7.3 Documents, contracts and rate changes</h2>
+<ul>
+  <li><b>Documents</b> &ndash; upload with a document type. A wrong file can be deleted and uploaded again. Only PDF, JPG and PNG are accepted, and the system checks both the file ending and the real content type.</li>
+  <li><b>Contracts</b> &ndash; upload the contract file and set the start and end dates. The <b>Expiring contracts</b> page lists contracts ending within 30 or 60 days. Use it every month so renewals are not a surprise.</li>
+  <li><b>Rate changes</b> &ndash; add a new rate with its effectivity date. The current rate is the newest one. The history shows every change and who made it, which is the evidence in a salary dispute.</li>
+</ul>
+
+<h2>7.4 Statutory tables</h2>
+<p>Statutory tables are the government contribution rules: SSS, PhilHealth and Pag-IBIG. They come in <b>versions</b>, because the rules change and the old payroll must keep the old rules.</p>
+
+<h3>Create a version</h3>
+<ol>
+  <li>Open <b>Payroll &rarr; Statutory tables</b>.</li>
+  <li>Click <b>New version</b>. Choose the table to copy from, the effectivity dates and the source circular.</li>
+  <li>The new version is a copy. Edit the rows to match the new circular.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Activate a version</h3>
+<p>Only the <b>admin</b> can activate. One version per agency is active at a time. Activating is the moment the new rules start to apply. Check the effective dates and the rows before you click.</p>
+
+<h3>Contribution timings</h3>
+<p>The <b>Contribution timings</b> panel records when each agency's contribution is due, so payroll knows which period it belongs to.</p>
+
+<h3>Preview a contribution</h3>
+<p>Use <b>Preview</b> to see what an employee would contribute under the selected version, before any payroll is run. This is the safe way to check a new table.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A new SSS circular takes effect in January. The HR officer copies the current version, edits the salary brackets, and saves it as "SSS 2027". The admin checks the preview with three sample salaries, then activates it on 1 January. December payroll still reads the old version.</p>
+</div>
+
+<h2>7.5 Pay schedules and pay periods</h2>
+<p>A pay schedule is the rhythm of pay: monthly, semi-monthly, weekly. A pay period is one actual date range inside a year.</p>
+<ol>
+  <li>Open <b>Payroll &rarr; Pay schedules</b>. Click <b>Add pay schedule</b>.</li>
+  <li>Type the name, choose the frequency and the pay day.</li>
+  <li>Save, then click <b>Periods</b> on the row.</li>
+  <li>Choose a year and click <b>Generate</b>. The system creates the dated periods for the year and reports how many it created and how many it skipped.</li>
+  <li>Delete a wrongly generated period only while it is unused.</li>
+</ol>
+
+<h3>Assign a schedule to an employee</h3>
+<ol>
+  <li>Open the employee page and the <b>Pay schedule</b> panel.</li>
+  <li>Choose the schedule and the start date. Save.</li>
+  <li>The current assignment is shown at the top; the old ones stay in the list.</li>
+</ol>
+
+<h2>7.6 Pay item types, recurring items and loans</h2>
+
+<h3>Pay item types</h3>
+<p>These are the names that will appear on a payslip: basic pay, allowance, overtime, holiday pay, tardiness, withholding tax, loan payment.</p>
+<ol>
+  <li>Open <b>Payroll &rarr; Pay item types</b>.</li>
+  <li>Click <b>Add pay item type</b>. Type the name, choose whether it <b>adds</b> or <b>deducts</b>, and pick the account it posts to.</li>
+  <li>Save. The account list comes from the chart of accounts.</li>
+</ol>
+
+<h3>Recurring items</h3>
+<p>A recurring item is an amount that repeats every pay period for one employee.</p>
+<ol>
+  <li>Open the employee's <b>Recurring items</b> panel.</li>
+  <li>Click <b>Add item</b>. Choose the pay item type, the amount and the dates it applies.</li>
+  <li>Save. Edit or delete it while it is not yet used in payroll.</li>
+</ol>
+
+<h3>Loans</h3>
+<ol>
+  <li>Open the employee's <b>Loans</b> panel and click <b>Add loan</b>.</li>
+  <li>Type the principal, the amount to deduct per period and the start date.</li>
+  <li>Save. The loan shows its balance and its deductions.</li>
+  <li>Use <b>Adjustment</b> to correct the balance with an amount and a reason. Use <b>Cancel</b> to stop a loan that will not be collected.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A teacher borrows 12,000 pesos, to be deducted 1,000 pesos per month for 12 months. The HR officer records the loan and the deduction. In month 5 the teacher pays 6,000 pesos in cash. HR opens the loan, adds an adjustment of 6,000 with the reason "cash payment, OR 1234", and the remaining deductions stop four months early.</p>
+</div>
+
+<div class="box">
+  <span class="label">What this module does not do yet</span>
+  <p>It keeps the setup and the inputs. It does not print a payslip or post a payroll run to the books. If your school needs that, it is the next phase of work, not a hidden button.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 8 &mdash; Mobile app, notifications and dashboard</h1>
+
+<h2>8.1 Student and parent accounts</h2>
+<p>Students and parents use a phone app, not this website. Their accounts are created here.</p>
+<table>
+  <tr><th style="width:34mm">Account</th><th>Created on</th><th>Login name</th></tr>
+  <tr><td>Student</td><td>The student's page, or in bulk from the Enrollment page for a whole section</td><td>Given by the system</td></tr>
+  <tr><td>Parent</td><td>The Parents page, then linked to a child</td><td>The parent's mobile number</td></tr>
+</table>
+<p>Both get a temporary password that is shown once. Both must change it at first login, and the app blocks every other screen until they do. Reset a password, deactivate or reactivate from the same page.</p>
+
+<div class="box warn">
+  <span class="label">Write the temporary password down before you close the window</span>
+  <p>It is shown once and cannot be read again. If you lose it, reset the password and a new one appears.</p>
+</div>
+
+<h2>8.2 What students and parents see</h2>
+<ul>
+  <li><b>Grades</b> &ndash; the quarterly and final grades for the school year.</li>
+  <li><b>Attendance</b> &ndash; the days present, late or absent.</li>
+  <li><b>Notifications</b> &ndash; a message each time the student taps the RFID gate, plus school notices.</li>
+  <li><b>Children</b> (parents only) &ndash; a switch between the linked children.</li>
+  <li><b>Password change and log out</b>.</li>
+</ul>
+<p>A parent can see only linked children. A student can see only their own record. Ask the registrar to fix a wrong link; the app cannot do it.</p>
+
+<h2>8.3 The dashboard</h2>
+<p>The dashboard is the landing page. It shows panels by role:</p>
+<table>
+  <tr><th style="width:38mm">Panel</th><th>Who sees it</th><th>What it shows</th></tr>
+  <tr><td>Attendance</td><td>admin, registrar, teacher</td><td>Today's head count, present, late and not yet scanned. A chart of scans per hour from 6:00 to 18:00. The latest ten taps with names and sections. A teacher sees only their own classes.</td></tr>
+  <tr><td>Enrollment</td><td>admin, registrar</td><td>Enrolled count, the count per grade level and program, recent enrollments in the last seven days, and the number of students on hold.</td></tr>
+  <tr><td>Collections</td><td>admin, cashier, accountant</td><td>Money collected today and the trend, with the day's closeout state.</td></tr>
+  <tr><td>Accounting</td><td>admin, accountant</td><td>Cash position, receivables and the month's figures.</td></tr>
+</table>
+<p>A teacher's attendance panel never shows the whole school. That is a privacy rule, not a bug.</p>
+</div>

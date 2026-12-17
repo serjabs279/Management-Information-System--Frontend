@@ -1,0 +1,323 @@
+<div class="part">
+<h1>Part 2 &mdash; Setup</h1>
+<p class="lead">Setup is the skeleton of the school. Do it once, carefully, before the first student is enrolled. Only the administrator can change most of these screens.</p>
+
+<div class="box warn">
+  <span class="label">Order matters</span>
+  <p>Follow this order: school year &rarr; terms &rarr; programs &rarr; sections &rarr; rooms &rarr; subjects &rarr; curriculum &rarr; class schedules &rarr; fee schedules &rarr; payment plans &rarr; then students and enrollment. A section needs a school year. A schedule needs a section, a subject, a teacher and a room. If you start in the middle, the drop-downs will be empty.</p>
+</div>
+
+<h2>2.1 School years and terms</h2>
+<p>A school year is one year of school, such as 2026&ndash;2027. Almost every record belongs to a school year. Exactly one year is <b>active</b> at a time, and the badge at the top of the screen shows which.</p>
+
+<h3>Create a school year</h3>
+<ol>
+  <li>Open <b>Setup &rarr; School Years</b>.</li>
+  <li>Click <b>Add school year</b>.</li>
+  <li>Type the name, for example <code>2026-2027</code>.</li>
+  <li>Set the start date and end date.</li>
+  <li>Choose the <b>term type</b>: the pattern the year uses, such as trimesters, semesters or quarters.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Add terms and make one active</h3>
+<ol>
+  <li>On the school year row, click <b>Terms</b>.</li>
+  <li>Add each term with its name and dates.</li>
+  <li>Click <b>Set active</b> on the term that is running now.</li>
+  <li>Close the window. The top bar now shows the active term.</li>
+</ol>
+
+<h3>Make a year active</h3>
+<p>Click <b>Set active</b> on the school year row. The badge changes at once. Every staff member now works in that year.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>It is June 2027. The registrar starts enrolling for 2027&ndash;2028 while the 2026&ndash;2027 year is still running. The admin must not switch the active year yet, or the cashier's payments would land in the wrong year. The safe pattern: finish the old year, print the final reports, then switch the active year on a quiet day and tell all staff.</p>
+</div>
+
+<div class="box">
+  <span class="label">Only one active year and one active term</span>
+  <p>Setting a new active year switches off the old one. The system does not allow two. This is a safety feature: it prevents half the staff from working in one year and half in another.</p>
+</div>
+
+<h2>2.2 Programs, sections and rooms</h2>
+
+<h3>Programs</h3>
+<p>A program is a track or course: a Senior High strand such as STEM or ABM, or a college course. Junior High subjects usually need no program.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Programs</b>.</li>
+  <li>Click <b>Add program</b>. Type the <b>code</b> (for example <code>STEM</code>) and the <b>name</b>.</li>
+  <li>Choose the <b>stage</b> it belongs to: Junior High, Senior High or College.</li>
+  <li>Save. The code is saved in capital letters.</li>
+</ol>
+<p>Use <b>Deactivate</b> when a program stops accepting students. Old sections and grades keep their program.</p>
+
+<h3>Sections</h3>
+<p>A section is one class group, for example "Grade 7 &ndash; Rizal". Sections belong to one school year.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Sections</b>.</li>
+  <li>Pick the <b>school year</b>. This filter is required: sections are always listed per year.</li>
+  <li>Click <b>Add section</b>. Choose the grade level, the program (only for Senior High and College) and type the name.</li>
+  <li>Save. The list shows how many students are enrolled in each section.</li>
+</ol>
+<p>Deleting a section is refused when it already has students or schedules. Deactivate or leave it in the old year instead.</p>
+
+<h3>Rooms</h3>
+<p>Rooms are the physical spaces: classrooms, laboratories, the gym. Record the room type so the schedule page can warn about clashes.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Rooms</b>. Click <b>Add room</b>.</li>
+  <li>Type the name (for example <code>Room 204</code>) and pick the type.</li>
+  <li>Save. Deactivate a room under repair; the timetable keeps the old bookings.</li>
+</ol>
+
+<h2>2.3 Subjects and curriculum</h2>
+
+<h3>Subjects</h3>
+<p>A subject is a thing taught: Mathematics 7, Oral Communication, Accounting 101.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Subjects</b>.</li>
+  <li>Click <b>Add subject</b>. Type the code and the title.</li>
+  <li>Choose the <b>type</b> and the <b>weight group</b>. The weight group decides how the subject counts when the system averages grades and how many units it carries.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Curriculum</h3>
+<p>The curriculum is the list of subjects a grade level must take in a school year, in order. It is the plan, not the class.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Curriculum</b>.</li>
+  <li>Pick the <b>school year</b>. Then pick grade level and program to narrow the list.</li>
+  <li>Click <b>Add entry</b>. Choose the subject, the term number and the sort order.</li>
+  <li>Repeat for each subject.</li>
+  <li>Next year, use <b>Copy</b> to bring last year's list forward, then edit.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Grade 7 has eight subjects. The registrar adds all eight to the 2026&ndash;2027 curriculum for the Junior High stage with term number 1. The group totals at the bottom show the total weight. In 2027&ndash;2028 the admin copies the list, changes one subject, and the new year is ready in a minute.</p>
+</div>
+
+<h2>2.4 Class schedules</h2>
+<p>A class schedule, or timetable, says who teaches which subject, to which section, in which room, at what time.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Class schedules</b>.</li>
+  <li>Pick the school year and the section.</li>
+  <li>Click <b>Add class</b>. Choose the subject, the teacher, and add the meeting days and times. Add the room.</li>
+  <li>Save. If the teacher or the room is already booked at that time, the system refuses the line and names the clash.</li>
+</ol>
+<p>The same page shows the timetable of a section, a teacher or a room. Teachers see their own timetable. Conflicts are the most common setup error: two classes in one room at 09:00 cannot both be saved.</p>
+
+<h2>2.5 User accounts</h2>
+<p>This page creates the staff logins. It is for staff only. Student and parent logins are created from the Students and Parents pages.</p>
+<ol>
+  <li>Open <b>People &rarr; User accounts</b>.</li>
+  <li>Click <b>Add user</b>. Type the full name, the e-mail address and the password twice (at least 8 characters).</li>
+  <li>Tick one or more <b>roles</b>. The roles decide the menu.</li>
+  <li>Save, then give the person the e-mail and the temporary password in person.</li>
+</ol>
+
+<h3>Reset a password</h3>
+<p>Click <b>Reset password</b> on the user's row. Type the new temporary password twice. Tell the person to change it at the first login.</p>
+
+<h3>Deactivate a user who leaves</h3>
+<p>Click <b>Deactivate</b>. The account can no longer log in, but every record it touched keeps its name. Never delete a user who has history; the history would lose its owner.</p>
+
+<div class="box warn">
+  <span class="label">A deactivated user is not signed out at once</span>
+  <p>Deactivation blocks the next login. A session that is already open can keep working until the person logs out, because the system's session tokens do not expire on their own. When a user leaves for a bad reason, also change any shared password they knew.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 3 &mdash; People</h1>
+<p class="lead">This part is the registrar's daily work: students, class placement, requirements, parents, RFID cards and attendance.</p>
+
+<h2>3.1 Students</h2>
+<p>The Students page is the master list of learners.</p>
+
+<h3>Add a student</h3>
+<ol>
+  <li>Open <b>People &rarr; Students</b>.</li>
+  <li>Click <b>Add student</b>.</li>
+  <li>Type the name and the personal details. Fields marked required must be filled.</li>
+  <li>Save. The student exists, but has no class yet.</li>
+</ol>
+
+<div class="box info">
+  <span class="label">A student is not enrolled yet</span>
+  <p>Creating a student does not put the child in a class and does not create a bill. Those are the next two steps: <b>Enrollment</b> and <b>Assessment</b>. This is on purpose: the master list must be usable for applicants.</p>
+</div>
+
+<h3>Find a student</h3>
+<ul>
+  <li>Type part of the name or the student number in the search box. The list narrows as you type.</li>
+  <li>Filter by <b>grade level</b>, or by <b>has RFID</b> to list only students with a card or only those without.</li>
+  <li>The list shows each student's current class, if any.</li>
+</ul>
+
+<h3>Edit, deactivate and delete</h3>
+<p>Click <b>Edit</b> to correct details. A student with records should be <b>deactivated</b>, not deleted. Delete is for a duplicate created by mistake, with no history.</p>
+
+<h3>Give a student an RFID card</h3>
+<ol>
+  <li>Find the student and open the <b>RFID</b> action.</li>
+  <li>Type the card number, or use the assignment screen (section 3.5) to read the card from the scanner.</li>
+  <li>Save. The student now has a card UID.</li>
+</ol>
+
+<h3>Create a mobile account for a student</h3>
+<ol>
+  <li>Open the student's <b>Mobile account</b> action.</li>
+  <li>Click <b>Create account</b>. The system shows a <b>temporary password</b> once.</li>
+  <li>Write it down and give it to the student. They must change it at first login.</li>
+</ol>
+<p>From the same window you can reset the password or deactivate the account. On the Enrollment page there is also a bulk action: <b>Generate accounts for a section</b>, which creates accounts for all students in one section and reports how many were created and how many were skipped.</p>
+
+<h2>3.2 Enrollment</h2>
+<p>Enrollment puts a student into a section for a school year and a term.</p>
+
+<h3>Enroll one student</h3>
+<ol>
+  <li>Open <b>People &rarr; Enrollment</b>.</li>
+  <li>Pick the school year. Pick the term when the school uses terms.</li>
+  <li>Click <b>Enroll student</b>.</li>
+  <li>Search for the student, choose the section, and save.</li>
+  <li>The list now shows the student with a status of <b>enrolled</b>.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">A payment hold stops enrollment</span>
+  <p>If the student has an unpaid hold from a past year, the system refuses the enrollment and names the hold. Clear the hold with the accountant or record a promissory note. This rule protects the school's cash, but it can block a child on the first day. Know the escape route before the rush.</p>
+</div>
+
+<h3>The five things you can do to an enrollment</h3>
+<table>
+  <tr><th style="width:26mm">Action</th><th>What it means</th><th>When to use it</th></tr>
+  <tr><td><b>Move</b></td><td>Same school year, different section.</td><td>The student was placed in the wrong section, or the class was split.</td></tr>
+  <tr><td><b>Drop</b></td><td>The student stops attending.</td><td>The family withdraws. The student keeps the bill for the days attended.</td></tr>
+  <tr><td><b>Transfer</b></td><td>The student leaves for another school.</td><td>The family moves away. Ask for the transfer papers first.</td></tr>
+  <tr><td><b>Complete</b></td><td>The student finished the term or year.</td><td>End of the school year, or end of a term.</td></tr>
+  <tr><td><b>Roll over</b></td><td>Copy a whole section into the next term.</td><td>Term change for the same class group.</td></tr>
+</table>
+
+<h3>Roll a section into the next term</h3>
+<ol>
+  <li>On the Enrollment page, choose the section and click <b>Roll over</b>.</li>
+  <li>The preview shows the target term, the seats left and the students who will be copied.</li>
+  <li>Untick anyone who is not continuing, then confirm. The system reports how many were copied and how many were skipped.</li>
+</ol>
+<p><b>Complete section</b> does the same for finishing a term: every enrolled student is marked complete in that term.</p>
+
+<h3>Check seats</h3>
+<p>Each section shows the number of enrolled students. The rollover preview shows the rooms left. A full section cannot take more students unless the admin raises its capacity.</p>
+
+<h2>3.3 Requirements</h2>
+<p>Requirements are the papers a student must submit: birth certificate, report card, good moral certificate, medical record.</p>
+
+<h3>Set up the list of requirement types</h3>
+<ol>
+  <li>Open <b>People &rarr; Requirement types</b>.</li>
+  <li>Click <b>Add requirement type</b>. Type the name and, if useful, a short description.</li>
+  <li>Save. The type is now available for every student.</li>
+</ol>
+
+<h3>Record one student's papers</h3>
+<ol>
+  <li>Open <b>People &rarr; Students</b> and open the student's <b>Requirements</b> action.</li>
+  <li>Each requirement type is listed with its state: submitted, not submitted, or not needed.</li>
+  <li>Click the state to change it. Add a note when the paper is partial, for example "photocopy only".</li>
+  <li>To keep a scan, click <b>Upload</b> and choose a PDF, JPG or PNG file. The file is stored privately on the server.</li>
+</ol>
+
+<h3>Find who is missing what</h3>
+<ol>
+  <li>Open <b>People &rarr; Missing requirements</b>.</li>
+  <li>Filter by school year, term, grade level, section or requirement type.</li>
+  <li>Read the list and print it. Use it to call parents before the deadline.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Two weeks before opening day, the registrar filters Missing requirements by grade level 7, term 1, requirement type "Birth certificate". The list shows 14 names. She prints it, and the office calls 14 families. On opening day the queue at the counter is short.</p>
+</div>
+
+<h2>3.4 Parents</h2>
+<p>Parents get their own mobile login. You create their account here and link it to one or more children.</p>
+
+<h3>Create a parent account</h3>
+<ol>
+  <li>Open <b>People &rarr; Parents</b>. Click <b>Add parent</b>.</li>
+  <li>Type the name, the <b>mobile number</b> (this is the parent's login name), and the relationship to the child.</li>
+  <li>Choose the student to link. Save.</li>
+  <li>The system shows a <b>temporary password</b> once. Give it to the parent in person or by text message.</li>
+</ol>
+
+<h3>Link and unlink children</h3>
+<p>On a student's <b>Parents</b> action you can link another parent by mobile number and relationship, or unlink one. A parent with two children at the school sees both children in one app.</p>
+
+<h3>Reset, deactivate, reactivate</h3>
+<p>Use the row actions. A deactivated parent cannot log in, but the link to the child is kept for history.</p>
+
+<div class="box">
+  <span class="label">The mobile number is the login name</span>
+  <p>If a parent changes number, create the link again with the new number. Two parents cannot share one number. Take care when typing: a wrong digit gives the app to the wrong person.</p>
+</div>
+
+<h2>3.5 RFID cards</h2>
+<p>The school gate has a card reader. Each student carries a card with a unique number, called the UID. The MIS matches the UID to the student and records attendance.</p>
+
+<h3>Assign a card by scanning it</h3>
+<ol>
+  <li>Open <b>People &rarr; RFID Cards</b>.</li>
+  <li>Click <b>Start scanning</b>. This opens the reader channel for a short window (about five minutes).</li>
+  <li>Tap the card on the reader.</li>
+  <li>The card number appears on the screen. Choose the student, and save.</li>
+</ol>
+<p>The screen updates by itself: the card number arrives in real time, so you do not need to refresh.</p>
+
+<h3>Remove a lost card</h3>
+<p>Open the student's <b>RFID</b> action and clear the card, or delete it. Then issue a new card. A lost card that is not removed lets whoever finds it mark the student present.</p>
+
+<div class="box info">
+  <span class="label">What the number means</span>
+  <p>The card carries only a number, not the student's name. That is good for privacy. It also means anyone holding the card can tap in as that student. Cards are not proof of identity; they are a convenience. See risk R11.</p>
+</div>
+
+<h2>3.6 Attendance</h2>
+
+<h3>Today</h3>
+<ol>
+  <li>Open <b>Attendance &rarr; Today</b>.</li>
+  <li>The summary at the top counts present, late and absent students.</li>
+  <li>The list shows each student who tapped, with the time in and the time out, and the state.</li>
+  <li>Click a line to see the individual taps of that student for the day.</li>
+</ol>
+
+<h3>Records and export</h3>
+<ol>
+  <li>Open <b>Attendance &rarr; Records</b>.</li>
+  <li>Choose the date range.</li>
+  <li>Click <b>Export</b> to download a CSV file. Open it in Excel or Google Sheets.</li>
+</ol>
+
+<h3>How a tap is judged</h3>
+<table>
+  <tr><th style="width:38mm">Rule</th><th>What happens</th></tr>
+  <tr><td>First tap of the day</td><td>Creates the attendance row with time in. The state is <b>present</b>, or <b>late</b> if the time is after the cut-off.</td></tr>
+  <tr><td>Late cut-off</td><td>07:30 by default. The school can change it in the server settings. A time exactly at 07:30 is still on time.</td></tr>
+  <tr><td>Second and later taps</td><td>Alternate between in and out. The row keeps the first time in and the last time out.</td></tr>
+  <tr><td>Two taps within 60 seconds</td><td>The second tap is ignored. It is not saved. This stops a double read by the reader.</td></tr>
+  <tr><td>Unknown card</td><td>The reader shows "Student not found". The tap is not counted.</td></tr>
+  <tr><td>No active school year</td><td>The tap is refused with a clear message. The system cannot file attendance without a year.</td></tr>
+</table>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Jose taps at 07:22. His row says present, in at 07:22. He taps again at 07:23 by mistake: the second tap is ignored. He taps at 16:05 to go home; the row now shows out at 16:05. His parents receive a phone notification for each accepted tap.</p>
+</div>
+
+<div class="box warn">
+  <span class="label">Attendance feeds the parents' app</span>
+  <p>Every accepted tap sends a notification to the linked parents and to the student's app. A wrong card assignment therefore tells the wrong parent that their child arrived. Fix card mistakes the same day.</p>
+</div>
+</div>

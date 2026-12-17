@@ -2,9 +2,11 @@ import { describe, it, expect } from 'vitest'
 import {
   CREATE_PAYLOAD_KEYS,
   buildFormFromHrEmployee,
+  buildHrEmployeePayPayload,
   buildHrEmployeePayload,
   createEmptyHrEmployeeForm,
   findHrEmployeeFormErrors,
+  findHrEmployeePayErrors,
 } from '@/utils/hrEmployeeForm.js'
 
 const TODAY = '2026-12-11'
@@ -169,5 +171,37 @@ describe('buildHrEmployeePayload', () => {
     for (const forbiddenKey of ['employee_no', 'user_id', 'separation_date', 'has_stored_bank_account', 'current_rate']) {
       expect(employeePayload).not.toHaveProperty(forbiddenKey)
     }
+  })
+})
+
+describe('findHrEmployeePayErrors', () => {
+  it('ignores missing personal and employment fields', () => {
+    expect(findHrEmployeePayErrors(createEmptyHrEmployeeForm())).toEqual({})
+    expect(findHrEmployeePayErrors({ ...createEmptyHrEmployeeForm(), last_name: '', first_name: '', sex: '' })).toEqual({})
+  })
+
+  it('checks pay selects, bank account and typed sensitive fields', () => {
+    const errors = findHrEmployeePayErrors({ ...createEmptyHrEmployeeForm(), pay_basis: 'weekly', payment_method: 'bank' })
+    expect(Object.keys(errors).sort()).toEqual(['bank_account_no', 'pay_basis'])
+    expect(findHrEmployeePayErrors({ ...createEmptyHrEmployeeForm(), payment_method: 'bank', has_stored_bank_account: true })).toEqual({})
+    expect(findHrEmployeePayErrors({ ...createEmptyHrEmployeeForm(), tin: '12345' })).toHaveProperty('tin')
+  })
+})
+
+describe('buildHrEmployeePayPayload', () => {
+  it('sends only pay fields and omits a blank bank account', () => {
+    const payPayload = buildHrEmployeePayPayload({ ...createEmptyHrEmployeeForm(), pay_basis: 'daily', payment_method: 'cash', bank_name: ' ', tin: '123-456-789' })
+    expect(payPayload).toEqual({
+      is_substituted_filing: false,
+      is_minimum_wage_earner: false,
+      pay_basis: 'daily',
+      payment_method: 'cash',
+      bank_name: null,
+    })
+  })
+
+  it('sends a typed bank account as digits', () => {
+    const payPayload = buildHrEmployeePayPayload({ ...createEmptyHrEmployeeForm(), payment_method: 'bank', bank_account_no: '1234 5678-9012' })
+    expect(payPayload.bank_account_no).toBe('123456789012')
   })
 })

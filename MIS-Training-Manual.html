@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIS Training Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.5; color: #1c2430; margin: 0;
+  }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: #0f3b4c; line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; }
+  h2 { font-size: 15pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.2pt solid #c9a227; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1mm; font-family: "Segoe UI", Arial, sans-serif; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+  th { background: #0f3b4c; color: #fff; text-align: left; padding: 1.8mm 2mm; font-weight: 600; }
+  td { border: 0.5pt solid #b9c4cc; padding: 1.6mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f7f9; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef2f5; padding: 0 1mm; }
+  .part { page-break-before: always; }
+  .nobreak { page-break-inside: avoid; }
+  .cover { page-break-after: always; text-align: center; padding-top: 45mm; }
+  .cover .rule { width: 60mm; height: 1.4mm; background: #c9a227; margin: 6mm auto; }
+  .cover h1 { font-size: 34pt; margin-bottom: 2mm; }
+  .cover .sub { font-size: 14pt; color: #3d5866; margin-bottom: 3mm; }
+  .cover .meta { font-size: 10pt; color: #5b6b76; margin-top: 60mm; line-height: 1.8; }
+  .box { border-left: 3pt solid #c9a227; background: #fbf7ea; padding: 3mm 4mm; margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .box.info { border-left-color: #2b7a8c; background: #eef6f8; }
+  .box.warn { border-left-color: #b03a2e; background: #fbeeec; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .box .label { display: block; font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #6b5a13; margin-bottom: 1mm; }
+  .box.info .label { color: #1d5c6b; }
+  .box.warn .label { color: #8c2b21; }
+  .lead { font-size: 11.5pt; color: #33454f; }
+  .toc { font-size: 10pt; }
+  .toc div { padding: 1mm 0; border-bottom: 0.4pt dotted #b9c4cc; }
+  .toc .l1 { font-weight: 700; margin-top: 3mm; border-bottom: none; color: #0f3b4c; }
+  .toc .l2 { padding-left: 6mm; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 0.3mm 1.6mm; border-radius: 1mm; text-transform: uppercase; letter-spacing: 0.3pt; }
+  .sev-critical { background: #7b1a13; color: #fff; }
+  .sev-high { background: #b03a2e; color: #fff; }
+  .sev-medium { background: #c9a227; color: #2b2405; }
+  .sev-low { background: #4b7d5d; color: #fff; }
+  .small { font-size: 8.5pt; color: #5b6b76; }
+  .cols2 { column-count: 2; column-gap: 8mm; }
+  .step { margin: 0 0 2mm; }
+  .step b { color: #0f3b4c; }
+  .example { border: 0.5pt solid #b9c4cc; border-radius: 1.5mm; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; font-size: 9.5pt; page-break-inside: avoid; }
+  .example .label { font-weight: 700; color: #2b7a8c; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.4pt; display: block; margin-bottom: 1mm; }
+  .example p:last-child { margin-bottom: 0; }
+  .risk { page-break-inside: avoid; margin-bottom: 5mm; }
+  .risk h3 { margin-top: 0; }
+  .risk table { margin-bottom: 2mm; }
+  .risk td:first-child { width: 32mm; font-weight: 600; background: #f4f7f9; }
+  .risk tr:nth-child(even) td:first-child { background: #f4f7f9; }
+  .coverimg { width: 100%; height: 38mm; background: linear-gradient(135deg, #0f3b4c 0%, #2b7a8c 60%, #c9a227 100%); border-radius: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="coverimg"></div>
+  <div class="rule"></div>
+  <h1>Management Information System</h1>
+  <div class="sub">Training Manual for First-Time Users</div>
+  <div class="rule"></div>
+  <p class="lead">A plain-language guide to every screen, every button and every report<br>of the school MIS &mdash; plus a full risk report at the end.</p>
+  <div class="meta">
+    For school staff: registrar, cashier, accountant, HR, teachers and administrators<br>
+    Edition 1 &nbsp;|&nbsp; December 2026<br>
+    Software version: frontend build <code>3d82ded</code>, backend build <code>4bf291e</code> (branch <code>develop</code>)
+  </div>
+</div>
+
+<h1>How to use this manual</h1>
+
+<p class="lead">This manual teaches you the MIS from zero. It assumes you have never used a school computer system before.</p>
+
+<h3>What the MIS is</h3>
+<p>The MIS is one website that runs the school office. It keeps the list of students, the class lists, the attendance from the RFID gate, the tuition bills, the payments, the accounting books, the employee records and the payroll setup. Every staff member logs in with their own account and sees only the parts that their job needs.</p>
+
+<h3>How the manual is organised</h3>
+<ul>
+  <li><b>Part 1 &ndash; Getting started.</b> Logging in, the screen, the menu, the six staff roles, and the habits that every page shares.</li>
+  <li><b>Parts 2 to 8 &ndash; The work areas.</b> One part per group of the menu: Setup, People, Academics, Billing, Accounting, HR and Payroll, Mobile, Dashboard.</li>
+  <li><b>Part 9 &ndash; A day in the life.</b> Four complete walk-throughs, written as stories.</li>
+  <li><b>Part 10 &ndash; When something goes wrong.</b> The error messages you will really see, and what each one means.</li>
+  <li><b>Part 11 &ndash; Risk report.</b> The weak points of the system, in plain words, with the fix for each one.</li>
+</ul>
+
+<div class="box info">
+  <span class="label">How to read a screen instruction</span>
+  <p>Menu paths look like this: <b>Billing &rarr; Assessments</b>. That means: find the group <i>Billing</i> in the left menu, then click <i>Assessments</i> under it. Words in <b>bold</b> are the names you will see on the screen.</p>
+</div>
+
+<div class="box">
+  <span class="label">The one rule to remember</span>
+  <p>In this system you almost never delete a record that has been used. You <b>deactivate</b> it, or you <b>void</b> it. That keeps the history correct. If a button says <b>Delete</b>, the record is unused and can safely go.</p>
+</div>
+
+<h3>Words used in this manual</h3>
+<table>
+  <tr><th style="width:34mm">Word</th><th>What it means here</th></tr>
+  <tr><td>Record</td><td>One row of information: one student, one payment, one employee.</td></tr>
+  <tr><td>Page / module</td><td>One screen of the system, such as the Students screen.</td></tr>
+  <tr><td>Field</td><td>One box you type into, such as <b>Last name</b>.</td></tr>
+  <tr><td>Filter</td><td>A control at the top of a list that hides rows you do not want to see.</td></tr>
+  <tr><td>Active</td><td>In use and shown in pick lists.</td></tr>
+  <tr><td>Inactive / deactivated</td><td>Kept in the history but hidden from pick lists. It can be brought back.</td></tr>
+  <tr><td>Void</td><td>Cancel a money record without erasing it. The record stays, marked as cancelled, with a reason.</td></tr>
+  <tr><td>Post</td><td>Copy a business event into the accounting books, so the ledgers show it.</td></tr>
+  <tr><td>Assessment</td><td>The bill of one student for one school year. Also called the statement of account.</td></tr>
+  <tr><td>School year</td><td>One year of school, for example 2026&ndash;2027. Everything important is tied to a school year.</td></tr>
+  <tr><td>Term</td><td>A part of the school year: a trimester, a semester or a quarter.</td></tr>
+  <tr><td>Section</td><td>One class group, for example Grade 7 &ndash; Rizal.</td></tr>
+</table>
+
+<h2>Contents</h2>
+<div class="toc">
+  <div class="l1">Part 1 &mdash; Getting started</div>
+  <div class="l2">1.1 Before you log in</div>
+  <div class="l2">1.2 Logging in and out</div>
+  <div class="l2">1.3 Your first login and your password</div>
+  <div class="l2">1.4 The screen: sidebar, top bar and page</div>
+  <div class="l2">1.5 The six staff roles and what each one sees</div>
+  <div class="l2">1.6 Permission matrix (who can do what)</div>
+  <div class="l2">1.7 Habits that work on every page</div>
+  <div class="l2">1.8 Printing</div>
+
+  <div class="l1">Part 2 &mdash; Setup (administrator)</div>
+  <div class="l2">2.1 School years and terms</div>
+  <div class="l2">2.2 Programs, sections and rooms</div>
+  <div class="l2">2.3 Subjects and curriculum</div>
+  <div class="l2">2.4 Class schedules</div>
+  <div class="l2">2.5 User accounts</div>
+
+  <div class="l1">Part 3 &mdash; People (registrar)</div>
+  <div class="l2">3.1 Students</div>
+  <div class="l2">3.2 Enrollment</div>
+  <div class="l2">3.3 Requirements</div>
+  <div class="l2">3.4 Parents</div>
+  <div class="l2">3.5 RFID cards</div>
+  <div class="l2">3.6 Attendance</div>
+
+  <div class="l1">Part 4 &mdash; Academics (teacher)</div>
+  <div class="l2">4.1 My classes and the class list</div>
+  <div class="l2">4.2 The class record and grading</div>
+  <div class="l2">4.3 Report cards</div>
+
+  <div class="l1">Part 5 &mdash; Billing and cashiering</div>
+  <div class="l2">5.1 Fee items and fee schedules</div>
+  <div class="l2">5.2 Payment plans</div>
+  <div class="l2">5.3 Discounts</div>
+  <div class="l2">5.4 Assessments and the statement of account</div>
+  <div class="l2">5.5 Recording payments</div>
+  <div class="l2">5.6 The student ledger</div>
+  <div class="l2">5.7 Day-end and cashier closeout</div>
+  <div class="l2">5.8 Payment holds and promissory notes</div>
+
+  <div class="l1">Part 6 &mdash; Accounting</div>
+  <div class="l2">6.1 Chart of accounts</div>
+  <div class="l2">6.2 Journal entries</div>
+  <div class="l2">6.3 Posting settings and unposted events</div>
+  <div class="l2">6.4 General ledger and financial reports</div>
+  <div class="l2">6.5 Cash control: closeouts and bank deposits</div>
+  <div class="l2">6.6 Government claims and receivables</div>
+  <div class="l2">6.7 Payees, disbursements and the check register</div>
+  <div class="l2">6.8 Accounting periods and year-end close</div>
+
+  <div class="l1">Part 7 &mdash; HR and Payroll</div>
+  <div class="l2">7.1 Departments, positions and document types</div>
+  <div class="l2">7.2 Employees</div>
+  <div class="l2">7.3 Documents, contracts and rate changes</div>
+  <div class="l2">7.4 Statutory tables</div>
+  <div class="l2">7.5 Pay schedules and pay periods</div>
+  <div class="l2">7.6 Pay item types, recurring items and loans</div>
+
+  <div class="l1">Part 8 &mdash; Mobile app, notifications and dashboard</div>
+  <div class="l2">8.1 Student and parent accounts</div>
+  <div class="l2">8.2 What students and parents see</div>
+  <div class="l2">8.3 The dashboard</div>
+
+  <div class="l1">Part 9 &mdash; A day in the life</div>
+  <div class="l2">9.1 The registrar on enrollment day</div>
+  <div class="l2">9.2 The cashier at the counter</div>
+  <div class="l2">9.3 The teacher at the end of a quarter</div>
+  <div class="l2">9.4 The accountant at month-end</div>
+
+  <div class="l1">Part 10 &mdash; When something goes wrong</div>
+  <div class="l2">10.1 Error messages and messages you may see</div>
+  <div class="l2">10.2 The ten questions new users ask</div>
+
+  <div class="l1">Part 11 &mdash; Risk report</div>
+  <div class="l2">11.1 How to read the risk report</div>
+  <div class="l2">11.2 Summary table of all risks</div>
+  <div class="l2">11.3 The risks in detail</div>
+  <div class="l2">11.4 What the system already does well</div>
+  <div class="l2">11.5 The ten actions to take first</div>
+  <div class="l2">11.6 Risk register you can copy</div>
+</div>
+
+<div class="part">
+<h1>Part 1 &mdash; Getting started</h1>
+
+<h2>1.1 Before you log in</h2>
+<p>The MIS is a website. It runs in a normal browser. Use a recent Chrome, Edge or Firefox on a laptop or desktop. A tablet works but some tables are wide.</p>
+<ul>
+  <li><b>You need an account.</b> The administrator creates it for you. You cannot sign yourself up.</li>
+  <li><b>You need your school e-mail address</b> and the password given to you.</li>
+  <li><b>You need the address of the system.</b> It looks like <code>http://127.0.0.1:5180</code> on a test machine, or a normal web address in the school.</li>
+  <li><b>You need a stable internet or school network connection.</b> The system saves to a server. Nothing is stored only on your laptop.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">Do not share a login</span>
+  <p>Every action is stamped with the account that did it: a payment shows who recorded it, a closeout shows who counted the cash, an HR file shows who opened it. If two people share one account, that record becomes useless as proof. Ask the administrator for your own account.</p>
+</div>
+
+<h2>1.2 Logging in and out</h2>
+<h3>Log in</h3>
+<ol>
+  <li>Open the browser and type the MIS address.</li>
+  <li>The login screen appears with the school photo on one side and the form on the other.</li>
+  <li>Type your <b>e-mail address</b>.</li>
+  <li>Type your <b>password</b>. It is case-sensitive: <code>Rizal2026</code> is not <code>rizal2026</code>.</li>
+  <li>Click <b>Sign in</b>.</li>
+  <li>The system opens your landing page. For every staff member this is the <b>Dashboard</b>.</li>
+</ol>
+
+<h3>Log out</h3>
+<p>Click your name or the account button at the bottom of the left menu, then <b>Log out</b>. The system deletes the session token on the server, so the browser can no longer act as you.</p>
+
+<div class="box">
+  <span class="label">Always log out on a shared computer</span>
+  <p>The browser keeps you signed in until you log out or the browser data is cleared. The system does not time you out on its own. On the registrar's counter computer, a forgotten session lets the next person act as you.</p>
+</div>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Maria is the cashier. She records three payments, then goes to lunch. She closes the browser window but does not log out. Her seat is taken by a parent who wants to ask about a bill. The parent now has Maria's screen open. Always click <b>Log out</b> before leaving the counter.</p>
+</div>
+
+<h2>1.3 Your first login and your password</h2>
+<p>The administrator gives you a temporary password. The first time you log in, change it.</p>
+<ol>
+  <li>Log in with the temporary password.</li>
+  <li>Open your account menu and choose <b>Change password</b>.</li>
+  <li>Type the old password, then the new one twice.</li>
+  <li>A new password needs at least <b>8 characters</b> and must be typed the same way twice.</li>
+  <li>Save. The system signs you out and you log in again with the new password.</li>
+</ol>
+
+<div class="box info">
+  <span class="label">There is no "forgot password" link</span>
+  <p>If you forget your password, the administrator sets a new temporary one for you on the <b>User accounts</b> page. This is on purpose: it stops a stranger from resetting an account by e-mail. The cost is that you must ask a person.</p>
+</div>
+
+<h2>1.4 The screen: sidebar, top bar and page</h2>
+<p>After login every screen has the same three parts.</p>
+
+<h3>The left sidebar (the menu)</h3>
+<p>The menu is grouped. You only see the groups your role may use.</p>
+<table>
+  <tr><th style="width:30mm">Group</th><th>Screens inside</th></tr>
+  <tr><td>Dashboard</td><td>The welcome page with the school's numbers.</td></tr>
+  <tr><td>People</td><td>Students, Enrollment, Missing requirements, Requirement types, User accounts, RFID Cards, Parents.</td></tr>
+  <tr><td>HR</td><td>Employees, Departments, Positions, Document types, Expiring contracts.</td></tr>
+  <tr><td>Payroll</td><td>Statutory tables, Pay schedules, Pay item types.</td></tr>
+  <tr><td>Attendance</td><td>Today, Records.</td></tr>
+  <tr><td>Setup</td><td>School Years, Programs, Sections, Rooms.</td></tr>
+  <tr><td>Academics</td><td>Subjects, Curriculum, Class schedules, My classes.</td></tr>
+  <tr><td>Billing</td><td>Fee schedules, Payment plans, Discount types, Student discounts, Assessments, Payments, Day-end, Payment holds.</td></tr>
+  <tr><td>Accounting</td><td>Chart of accounts, Journal entries, General ledger, Closeouts, Deposits, Government claims, Payees, Disbursements, Posting settings, Trial balance, Income statement, Balance sheet, AR aging, Government receivables, Check register, Periods.</td></tr>
+</table>
+
+<h3>The top bar</h3>
+<ul>
+  <li><b>School year badge.</b> Shows the active school year. If the wrong year is active, every list you open will show the wrong year. Check it before you work.</li>
+  <li><b>Term badge.</b> Shows the active term, for example "2nd Trimester".</li>
+  <li><b>Account button.</b> Change your password or log out.</li>
+</ul>
+
+<h3>The page</h3>
+<p>Most pages have the same shape, top to bottom:</p>
+<ol>
+  <li>A title, and a button on the right for the main action, such as <b>Add student</b>.</li>
+  <li>A row of filters: a search box, drop-downs, sometimes a date range.</li>
+  <li>The list or table of records, with a row of page numbers at the bottom.</li>
+  <li>Row actions on the right of each line: <b>Edit</b>, <b>Deactivate</b>, or a link into the detail page.</li>
+</ol>
+
+<h2>1.5 The six staff roles and what each one sees</h2>
+<p>A role is a job label. Your role decides which menu groups appear. The system has six staff roles and two mobile roles.</p>
+
+<table>
+  <tr><th style="width:24mm">Role</th><th>Plain description</th><th>What this role can open</th></tr>
+  <tr>
+    <td><b>admin</b></td>
+    <td>The person with the master key. Usually the school head or the MIS owner.</td>
+    <td>Everything. Only the admin can create school years, programs, sections, rooms, fee schedules, payment plans, discounts and user accounts. Only the admin approves disbursement vouchers, activates statutory tables, posts and undoes the year-end close, and reopens a closed accounting period.</td>
+  </tr>
+  <tr>
+    <td><b>registrar</b></td>
+    <td>Front office: students, class lists, records, parents, RFID cards.</td>
+    <td>Students, Enrollment, Requirements, Parents, RFID, Attendance, Sections (view), Class schedules, Subjects, Curriculum, Students' grades and report cards, and read-only billing (assessments, payments, ledger). Cannot record or void a payment.</td>
+  </tr>
+  <tr>
+    <td><b>cashier</b></td>
+    <td>The person at the money counter.</td>
+    <td>Dashboard, Assessments and Payments (read), the student ledger, receipts, Payment holds, and Day-end. Can record a payment, void only the payment they recorded today, and close their own day.</td>
+  </tr>
+  <tr>
+    <td><b>accountant</b></td>
+    <td>Keeps the books and checks the cash.</td>
+    <td>All of Accounting, plus read-only Billing, plus dashboard money panels. Verifies cashier closeouts, makes bank deposits, approves nothing (approval is admin only), closes and reopens accounting periods.</td>
+  </tr>
+  <tr>
+    <td><b>hr</b></td>
+    <td>Employee records and payroll setup.</td>
+    <td>All of the HR and Payroll groups: employees, departments, positions, document types, contracts, statutory tables, pay schedules, pay item types, recurring items and loans.</td>
+  </tr>
+  <tr>
+    <td><b>teacher</b></td>
+    <td>Classroom work only.</td>
+    <td>Dashboard, My classes, the class list, the class record, and report cards. Nothing about money, people files or setup. The cashier, in turn, cannot see class lists.</td>
+  </tr>
+  <tr>
+    <td><b>student</b> (mobile)</td>
+    <td>A learner with the phone app.</td>
+    <td>Own grades, own attendance, notifications.</td>
+  </tr>
+  <tr>
+    <td><b>parent</b> (mobile)</td>
+    <td>A linked guardian with the phone app.</td>
+    <td>Each linked child's grades and attendance, notifications.</td>
+  </tr>
+</table>
+
+<div class="box info">
+  <span class="label">One person, more than one role</span>
+  <p>An account can hold several roles. A small school often gives the registrar the cashier role too. The menu then shows both sets of pages. This is convenient, but it removes the check that two different people handle records and money. See risk R6 in Part 11.</p>
+</div>
+
+<h2>1.6 Permission matrix (who can do what)</h2>
+<p>Rows are the work. Columns are the roles. <b>F</b> = full (add, edit, deactivate). <b>R</b> = read only. <b>&ndash;</b> = no access.</p>
+<table>
+  <tr><th>Work area</th><th>admin</th><th>registrar</th><th>cashier</th><th>accountant</th><th>hr</th><th>teacher</th></tr>
+  <tr><td>Dashboard</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+  <tr><td>Students</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Enrollment</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Requirements</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Parents and RFID cards</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Attendance Today / Records</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>School years, programs, sections, rooms</td><td>F</td><td>R (sections)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Subjects, curriculum</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R</td></tr>
+  <tr><td>Class schedules</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R (own timetable)</td></tr>
+  <tr><td>My classes, class record, report cards</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>F</td></tr>
+  <tr><td>Fee schedules, payment plans, discounts</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Assessments, statement of account</td><td>F</td><td>F</td><td>R</td><td>R</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Payments: record</td><td>F</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Payments: void</td><td>Any payment</td><td>&ndash;</td><td>Own payment, same day</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Day-end (own closeout)</td><td>F</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Closeout verify / reopen</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Accounting (books, reports, deposits)</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Disbursement approve</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>R</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Year-end close post / undo</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>Prepare only</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>HR and Payroll</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td></tr>
+  <tr><td>Statutory table activate</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R</td><td>&ndash;</td></tr>
+  <tr><td>User accounts</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+</table>
+<p class="small">Source: the route role map in the frontend and the role middleware in the backend. If a button is missing, your role is the reason. The system hides it; it does not fail after you click.</p>
+
+<h2>1.7 Habits that work on every page</h2>
+
+<h3>Search first, then filter</h3>
+<p>The search box looks in names and numbers. The drop-downs narrow by category. Use both, then clear them. A list that seems empty is usually filtered.</p>
+
+<h3>Pagination</h3>
+<p>Long lists show a page at a time (15 or 20 rows). The page numbers sit under the table. Changing a filter brings you back to page 1.</p>
+
+<h3>Deactivate, do not delete</h3>
+<p>When a record has been used, the system offers <b>Deactivate</b>. An inactive student, subject or fee item stays in history but disappears from pick lists and new records. You can reactivate later. <b>Delete</b> appears only for records with no history, such as a section typed by mistake.</p>
+
+<h3>Confirm what you typed</h3>
+<p>Forms check the basics before saving: required fields, number formats, dates. If something is wrong, a red message appears under the field and nothing is saved. Read the field message, fix it, save again.</p>
+
+<h3>Watch the small message at the corner</h3>
+<p>The system shows a short message after every save, for example "Payment recorded". A red message means the action failed. A red 403 message means your role is not allowed.</p>
+
+<h3>Two-person rules</h3>
+<p>Some actions need a second person: cash closeouts must be verified by the accountant; vouchers must be approved by the admin. Plan for it. Do not promise a supplier a check on the same hour the voucher is typed.</p>
+
+<h3>Dates and time</h3>
+<p>Attendance and cash control use <b>Manila time</b>. A payment belongs to the business day of its <b>payment date</b>, not to the hour you typed it. A late scan is decided by the school's cut-off, which is 07:30 by default.</p>
+
+<h3>The active school year decides everything</h3>
+<p>If a list looks wrong, check the school year badge. Enrollment, billing, attendance and grade screens all read the active year and term. During the change of year, the admin switches the active year on purpose, and staff should be told.</p>
+
+<h2>1.8 Printing</h2>
+<p>Many pages are made for paper: the statement of account, report cards, the class list, the class record, receipts, closeouts, deposits, vouchers, the check register and the financial reports.</p>
+<ol>
+  <li>Open the record.</li>
+  <li>Click <b>Print</b>. The browser print window opens with the paper already formatted.</li>
+  <li>Choose the printer, or <b>Save as PDF</b> to keep a copy.</li>
+  <li>Paper size is already set: portrait for most pages, landscape for the class record.</li>
+</ol>
+<p>Printed pages are forced to black text on white paper, so a colour printer is not needed. Other screen elements are hidden while printing, so the paper shows only the document.</p>
+
+<div class="box">
+  <span class="label">Printing and privacy</span>
+  <p>A printed statement or report card holds a child's name, address, grades and money balance. Do not leave printed pages on the printer tray or the counter. See risk R12.</p>
+</div>
+</div>
+<div class="part">
+<h1>Part 2 &mdash; Setup</h1>
+<p class="lead">Setup is the skeleton of the school. Do it once, carefully, before the first student is enrolled. Only the administrator can change most of these screens.</p>
+
+<div class="box warn">
+  <span class="label">Order matters</span>
+  <p>Follow this order: school year &rarr; terms &rarr; programs &rarr; sections &rarr; rooms &rarr; subjects &rarr; curriculum &rarr; class schedules &rarr; fee schedules &rarr; payment plans &rarr; then students and enrollment. A section needs a school year. A schedule needs a section, a subject, a teacher and a room. If you start in the middle, the drop-downs will be empty.</p>
+</div>
+
+<h2>2.1 School years and terms</h2>
+<p>A school year is one year of school, such as 2026&ndash;2027. Almost every record belongs to a school year. Exactly one year is <b>active</b> at a time, and the badge at the top of the screen shows which.</p>
+
+<h3>Create a school year</h3>
+<ol>
+  <li>Open <b>Setup &rarr; School Years</b>.</li>
+  <li>Click <b>Add school year</b>.</li>
+  <li>Type the name, for example <code>2026-2027</code>.</li>
+  <li>Set the start date and end date.</li>
+  <li>Choose the <b>term type</b>: the pattern the year uses, such as trimesters, semesters or quarters.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Add terms and make one active</h3>
+<ol>
+  <li>On the school year row, click <b>Terms</b>.</li>
+  <li>Add each term with its name and dates.</li>
+  <li>Click <b>Set active</b> on the term that is running now.</li>
+  <li>Close the window. The top bar now shows the active term.</li>
+</ol>
+
+<h3>Make a year active</h3>
+<p>Click <b>Set active</b> on the school year row. The badge changes at once. Every staff member now works in that year.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>It is June 2027. The registrar starts enrolling for 2027&ndash;2028 while the 2026&ndash;2027 year is still running. The admin must not switch the active year yet, or the cashier's payments would land in the wrong year. The safe pattern: finish the old year, print the final reports, then switch the active year on a quiet day and tell all staff.</p>
+</div>
+
+<div class="box">
+  <span class="label">Only one active year and one active term</span>
+  <p>Setting a new active year switches off the old one. The system does not allow two. This is a safety feature: it prevents half the staff from working in one year and half in another.</p>
+</div>
+
+<h2>2.2 Programs, sections and rooms</h2>
+
+<h3>Programs</h3>
+<p>A program is a track or course: a Senior High strand such as STEM or ABM, or a college course. Junior High subjects usually need no program.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Programs</b>.</li>
+  <li>Click <b>Add program</b>. Type the <b>code</b> (for example <code>STEM</code>) and the <b>name</b>.</li>
+  <li>Choose the <b>stage</b> it belongs to: Junior High, Senior High or College.</li>
+  <li>Save. The code is saved in capital letters.</li>
+</ol>
+<p>Use <b>Deactivate</b> when a program stops accepting students. Old sections and grades keep their program.</p>
+
+<h3>Sections</h3>
+<p>A section is one class group, for example "Grade 7 &ndash; Rizal". Sections belong to one school year.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Sections</b>.</li>
+  <li>Pick the <b>school year</b>. This filter is required: sections are always listed per year.</li>
+  <li>Click <b>Add section</b>. Choose the grade level, the program (only for Senior High and College) and type the name.</li>
+  <li>Save. The list shows how many students are enrolled in each section.</li>
+</ol>
+<p>Deleting a section is refused when it already has students or schedules. Deactivate or leave it in the old year instead.</p>
+
+<h3>Rooms</h3>
+<p>Rooms are the physical spaces: classrooms, laboratories, the gym. Record the room type so the schedule page can warn about clashes.</p>
+<ol>
+  <li>Open <b>Setup &rarr; Rooms</b>. Click <b>Add room</b>.</li>
+  <li>Type the name (for example <code>Room 204</code>) and pick the type.</li>
+  <li>Save. Deactivate a room under repair; the timetable keeps the old bookings.</li>
+</ol>
+
+<h2>2.3 Subjects and curriculum</h2>
+
+<h3>Subjects</h3>
+<p>A subject is a thing taught: Mathematics 7, Oral Communication, Accounting 101.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Subjects</b>.</li>
+  <li>Click <b>Add subject</b>. Type the code and the title.</li>
+  <li>Choose the <b>type</b> and the <b>weight group</b>. The weight group decides how the subject counts when the system averages grades and how many units it carries.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Curriculum</h3>
+<p>The curriculum is the list of subjects a grade level must take in a school year, in order. It is the plan, not the class.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Curriculum</b>.</li>
+  <li>Pick the <b>school year</b>. Then pick grade level and program to narrow the list.</li>
+  <li>Click <b>Add entry</b>. Choose the subject, the term number and the sort order.</li>
+  <li>Repeat for each subject.</li>
+  <li>Next year, use <b>Copy</b> to bring last year's list forward, then edit.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Grade 7 has eight subjects. The registrar adds all eight to the 2026&ndash;2027 curriculum for the Junior High stage with term number 1. The group totals at the bottom show the total weight. In 2027&ndash;2028 the admin copies the list, changes one subject, and the new year is ready in a minute.</p>
+</div>
+
+<h2>2.4 Class schedules</h2>
+<p>A class schedule, or timetable, says who teaches which subject, to which section, in which room, at what time.</p>
+<ol>
+  <li>Open <b>Academics &rarr; Class schedules</b>.</li>
+  <li>Pick the school year and the section.</li>
+  <li>Click <b>Add class</b>. Choose the subject, the teacher, and add the meeting days and times. Add the room.</li>
+  <li>Save. If the teacher or the room is already booked at that time, the system refuses the line and names the clash.</li>
+</ol>
+<p>The same page shows the timetable of a section, a teacher or a room. Teachers see their own timetable. Conflicts are the most common setup error: two classes in one room at 09:00 cannot both be saved.</p>
+
+<h2>2.5 User accounts</h2>
+<p>This page creates the staff logins. It is for staff only. Student and parent logins are created from the Students and Parents pages.</p>
+<ol>
+  <li>Open <b>People &rarr; User accounts</b>.</li>
+  <li>Click <b>Add user</b>. Type the full name, the e-mail address and the password twice (at least 8 characters).</li>
+  <li>Tick one or more <b>roles</b>. The roles decide the menu.</li>
+  <li>Save, then give the person the e-mail and the temporary password in person.</li>
+</ol>
+
+<h3>Reset a password</h3>
+<p>Click <b>Reset password</b> on the user's row. Type the new temporary password twice. Tell the person to change it at the first login.</p>
+
+<h3>Deactivate a user who leaves</h3>
+<p>Click <b>Deactivate</b>. The account can no longer log in, but every record it touched keeps its name. Never delete a user who has history; the history would lose its owner.</p>
+
+<div class="box warn">
+  <span class="label">A deactivated user is not signed out at once</span>
+  <p>Deactivation blocks the next login. A session that is already open can keep working until the person logs out, because the system's session tokens do not expire on their own. When a user leaves for a bad reason, also change any shared password they knew.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 3 &mdash; People</h1>
+<p class="lead">This part is the registrar's daily work: students, class placement, requirements, parents, RFID cards and attendance.</p>
+
+<h2>3.1 Students</h2>
+<p>The Students page is the master list of learners.</p>
+
+<h3>Add a student</h3>
+<ol>
+  <li>Open <b>People &rarr; Students</b>.</li>
+  <li>Click <b>Add student</b>.</li>
+  <li>Type the name and the personal details. Fields marked required must be filled.</li>
+  <li>Save. The student exists, but has no class yet.</li>
+</ol>
+
+<div class="box info">
+  <span class="label">A student is not enrolled yet</span>
+  <p>Creating a student does not put the child in a class and does not create a bill. Those are the next two steps: <b>Enrollment</b> and <b>Assessment</b>. This is on purpose: the master list must be usable for applicants.</p>
+</div>
+
+<h3>Find a student</h3>
+<ul>
+  <li>Type part of the name or the student number in the search box. The list narrows as you type.</li>
+  <li>Filter by <b>grade level</b>, or by <b>has RFID</b> to list only students with a card or only those without.</li>
+  <li>The list shows each student's current class, if any.</li>
+</ul>
+
+<h3>Edit, deactivate and delete</h3>
+<p>Click <b>Edit</b> to correct details. A student with records should be <b>deactivated</b>, not deleted. Delete is for a duplicate created by mistake, with no history.</p>
+
+<h3>Give a student an RFID card</h3>
+<ol>
+  <li>Find the student and open the <b>RFID</b> action.</li>
+  <li>Type the card number, or use the assignment screen (section 3.5) to read the card from the scanner.</li>
+  <li>Save. The student now has a card UID.</li>
+</ol>
+
+<h3>Create a mobile account for a student</h3>
+<ol>
+  <li>Open the student's <b>Mobile account</b> action.</li>
+  <li>Click <b>Create account</b>. The system shows a <b>temporary password</b> once.</li>
+  <li>Write it down and give it to the student. They must change it at first login.</li>
+</ol>
+<p>From the same window you can reset the password or deactivate the account. On the Enrollment page there is also a bulk action: <b>Generate accounts for a section</b>, which creates accounts for all students in one section and reports how many were created and how many were skipped.</p>
+
+<h2>3.2 Enrollment</h2>
+<p>Enrollment puts a student into a section for a school year and a term.</p>
+
+<h3>Enroll one student</h3>
+<ol>
+  <li>Open <b>People &rarr; Enrollment</b>.</li>
+  <li>Pick the school year. Pick the term when the school uses terms.</li>
+  <li>Click <b>Enroll student</b>.</li>
+  <li>Search for the student, choose the section, and save.</li>
+  <li>The list now shows the student with a status of <b>enrolled</b>.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">A payment hold stops enrollment</span>
+  <p>If the student has an unpaid hold from a past year, the system refuses the enrollment and names the hold. Clear the hold with the accountant or record a promissory note. This rule protects the school's cash, but it can block a child on the first day. Know the escape route before the rush.</p>
+</div>
+
+<h3>The five things you can do to an enrollment</h3>
+<table>
+  <tr><th style="width:26mm">Action</th><th>What it means</th><th>When to use it</th></tr>
+  <tr><td><b>Move</b></td><td>Same school year, different section.</td><td>The student was placed in the wrong section, or the class was split.</td></tr>
+  <tr><td><b>Drop</b></td><td>The student stops attending.</td><td>The family withdraws. The student keeps the bill for the days attended.</td></tr>
+  <tr><td><b>Transfer</b></td><td>The student leaves for another school.</td><td>The family moves away. Ask for the transfer papers first.</td></tr>
+  <tr><td><b>Complete</b></td><td>The student finished the term or year.</td><td>End of the school year, or end of a term.</td></tr>
+  <tr><td><b>Roll over</b></td><td>Copy a whole section into the next term.</td><td>Term change for the same class group.</td></tr>
+</table>
+
+<h3>Roll a section into the next term</h3>
+<ol>
+  <li>On the Enrollment page, choose the section and click <b>Roll over</b>.</li>
+  <li>The preview shows the target term, the seats left and the students who will be copied.</li>
+  <li>Untick anyone who is not continuing, then confirm. The system reports how many were copied and how many were skipped.</li>
+</ol>
+<p><b>Complete section</b> does the same for finishing a term: every enrolled student is marked complete in that term.</p>
+
+<h3>Check seats</h3>
+<p>Each section shows the number of enrolled students. The rollover preview shows the rooms left. A full section cannot take more students unless the admin raises its capacity.</p>
+
+<h2>3.3 Requirements</h2>
+<p>Requirements are the papers a student must submit: birth certificate, report card, good moral certificate, medical record.</p>
+
+<h3>Set up the list of requirement types</h3>
+<ol>
+  <li>Open <b>People &rarr; Requirement types</b>.</li>
+  <li>Click <b>Add requirement type</b>. Type the name and, if useful, a short description.</li>
+  <li>Save. The type is now available for every student.</li>
+</ol>
+
+<h3>Record one student's papers</h3>
+<ol>
+  <li>Open <b>People &rarr; Students</b> and open the student's <b>Requirements</b> action.</li>
+  <li>Each requirement type is listed with its state: submitted, not submitted, or not needed.</li>
+  <li>Click the state to change it. Add a note when the paper is partial, for example "photocopy only".</li>
+  <li>To keep a scan, click <b>Upload</b> and choose a PDF, JPG or PNG file. The file is stored privately on the server.</li>
+</ol>
+
+<h3>Find who is missing what</h3>
+<ol>
+  <li>Open <b>People &rarr; Missing requirements</b>.</li>
+  <li>Filter by school year, term, grade level, section or requirement type.</li>
+  <li>Read the list and print it. Use it to call parents before the deadline.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Two weeks before opening day, the registrar filters Missing requirements by grade level 7, term 1, requirement type "Birth certificate". The list shows 14 names. She prints it, and the office calls 14 families. On opening day the queue at the counter is short.</p>
+</div>
+
+<h2>3.4 Parents</h2>
+<p>Parents get their own mobile login. You create their account here and link it to one or more children.</p>
+
+<h3>Create a parent account</h3>
+<ol>
+  <li>Open <b>People &rarr; Parents</b>. Click <b>Add parent</b>.</li>
+  <li>Type the name, the <b>mobile number</b> (this is the parent's login name), and the relationship to the child.</li>
+  <li>Choose the student to link. Save.</li>
+  <li>The system shows a <b>temporary password</b> once. Give it to the parent in person or by text message.</li>
+</ol>
+
+<h3>Link and unlink children</h3>
+<p>On a student's <b>Parents</b> action you can link another parent by mobile number and relationship, or unlink one. A parent with two children at the school sees both children in one app.</p>
+
+<h3>Reset, deactivate, reactivate</h3>
+<p>Use the row actions. A deactivated parent cannot log in, but the link to the child is kept for history.</p>
+
+<div class="box">
+  <span class="label">The mobile number is the login name</span>
+  <p>If a parent changes number, create the link again with the new number. Two parents cannot share one number. Take care when typing: a wrong digit gives the app to the wrong person.</p>
+</div>
+
+<h2>3.5 RFID cards</h2>
+<p>The school gate has a card reader. Each student carries a card with a unique number, called the UID. The MIS matches the UID to the student and records attendance.</p>
+
+<h3>Assign a card by scanning it</h3>
+<ol>
+  <li>Open <b>People &rarr; RFID Cards</b>.</li>
+  <li>Click <b>Start scanning</b>. This opens the reader channel for a short window (about five minutes).</li>
+  <li>Tap the card on the reader.</li>
+  <li>The card number appears on the screen. Choose the student, and save.</li>
+</ol>
+<p>The screen updates by itself: the card number arrives in real time, so you do not need to refresh.</p>
+
+<h3>Remove a lost card</h3>
+<p>Open the student's <b>RFID</b> action and clear the card, or delete it. Then issue a new card. A lost card that is not removed lets whoever finds it mark the student present.</p>
+
+<div class="box info">
+  <span class="label">What the number means</span>
+  <p>The card carries only a number, not the student's name. That is good for privacy. It also means anyone holding the card can tap in as that student. Cards are not proof of identity; they are a convenience. See risk R11.</p>
+</div>
+
+<h2>3.6 Attendance</h2>
+
+<h3>Today</h3>
+<ol>
+  <li>Open <b>Attendance &rarr; Today</b>.</li>
+  <li>The summary at the top counts present, late and absent students.</li>
+  <li>The list shows each student who tapped, with the time in and the time out, and the state.</li>
+  <li>Click a line to see the individual taps of that student for the day.</li>
+</ol>
+
+<h3>Records and export</h3>
+<ol>
+  <li>Open <b>Attendance &rarr; Records</b>.</li>
+  <li>Choose the date range.</li>
+  <li>Click <b>Export</b> to download a CSV file. Open it in Excel or Google Sheets.</li>
+</ol>
+
+<h3>How a tap is judged</h3>
+<table>
+  <tr><th style="width:38mm">Rule</th><th>What happens</th></tr>
+  <tr><td>First tap of the day</td><td>Creates the attendance row with time in. The state is <b>present</b>, or <b>late</b> if the time is after the cut-off.</td></tr>
+  <tr><td>Late cut-off</td><td>07:30 by default. The school can change it in the server settings. A time exactly at 07:30 is still on time.</td></tr>
+  <tr><td>Second and later taps</td><td>Alternate between in and out. The row keeps the first time in and the last time out.</td></tr>
+  <tr><td>Two taps within 60 seconds</td><td>The second tap is ignored. It is not saved. This stops a double read by the reader.</td></tr>
+  <tr><td>Unknown card</td><td>The reader shows "Student not found". The tap is not counted.</td></tr>
+  <tr><td>No active school year</td><td>The tap is refused with a clear message. The system cannot file attendance without a year.</td></tr>
+</table>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Jose taps at 07:22. His row says present, in at 07:22. He taps again at 07:23 by mistake: the second tap is ignored. He taps at 16:05 to go home; the row now shows out at 16:05. His parents receive a phone notification for each accepted tap.</p>
+</div>
+
+<div class="box warn">
+  <span class="label">Attendance feeds the parents' app</span>
+  <p>Every accepted tap sends a notification to the linked parents and to the student's app. A wrong card assignment therefore tells the wrong parent that their child arrived. Fix card mistakes the same day.</p>
+</div>
+</div>
+<div class="part">
+<h1>Part 4 &mdash; Academics</h1>
+<p class="lead">Teachers work here. The system turns daily scores into a quarterly grade, and the quarterly grades into a report card.</p>
+
+<h2>4.1 My classes and the class list</h2>
+<ol>
+  <li>Log in and open <b>Academics &rarr; My classes</b>.</li>
+  <li>Choose the school year at the top. The page lists the classes where you are the teacher, and your advisory section.</li>
+  <li>Click a class to open its <b>class list</b>: the students, their details and the ones who left the class.</li>
+  <li>Print the class list when you need a paper copy for the first day.</li>
+</ol>
+<p>The registrar and the admin can open every class list. A teacher sees only their own classes and their advisory section.</p>
+
+<h2>4.2 The class record and grading</h2>
+<p>The class record is the teacher's grade book. It works by <b>quarter</b>. Each quarter has three parts, and each part has a fixed weight for each subject:</p>
+<table>
+  <tr><th style="width:34mm">Part</th><th>Code</th><th>What goes in it</th></tr>
+  <tr><td>Written work</td><td>WW</td><td>Quizzes, seatwork, short tests.</td></tr>
+  <tr><td>Performance task</td><td>PT</td><td>Projects, group work, practical tests, oral recitation.</td></tr>
+  <tr><td>Quarterly assessment</td><td>QA</td><td>The quarterly exam. Only one per quarter.</td></tr>
+</table>
+<p>The weights depend on the subject's <b>weight group</b>. For example, a Junior High science or math subject counts written work 40%, performance task 40% and quarterly assessment 20%. A MAPEH or TLE subject counts 20%, 60% and 20%. The weights appear at the top of the class record, so you do not have to remember them.</p>
+
+<h3>Add an activity</h3>
+<ol>
+  <li>Open <b>My classes</b>, choose a class, then open the <b>class record</b>.</li>
+  <li>Pick the quarter.</li>
+  <li>Click <b>Add activity</b> under the part you need: written work, performance task or quarterly assessment.</li>
+  <li>Type the title, the highest possible score (1 to 999) and, if you like, the date.</li>
+  <li>Save. A column appears in the table.</li>
+</ol>
+
+<h3>Type the scores</h3>
+<ol>
+  <li>Click in a cell and type the score. Leave the cell empty if the student did not take it.</li>
+  <li>Scores may have one decimal place (for example 18.5).</li>
+  <li>Click <b>Save scores</b>. All rows save together, or none. A score above the highest possible score is refused.</li>
+</ol>
+
+<h3>How the grade is computed</h3>
+<p>For each student, the system does this:</p>
+<ol>
+  <li>Adds up the scores in each part and divides by the total possible, to get a percentage for WW, PT and QA.</li>
+  <li>Multiplies each percentage by the weight of its part, and adds the three results. This is the <b>initial grade</b>.</li>
+  <li>Rounds the initial grade to the <b>quarterly grade</b>, using the school's rounding rule.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example (plain numbers)</span>
+  <p>Ana's written work is 85%, her performance task is 90%, her quarterly assessment is 88%. For a subject weighted 40/40/20 the initial grade is 85&times;0.40 + 90&times;0.40 + 88&times;0.20 = 34 + 36 + 17.6 = <b>87.6</b>. The quarterly grade shown on the card is the rounded value.</p>
+</div>
+
+<div class="box">
+  <span class="label">Blank is not zero</span>
+  <p>An empty cell means "not graded yet" and is left out of the average. A typed 0 means the student scored nothing. Choose on purpose: typing 0 to clear a cell lowers the grade.</p>
+</div>
+
+<h3>Submit the quarter</h3>
+<ol>
+  <li>Check the scores one last time.</li>
+  <li>Click <b>Submit quarter</b>.</li>
+  <li>The quarter is now locked. The system stores a copy of every grade exactly as computed at that moment.</li>
+</ol>
+<p>After submit, a later change to a subject's weight group does not change the stored grades. That is the point: the report card you printed stays true.</p>
+
+<h3>Reopen a submitted quarter</h3>
+<p>Only the registrar can reopen. A reason is required and is saved. The stored copy is removed, and the grades are computed fresh at the next submit. Use this for a real correction, not for convenience: the history shows every reopen with its reason.</p>
+
+<div class="box warn">
+  <span class="label">Only the class teacher can write scores</span>
+  <p>The registrar and the adviser can read the class record but cannot type scores. If a teacher is absent, the class must be reassigned to another teacher on the class schedule page. Plan cover before the quarter ends.</p>
+</div>
+
+<h2>4.3 Report cards</h2>
+<h3>One student</h3>
+<ol>
+  <li>Open the class list, then click the student's <b>Report card</b>.</li>
+  <li>Choose the school year.</li>
+  <li>The card shows each subject, the quarterly grades and the final grade, plus attendance.</li>
+  <li>Click <b>Print</b>.</li>
+</ol>
+
+<h3>A whole section</h3>
+<ol>
+  <li>On <b>My classes</b>, open the section's <b>Report cards</b> action.</li>
+  <li>The system prepares every card in the section.</li>
+  <li>Print one by one, or save the print output as a PDF file.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>It is the last day of the quarter. The teacher submits all four classes before lunch. In the afternoon the registrar opens the section report cards and prints 40 cards. Because each quarter was submitted, the numbers on paper match the numbers in the system, and no one can quietly change them later.</p>
+</div>
+
+<div class="box info">
+  <span class="label">Grade levels use quarters</span>
+  <p>Quarterly grading works for Junior High and Senior High. A trimester school year is refused by the class record, because the grading rules are built on four quarters (term 1 covers quarters 1 and 2, term 2 covers quarters 3 and 4). If your school uses trimesters for grading too, this is a gap to discuss before the year starts.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 5 &mdash; Billing and cashiering</h1>
+<p class="lead">This part covers the money that comes in: what the school charges, what each student owes, what was paid, and how the cash is counted at the end of the day.</p>
+
+<h2>5.1 Fee items and fee schedules</h2>
+<p>Two ideas, in this order:</p>
+<ul>
+  <li>A <b>fee item</b> is a thing the school charges for: tuition, miscellaneous, laboratory, ID, books.</li>
+  <li>A <b>fee schedule</b> is the list of fee items and amounts that applies to one grade level (and program) in one school year.</li>
+</ul>
+
+<h3>Create fee items</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Fee schedules</b> and the <b>Fee items</b> panel.</li>
+  <li>Click <b>Add fee item</b>. Type the name and choose the category: tuition, miscellaneous or other.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Create a fee schedule</h3>
+<ol>
+  <li>On <b>Fee schedules</b>, choose the school year.</li>
+  <li>Click <b>Add fee schedule</b>. Choose the grade level and, for Senior High or College, the program. Leave the program empty for all programs.</li>
+  <li>Add the lines: fee item and amount. Mark the tuition lines as tuition, because discounts and plans treat tuition differently.</li>
+  <li>Save. The total appears at the bottom.</li>
+</ol>
+
+<h3>Copy a schedule to a new year</h3>
+<p>Click <b>Copy</b>, choose the source year and the target year. The system copies the schedules and reports how many were copied and which were skipped, usually because a schedule already exists for that level.</p>
+
+<div class="box warn">
+  <span class="label">A schedule is the source of every bill</span>
+  <p>If a schedule is wrong, every student assessed after that gets the wrong bill, and fixing it means reassessing each student. Check the totals with the school head before you assess the first student. Changing a schedule later does not change bills that already exist.</p>
+</div>
+
+<h2>5.2 Payment plans</h2>
+<p>A payment plan decides <b>when</b> the money is due: cash on enrollment, or a down payment plus dated installments.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payment plans</b>. Choose the school year.</li>
+  <li>Click <b>Add payment plan</b>. Type the name, for example "Quarterly &ndash; 4 payments".</li>
+  <li>Set the down payment: a fixed amount or a percentage. A plan with installments needs a down payment.</li>
+  <li>Add the due dates. A plan can have up to 12. Dates must be inside the school year and in order.</li>
+  <li>Optionally add an adjustment: a <b>discount</b> (cash plans only) or a <b>surcharge</b> (installment plans only), fixed or percent. The adjustment applies to tuition only.</li>
+  <li>Save.</li>
+</ol>
+<p>A plan with no due dates is a <b>Cash</b> plan: the whole amount is due at once. Use <b>Copy</b> to bring plans into the next school year; the due dates move with the year.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>The school offers "Cash with 5% discount" and "Quarterly, 10% down, four due dates". The registrar picks a plan when assessing each student. A family that pays in full at once saves 5%. A family on the quarterly plan gets a bill that shows four dated amounts.</p>
+</div>
+
+<h2>5.3 Discounts</h2>
+
+<h3>Discount types</h3>
+<p>A discount type is the catalog entry: "Sibling discount 10% on tuition", "Full scholar 100%", "Government voucher".</p>
+<ol>
+  <li>Open <b>Billing &rarr; Discount types</b>.</li>
+  <li>Click <b>Add discount type</b>. Type the name, choose where it applies (tuition, miscellaneous, other) and the amount: percent or fixed.</li>
+  <li>Mark a <b>government</b> discount type when the money comes from a government program, because the government claims module uses it.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Student discounts</h3>
+<p>This is the actual grant to a student for one school year.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Student discounts</b>. Choose the school year.</li>
+  <li>Click <b>Add student discount</b>. Choose the student and the discount type.</li>
+  <li>Type the reference number and a remark, for example the scholarship letter number.</li>
+  <li>Save.</li>
+</ol>
+<p>Rules you will meet:</p>
+<ul>
+  <li>The same discount type can be given to a student only once in a school year.</li>
+  <li>Only one government discount type per student per year.</li>
+  <li>The discount must fit the student's level. A Senior High discount does not apply to a Grade 7 student.</li>
+  <li>The qualification is checked against the level of the student at the time.</li>
+</ul>
+
+<div class="box">
+  <span class="label">Changing a discount after the bill was made</span>
+  <p>The existing bill does not change by itself. When you add or remove a discount on a student who already has a bill, the system asks you to confirm a <b>re-assessment</b>. Confirm it: the old bill is kept as history and a new bill is created with the new total.</p>
+</div>
+
+<h2>5.4 Assessments and the statement of account</h2>
+<p>An <b>assessment</b> is one student's bill for one school year. It is a snapshot: the amounts are frozen at the moment you save. A later change to a fee schedule does not change it.</p>
+
+<h3>Assess a student</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Assessments</b>. Choose the school year.</li>
+  <li>Click <b>Assess student</b>. The list shows students who are enrolled but have no bill yet.</li>
+  <li>Choose the student. The system finds the matching fee schedule by grade level and program.</li>
+  <li>Choose the payment plan.</li>
+  <li>Check the preview: gross tuition, miscellaneous, other, discounts, the plan adjustment, the <b>net total</b>, the down payment and the installment schedule.</li>
+  <li>Save. The bill is created with a status of <b>current</b>.</li>
+</ol>
+
+<h3>Print the statement of account</h3>
+<ol>
+  <li>Click the assessment row to open the detail page.</li>
+  <li>Click <b>Print</b>. The paper is formatted for A4 portrait and shows the fee lines, the discounts, the net total and the schedule.</li>
+  <li>Give it to the family. This is the document they will pay against.</li>
+</ol>
+
+<h3>Re-assess</h3>
+<p>Click <b>Re-assess</b> when the bill must change: a discount was granted late, the plan changed, or a fee line was wrong. The old bill becomes <b>superseded</b> and stays visible in the history. Payments already made keep their link to the old bill; the new bill shows the balance after those payments.</p>
+
+<div class="box warn">
+  <span class="label">Never reassess to "test" a number</span>
+  <p>Every reassessment creates a new bill in the history. A family or an auditor may ask why the total changed. Write the reason in your own notebook, and keep the printed old statement. The system does not ask you for a reason text on a re-assessment.</p>
+</div>
+
+<h2>5.5 Recording payments</h2>
+<p>Only the cashier and the admin can record a payment. The registrar can look but not touch.</p>
+
+<h3>Take a payment</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Payments</b>.</li>
+  <li>Click <b>Record payment</b>.</li>
+  <li>Search for the student and choose the current bill.</li>
+  <li>Type the amount. It cannot be more than the remaining balance.</li>
+  <li>Choose the <b>method</b>: cash, check, bank transfer, online or card.</li>
+  <li>For anything except cash, type the <b>reference number</b>. The system refuses a non-cash payment without one.</li>
+  <li>Add a remark if useful, then save.</li>
+</ol>
+<p>The system gives the payment a receipt number in the form <code>AR-000001</code>. The numbers run in order with no gaps and no repeats.</p>
+
+<h3>Print the receipt</h3>
+<p>Click <b>Receipt</b> on the payment row, then <b>Print</b>. Give the paper to the payer. The receipt shows the amount, the method, the balance before and after, and who received the money.</p>
+
+<h3>Void a payment</h3>
+<p>Sometimes a payment is wrong: the wrong student, the wrong amount, a bounced check.</p>
+<ol>
+  <li>Find the payment and click <b>Void</b>.</li>
+  <li>Type the reason. The reason is required.</li>
+  <li>Confirm. The record stays, marked cancelled, and the balance goes back up.</li>
+</ol>
+<p>Rules:</p>
+<ul>
+  <li>An <b>admin</b> can void any payment.</li>
+  <li>A <b>cashier</b> can void only a payment they recorded themselves, on the same business day.</li>
+  <li>Nobody can edit a payment. There is no edit button, by design.</li>
+  <li>When the cashier's day is already closed, the system refuses the void until the accountant reopens that day.</li>
+</ul>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>At 15:40 the cashier receives 5,000 pesos for a Grade 8 student. At 15:45 she sees the money was entered on the wrong student. She voids her own payment with the reason "wrong student", then records it again on the correct bill. Both actions are on her own day, and both stay in the history with her name.</p>
+</div>
+
+<h2>5.6 The student ledger</h2>
+<p>The ledger is the one page that answers "what does this family owe, and what did they pay".</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payments</b> and use the student search, or open the student's <b>Ledger</b> from the student list.</li>
+  <li>Choose the school year.</li>
+  <li>Read: the net total, the total paid, the balance, the next amount due, the schedule with each installment marked paid, partial or unpaid, all payments, and any promissory notes.</li>
+</ol>
+<p>Older payments fill the oldest due date first. A due date in the past that is not fully paid is marked overdue.</p>
+
+<h2>5.7 Day-end and cashier closeout</h2>
+<p>At the end of the counter day, the cashier counts the money and closes the day. This is how the school proves the cash matches the records.</p>
+
+<h3>Close your day</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Day-end</b>.</li>
+  <li>The top shows the <b>expected</b> totals: how much cash and how much in checks the system says you received today, based on the payments you recorded.</li>
+  <li>Count the cash drawer. Type the number of each bill and coin. The system adds them up.</li>
+  <li>Type the counted check total.</li>
+  <li>The system shows <b>over</b> or <b>short</b>: counted minus expected. A negative number is short.</li>
+  <li>Add a remark if the amounts do not match, then click <b>Submit</b>.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">After submit, the day is locked</span>
+  <p>Once you submit, no one can record or void a payment on that business day for you. Any late payment must be entered with a different date, or the accountant must reopen the day. Count carefully before you submit.</p>
+</div>
+
+<h3>Verify a closeout (accountant)</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Closeouts</b>.</li>
+  <li>Open the cashier's closeout for the day.</li>
+  <li>Compare the counted amounts with the expected amounts and with the deposit slip.</li>
+  <li>Click <b>Verify</b>. The closeout is approved and becomes available for a bank deposit.</li>
+</ol>
+
+<h3>Reopen a closeout</h3>
+<p>The accountant can reopen a closeout with a written reason. This unlocks the day for that cashier. Expect a question from the auditor about every reopen.</p>
+
+<h2>5.8 Payment holds and promissory notes</h2>
+<p>A <b>hold</b> is an unpaid balance from an earlier school year. A student on hold cannot enroll in the new year.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payment holds</b>. The list shows each student with a balance, the year, the amount and the note state.</li>
+  <li>Search a name to check one family at the counter.</li>
+</ol>
+
+<h3>Give a promissory note</h3>
+<ol>
+  <li>Click <b>Promissory note</b> on the student's row.</li>
+  <li>Type the promised amount and the promise date. The date cannot be in the past.</li>
+  <li>The amount cannot be more than the balance.</li>
+  <li>Save. The hold is lifted for enrollment while the note is active.</li>
+</ol>
+<p>Cancel a note with a reason when the promise is broken. The history keeps the note, its state and the reason.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A parent asks to enroll a child but still owes 4,000 pesos from last year. The cashier cannot clear a past year. The accountant or cashier records a promissory note for 4,000 pesos due on 30 June. The registrar can now enroll the child. If the family does not pay by 30 June, the note is cancelled with a reason and the hold returns.</p>
+</div>
+</div>
+<div class="part">
+<h1>Part 6 &mdash; Accounting</h1>
+<p class="lead">This part is for the accountant and the admin. It turns daily school events into double-entry books, and it controls the cash.</p>
+
+<div class="box info">
+  <span class="label">Double entry in one minute</span>
+  <p>Every entry has two sides: what came in or went out (debit) and where it came from or went to (credit). The two sides must be equal. A payment of 5,000 pesos: debit cash 5,000, credit tuition income 5,000. The books cannot be saved unless the two sides match.</p>
+</div>
+
+<h2>6.1 Chart of accounts</h2>
+<p>The chart of accounts is the list of all accounts the school uses. Each account has a code, a name, a type and a normal balance.</p>
+<table>
+  <tr><th style="width:30mm">Type</th><th>Meaning</th><th>Examples</th></tr>
+  <tr><td>Asset</td><td>What the school owns or is owed.</td><td>Cash on hand, cash in bank, accounts receivable, equipment.</td></tr>
+  <tr><td>Liability</td><td>What the school owes.</td><td>Accounts payable, withholding tax payable, loans.</td></tr>
+  <tr><td>Equity</td><td>The owner's share.</td><td>Fund balance, retained earnings.</td></tr>
+  <tr><td>Income</td><td>Money earned.</td><td>Tuition income, miscellaneous income, government subsidy.</td></tr>
+  <tr><td>Expense</td><td>Money spent to run the school.</td><td>Salaries, utilities, supplies, disallowance.</td></tr>
+</table>
+
+<h3>Add an account</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Chart of accounts</b>.</li>
+  <li>Click <b>Add account</b>. Type the code (for example <code>5110</code>) and the name.</li>
+  <li>Choose the type and, if offered, the subtype. Tick <b>contra</b> only for an account that reduces its group, such as a discount against income.</li>
+  <li>Save.</li>
+</ol>
+<p>An account that is used in an entry or a voucher cannot be deleted. Deactivate it instead. Inactive accounts stay in old reports.</p>
+
+<h2>6.2 Journal entries</h2>
+<p>A journal entry is a manual bookkeeping record. Use it for things the system does not record by itself: depreciation, an adjustment, a correction.</p>
+
+<h3>Make an entry</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Journal entries</b>.</li>
+  <li>Click <b>New journal entry</b>.</li>
+  <li>Set the entry date and type a clear description. Add a reference if you have one, such as an invoice number.</li>
+  <li>Add at least two lines. On each line choose the account, and type an amount in the debit column <i>or</i> the credit column, never both.</li>
+  <li>Check that the debit total equals the credit total.</li>
+  <li>Save as a <b>draft</b>, then click <b>Post</b> when it is final.</li>
+</ol>
+
+<h3>Draft and posted</h3>
+<table>
+  <tr><th style="width:26mm">State</th><th>What it means</th></tr>
+  <tr><td>Draft</td><td>Can still be edited or deleted. No number yet. Not in any report.</td></tr>
+  <tr><td>Posted</td><td>Has a number like <code>JV-000123</code>. Cannot be edited or deleted. It counts in the ledgers and reports.</td></tr>
+</table>
+
+<h3>Reverse an entry</h3>
+<p>You cannot erase a posted entry. To correct it, click <b>Reverse</b>, type the reason and the date. The system makes a new entry with the debits and credits swapped, posts it, and links it to the original. The original stays visible with a note that it was reversed.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>The accountant posts JV-000123 for 50,000 pesos to repairs, then sees it belongs to utilities. She reverses it with the reason "wrong account". JV-000124 appears with the opposite lines, and the corrected entry is posted as JV-000125. The paper trail shows all three, which is exactly what an auditor wants.</p>
+</div>
+
+<h2>6.3 Posting settings and unposted events</h2>
+<p>The system posts billing events to the books automatically: an assessment creates a receivable, a payment creates cash and reduces the receivable. The <b>posting settings</b> page decides which account each kind of event uses.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Posting settings</b>.</li>
+  <li>Each row is a purpose, for example "tuition income" or "cash on hand". Choose the account for each purpose.</li>
+  <li>Save.</li>
+</ol>
+<p>If a purpose has no account, the event cannot be posted. The <b>Unposted events</b> panel lists events waiting for a posting, usually because a mapping was missing or the posting job did not run. Fix the mapping, then click <b>Post pending</b>.</p>
+
+<div class="box warn">
+  <span class="label">Do this before the first payment of the year</span>
+  <p>Set the posting accounts at the start of each school year. If they are missing, payments still record fine at the counter, but the books quietly fall behind. Check the unposted list every week.</p>
+</div>
+
+<h2>6.4 General ledger and financial reports</h2>
+
+<h3>General ledger</h3>
+<p>Choose an account and a date range. The ledger shows every posted line that touched the account, in date order, with a running balance. This is the account's full story.</p>
+
+<h3>Trial balance</h3>
+<p>A list of every account with its total debit and credit as of a date. The two totals must be equal. If they are not, the books have a fault. Use the type filter to see one group, and tick "include zero" to see accounts with no activity.</p>
+
+<h3>Income statement</h3>
+<p>Income minus expenses for a period, ending in net income. Choose the from and to dates. The report separates revenue, contra revenue (discounts), other income, operating expenses and other expenses.</p>
+
+<h3>Balance sheet</h3>
+<p>What the school owns, owes and is worth as of one date. Assets must equal liabilities plus equity. The report shows the net income of the current year separately from prior years.</p>
+
+<h3>AR aging</h3>
+<p>The list of unpaid student balances, split into buckets: current, 1&ndash;30 days, 31&ndash;60, 61&ndash;90, over 90. Filter by school year, grade level or student. At the bottom, a tie-out compares the aging total with the receivable balance in the books and shows the difference. A difference means some charges were never posted.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>At month-end the accountant prints the trial balance and sees it is balanced. She prints the AR aging: total unpaid 1,250,000 pesos, of which 180,000 is over 90 days. She sends the over-90 list to the registrar for follow-up calls. The tie-out difference is zero, so she knows the books and the student bills agree.</p>
+</div>
+
+<h2>6.5 Cash control: closeouts and bank deposits</h2>
+<p>Part 5 covered the cashier side of a closeout. This is the accountant side.</p>
+
+<h3>Verify closeouts</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Closeouts</b>. Filter by date or by cashier.</li>
+  <li>Open a closeout and compare the expected amount with the counted amount. Read the over/short figure.</li>
+  <li>Click <b>Verify</b>. Verified closeouts can be deposited.</li>
+</ol>
+
+<h3>Make a bank deposit</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Deposits</b>. The panel "Undeposited collections" shows the verified closeouts and their total.</li>
+  <li>Click <b>Add deposit</b>. Choose the bank account and the deposit date.</li>
+  <li>Tick the closeouts you are depositing. The cash and check amounts are filled in; adjust them to match the slip.</li>
+  <li>Type the slip reference and save. The deposit gets a number like <code>DS-000001</code>.</li>
+</ol>
+<p>Void a deposit with a reason if it was made in error. The closeouts become undeposited again.</p>
+
+<div class="box">
+  <span class="label">Two pairs of eyes</span>
+  <p>The cashier counts and submits. The accountant verifies and deposits. No single person should do both, even if the system would let an admin do it. Write this rule into the office policy.</p>
+</div>
+
+<h2>6.6 Government claims and receivables</h2>
+<p>Some students study free because a government program pays. The claim module tracks that money from claim to collection.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Government claims</b>.</li>
+  <li>Click <b>Add claim</b>. Choose the school year and the government discount type.</li>
+  <li>The system lists the eligible students: those with that government discount. Tick the ones to include. A line can be refused with a reason, for example a missing document.</li>
+  <li>Save. The claim gets a number like <code>GC-000001</code>.</li>
+  <li>Click <b>Submit</b> when the claim goes to the agency.</li>
+  <li>When money arrives, click <b>Record collection</b> and type the amount and date.</li>
+</ol>
+<p><b>Government receivables</b> shows what each agency still owes, by claim and by aging. Void a collection with a reason if a deposit bounces.</p>
+
+<h2>6.7 Payees, disbursements and the check register</h2>
+
+<h3>Payees</h3>
+<p>A payee is anyone the school pays: a supplier, a utility, a person. Open <b>Accounting &rarr; Payees</b> and add the name, TIN, address, contact details and a default expense account. A payee used by a voucher cannot be deleted.</p>
+
+<h3>Disbursement vouchers</h3>
+<p>A voucher is the paper that authorises a payment out.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Disbursements</b> and click <b>New voucher</b>.</li>
+  <li>Choose the payee. Set the voucher date.</li>
+  <li>Add up to 50 lines: expense (or asset, or liability) account and amount. Add the withholding tax if the payment is subject to it. The net payable is gross minus withholding.</li>
+  <li>Choose how it will be paid: cash, check or bank transfer.</li>
+  <li>Save as a draft. The draft has no number yet.</li>
+  <li>The <b>admin</b> opens it and clicks <b>Approve</b>. The voucher gets a number like <code>DV-000001</code>. The preparer cannot approve their own voucher.</li>
+  <li>The accountant clicks <b>Release</b> and types the release date and the check number or bank reference. The cash is now out, and the books update.</li>
+</ol>
+<table>
+  <tr><th style="width:26mm">State</th><th>What it means</th></tr>
+  <tr><td>Draft</td><td>Being prepared. Editable. No number. No money moved.</td></tr>
+  <tr><td>Approved</td><td>Allowed to pay. Has a number. Editable only within limits.</td></tr>
+  <tr><td>Released</td><td>Paid. A check number or bank reference exists. In the books.</td></tr>
+  <tr><td>Cancelled</td><td>Stopped before payment, with a reason. Keeps its number if it had one.</td></tr>
+  <tr><td>Voided</td><td>Reversed after release, with a reason.</td></tr>
+</table>
+
+<h3>Check register</h3>
+<p>A list of every check released, in check number and date order, with the payee and amount. Print it for the bank reconciliation.</p>
+
+<h2>6.8 Accounting periods and year-end close</h2>
+
+<h3>Periods</h3>
+<p>The <b>Periods</b> page shows the twelve months of a year with their state. Closing a month stops new entries dated inside it, which protects a report you already gave to the board.</p>
+<ol>
+  <li>Open <b>Accounting &rarr; Periods</b> and choose the year.</li>
+  <li>Close the month. If the system warns that some events are unposted, decide: post them first, or close anyway with the warning acknowledged.</li>
+  <li>To change a closed month, the <b>admin</b> reopens it with a written reason.</li>
+</ol>
+
+<h3>Year-end close</h3>
+<ol>
+  <li>The accountant clicks <b>Prepare year-end close</b>. The system checks the year and shows the closing entries it will make.</li>
+  <li>The <b>admin</b> reviews and clicks <b>Post year-end close</b>. Income and expense accounts are closed to equity, and the new year starts clean.</li>
+  <li>If it must be undone, the admin uses <b>Undo</b> with a reason.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">A year-end close is a one-way door in practice</span>
+  <p>Undo exists, but it leaves a trail and can confuse anyone who already read the closed reports. Print the final trial balance, income statement and balance sheet, and have the school head sign them, before the close.</p>
+</div>
+</div>
+<div class="part">
+<h1>Part 7 &mdash; HR and Payroll</h1>
+<p class="lead">This part holds employee records and the payroll setup. It does not compute a full payslip run yet. It records the employee, the rate, the statutory tables, the schedule and the recurring items and loans that a payslip will use.</p>
+
+<h2>7.1 Departments, positions and document types</h2>
+<p>These three lists are the vocabulary of the HR pages. Fill them first.</p>
+<ul>
+  <li><b>Departments</b> &ndash; the units of the school: Administration, Registrar, Finance, Academics, Maintenance.</li>
+  <li><b>Positions</b> &ndash; the job titles, linked to a department: Teacher I, Cashier, Registrar, Utility.</li>
+  <li><b>Document types</b> &ndash; the kinds of employee paper you keep: contract, NBI clearance, medical certificate, diploma.</li>
+</ul>
+<ol>
+  <li>Open <b>HR &rarr; Departments</b> and add each unit.</li>
+  <li>Open <b>HR &rarr; Positions</b>. Add a position and choose its department.</li>
+  <li>Open <b>HR &rarr; Document types</b>. Add each type.</li>
+</ol>
+<p>All three have search and an active/inactive filter. Deactivate instead of delete when the item has been used.</p>
+
+<h2>7.2 Employees</h2>
+<p>This is the employee master file, separate from the login accounts.</p>
+
+<h3>Add an employee</h3>
+<ol>
+  <li>Open <b>HR &rarr; Employees</b>.</li>
+  <li>Click <b>Add employee</b>. Fill the personal details, the position, the department, the date hired and the employment status.</li>
+  <li>Save. The employee page opens.</li>
+</ol>
+
+<h3>The employee page</h3>
+<p>One page holds everything about the person, in panels:</p>
+<table>
+  <tr><th style="width:40mm">Panel</th><th>What it holds</th></tr>
+  <tr><td>Details</td><td>Name, contact, position, department, status. Edit here.</td></tr>
+  <tr><td>Rate history</td><td>Each rate change with its date, amount and who recorded it. Add a change; old rates stay.</td></tr>
+  <tr><td>Documents</td><td>Uploaded files by document type. PDF, JPG or PNG only, with a size limit. Files are stored privately and open through the system, not a public link.</td></tr>
+  <tr><td>Contracts</td><td>The employment contract file, start and end dates. The list feeds Expiring contracts.</td></tr>
+  <tr><td>Sensitive fields</td><td>Government numbers and bank details. Hidden by default. Click <b>Reveal</b> to see one field; the system writes an entry in the audit log with your name and the time.</td></tr>
+  <tr><td>History</td><td>The audit log of changes to this employee.</td></tr>
+  <tr><td>Pay schedule</td><td>Which pay schedule the employee follows, and from when.</td></tr>
+  <tr><td>Recurring items</td><td>Regular additions and deductions: allowances, rent, uniform loan.</td></tr>
+  <tr><td>Loans</td><td>Company loans, the balance, the payments and any adjustment.</td></tr>
+  <tr><td>Login link</td><td>Links the employee to a user account, so the person and the login are one record.</td></tr>
+</table>
+
+<h3>Link an employee to a login</h3>
+<ol>
+  <li>On the employee page, open the <b>Login link</b> panel.</li>
+  <li>Click <b>Link user</b> and choose from the accounts that are not yet linked.</li>
+  <li>Save. Unlink the same way if the person changes job.</li>
+</ol>
+
+<h3>Separate an employee</h3>
+<p><b>Separate</b> records that the person left: the last day, the reason. The record stays for history, and the person drops out of the active list.</p>
+
+<div class="box warn">
+  <span class="label">Sensitive fields are a serious duty</span>
+  <p>The reveal action is logged, but the value is then on your screen and can be photographed. Reveal only what the task needs, and never with a visitor in the room. See risk R12.</p>
+</div>
+
+<h2>7.3 Documents, contracts and rate changes</h2>
+<ul>
+  <li><b>Documents</b> &ndash; upload with a document type. A wrong file can be deleted and uploaded again. Only PDF, JPG and PNG are accepted, and the system checks both the file ending and the real content type.</li>
+  <li><b>Contracts</b> &ndash; upload the contract file and set the start and end dates. The <b>Expiring contracts</b> page lists contracts ending within 30 or 60 days. Use it every month so renewals are not a surprise.</li>
+  <li><b>Rate changes</b> &ndash; add a new rate with its effectivity date. The current rate is the newest one. The history shows every change and who made it, which is the evidence in a salary dispute.</li>
+</ul>
+
+<h2>7.4 Statutory tables</h2>
+<p>Statutory tables are the government contribution rules: SSS, PhilHealth and Pag-IBIG. They come in <b>versions</b>, because the rules change and the old payroll must keep the old rules.</p>
+
+<h3>Create a version</h3>
+<ol>
+  <li>Open <b>Payroll &rarr; Statutory tables</b>.</li>
+  <li>Click <b>New version</b>. Choose the table to copy from, the effectivity dates and the source circular.</li>
+  <li>The new version is a copy. Edit the rows to match the new circular.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Activate a version</h3>
+<p>Only the <b>admin</b> can activate. One version per agency is active at a time. Activating is the moment the new rules start to apply. Check the effective dates and the rows before you click.</p>
+
+<h3>Contribution timings</h3>
+<p>The <b>Contribution timings</b> panel records when each agency's contribution is due, so payroll knows which period it belongs to.</p>
+
+<h3>Preview a contribution</h3>
+<p>Use <b>Preview</b> to see what an employee would contribute under the selected version, before any payroll is run. This is the safe way to check a new table.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A new SSS circular takes effect in January. The HR officer copies the current version, edits the salary brackets, and saves it as "SSS 2027". The admin checks the preview with three sample salaries, then activates it on 1 January. December payroll still reads the old version.</p>
+</div>
+
+<h2>7.5 Pay schedules and pay periods</h2>
+<p>A pay schedule is the rhythm of pay: monthly, semi-monthly, weekly. A pay period is one actual date range inside a year.</p>
+<ol>
+  <li>Open <b>Payroll &rarr; Pay schedules</b>. Click <b>Add pay schedule</b>.</li>
+  <li>Type the name, choose the frequency and the pay day.</li>
+  <li>Save, then click <b>Periods</b> on the row.</li>
+  <li>Choose a year and click <b>Generate</b>. The system creates the dated periods for the year and reports how many it created and how many it skipped.</li>
+  <li>Delete a wrongly generated period only while it is unused.</li>
+</ol>
+
+<h3>Assign a schedule to an employee</h3>
+<ol>
+  <li>Open the employee page and the <b>Pay schedule</b> panel.</li>
+  <li>Choose the schedule and the start date. Save.</li>
+  <li>The current assignment is shown at the top; the old ones stay in the list.</li>
+</ol>
+
+<h2>7.6 Pay item types, recurring items and loans</h2>
+
+<h3>Pay item types</h3>
+<p>These are the names that will appear on a payslip: basic pay, allowance, overtime, holiday pay, tardiness, withholding tax, loan payment.</p>
+<ol>
+  <li>Open <b>Payroll &rarr; Pay item types</b>.</li>
+  <li>Click <b>Add pay item type</b>. Type the name, choose whether it <b>adds</b> or <b>deducts</b>, and pick the account it posts to.</li>
+  <li>Save. The account list comes from the chart of accounts.</li>
+</ol>
+
+<h3>Recurring items</h3>
+<p>A recurring item is an amount that repeats every pay period for one employee.</p>
+<ol>
+  <li>Open the employee's <b>Recurring items</b> panel.</li>
+  <li>Click <b>Add item</b>. Choose the pay item type, the amount and the dates it applies.</li>
+  <li>Save. Edit or delete it while it is not yet used in payroll.</li>
+</ol>
+
+<h3>Loans</h3>
+<ol>
+  <li>Open the employee's <b>Loans</b> panel and click <b>Add loan</b>.</li>
+  <li>Type the principal, the amount to deduct per period and the start date.</li>
+  <li>Save. The loan shows its balance and its deductions.</li>
+  <li>Use <b>Adjustment</b> to correct the balance with an amount and a reason. Use <b>Cancel</b> to stop a loan that will not be collected.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A teacher borrows 12,000 pesos, to be deducted 1,000 pesos per month for 12 months. The HR officer records the loan and the deduction. In month 5 the teacher pays 6,000 pesos in cash. HR opens the loan, adds an adjustment of 6,000 with the reason "cash payment, OR 1234", and the remaining deductions stop four months early.</p>
+</div>
+
+<div class="box">
+  <span class="label">What this module does not do yet</span>
+  <p>It keeps the setup and the inputs. It does not print a payslip or post a payroll run to the books. If your school needs that, it is the next phase of work, not a hidden button.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 8 &mdash; Mobile app, notifications and dashboard</h1>
+
+<h2>8.1 Student and parent accounts</h2>
+<p>Students and parents use a phone app, not this website. Their accounts are created here.</p>
+<table>
+  <tr><th style="width:34mm">Account</th><th>Created on</th><th>Login name</th></tr>
+  <tr><td>Student</td><td>The student's page, or in bulk from the Enrollment page for a whole section</td><td>Given by the system</td></tr>
+  <tr><td>Parent</td><td>The Parents page, then linked to a child</td><td>The parent's mobile number</td></tr>
+</table>
+<p>Both get a temporary password that is shown once. Both must change it at first login, and the app blocks every other screen until they do. Reset a password, deactivate or reactivate from the same page.</p>
+
+<div class="box warn">
+  <span class="label">Write the temporary password down before you close the window</span>
+  <p>It is shown once and cannot be read again. If you lose it, reset the password and a new one appears.</p>
+</div>
+
+<h2>8.2 What students and parents see</h2>
+<ul>
+  <li><b>Grades</b> &ndash; the quarterly and final grades for the school year.</li>
+  <li><b>Attendance</b> &ndash; the days present, late or absent.</li>
+  <li><b>Notifications</b> &ndash; a message each time the student taps the RFID gate, plus school notices.</li>
+  <li><b>Children</b> (parents only) &ndash; a switch between the linked children.</li>
+  <li><b>Password change and log out</b>.</li>
+</ul>
+<p>A parent can see only linked children. A student can see only their own record. Ask the registrar to fix a wrong link; the app cannot do it.</p>
+
+<h2>8.3 The dashboard</h2>
+<p>The dashboard is the landing page. It shows panels by role:</p>
+<table>
+  <tr><th style="width:38mm">Panel</th><th>Who sees it</th><th>What it shows</th></tr>
+  <tr><td>Attendance</td><td>admin, registrar, teacher</td><td>Today's head count, present, late and not yet scanned. A chart of scans per hour from 6:00 to 18:00. The latest ten taps with names and sections. A teacher sees only their own classes.</td></tr>
+  <tr><td>Enrollment</td><td>admin, registrar</td><td>Enrolled count, the count per grade level and program, recent enrollments in the last seven days, and the number of students on hold.</td></tr>
+  <tr><td>Collections</td><td>admin, cashier, accountant</td><td>Money collected today and the trend, with the day's closeout state.</td></tr>
+  <tr><td>Accounting</td><td>admin, accountant</td><td>Cash position, receivables and the month's figures.</td></tr>
+</table>
+<p>A teacher's attendance panel never shows the whole school. That is a privacy rule, not a bug.</p>
+</div>
+<div class="part">
+<h1>Part 9 &mdash; A day in the life</h1>
+<p class="lead">Four short stories. Each one shows the order of the clicks in a real situation.</p>
+
+<h2>9.1 The registrar on enrollment day</h2>
+<p><b>07:40.</b> The registrar logs in and checks the badge: school year 2026&ndash;2027, first trimester. Correct.</p>
+<p><b>07:45.</b> A parent arrives with a Grade 7 child and a birth certificate.</p>
+<ol>
+  <li><b>People &rarr; Students &rarr; Add student.</b> Type the name and details. Save.</li>
+  <li>Open the student's <b>Requirements</b>. Mark the birth certificate as submitted and upload the scan.</li>
+  <li><b>People &rarr; Enrollment &rarr; Enroll student.</b> Search the name, pick section "Grade 7 &ndash; Rizal", save.</li>
+  <li>The system accepts the enrollment, so there is no hold from an earlier year.</li>
+  <li>The parent asks about the bill. The registrar opens <b>Billing &rarr; Assessments</b> and sees no bill yet. She explains that the billing office assesses after enrollment, and writes the queue number.</li>
+</ol>
+<p><b>09:10.</b> A student without a card. The registrar opens <b>RFID Cards</b>, clicks <b>Start scanning</b>, taps the new card, picks the student, saves. The student can now tap at the gate.</p>
+<p><b>11:30.</b> Three families have no birth certificate. She opens <b>Missing requirements</b>, filters Grade 7 and the requirement type, prints the list, and gives it to the office assistant for calls.</p>
+<p><b>16:50.</b> She logs out, not just closes the window.</p>
+
+<h2>9.2 The cashier at the counter</h2>
+<p><b>08:00.</b> The cashier logs in and opens <b>Billing &rarr; Payments</b>.</p>
+<p><b>08:05.</b> A parent pays 8,000 pesos in cash for a Grade 9 student.</p>
+<ol>
+  <li><b>Record payment.</b> Search the student, choose the current bill.</li>
+  <li>Amount 8,000. Method cash. Save.</li>
+  <li>The system gives <code>AR-000001</code>. She prints the receipt and gives it to the parent.</li>
+</ol>
+<p><b>10:20.</b> A check payment. She types the check number as the reference. The system refuses a blank reference, so she cannot forget.</p>
+<p><b>14:00.</b> She sees that the 8,000 was entered on the wrong student.</p>
+<ol>
+  <li>Find the payment, click <b>Void</b>, type "wrong student", confirm.</li>
+  <li>Record the payment again on the correct student.</li>
+  <li>Both actions carry her name and the time.</li>
+</ol>
+<p><b>17:00.</b> <b>Day-end.</b> The expected cash is 23,500. She counts the drawer: 23,000. Short by 500. She recounts, finds a 500 note under the tray, updates the denomination counts. The difference is zero. She submits.</p>
+<p><b>17:05.</b> A parent arrives to pay. The system refuses the payment because the day is closed. She explains, and the payment is dated the next day, or the accountant reopens the day.</p>
+
+<h2>9.3 The teacher at the end of a quarter</h2>
+<p><b>Monday.</b> The teacher opens <b>My classes</b>, then the class record for Mathematics 7, quarter 2.</p>
+<ol>
+  <li>Under written work she adds "Quiz 3", highest score 30.</li>
+  <li>She types the 42 scores and saves. One score is 31, and the system refuses it. She fixes it to 13, a typo, and saves again.</li>
+  <li>Under performance task she adds "Group project", highest score 50, and enters the scores.</li>
+  <li>Under quarterly assessment she adds "Quarterly exam", highest score 60. The system allows only one exam.</li>
+</ol>
+<p><b>Friday.</b> She checks the computed quarterly grades, finds one blank cell for an absent student, and decides to leave it blank with a note in her own record. She clicks <b>Submit quarter</b>.</p>
+<p><b>Next week.</b> A score was encoded as 15 instead of 51. She asks the registrar to reopen quarter 2 with the reason "wrong score, student 24". The registrar reopens, the teacher corrects, she submits again. The reopen and both submits are in the history.</p>
+
+<h2>9.4 The accountant at month-end</h2>
+<ol>
+  <li><b>Accounting &rarr; Unposted events.</b> Two events are waiting because the "miscellaneous income" account was not mapped. She sets the mapping on <b>Posting settings</b>, then posts the pending events.</li>
+  <li><b>Closeouts.</b> She verifies the four cashier closeouts of the month. One is short by 120 pesos with a remark; she notes it for the school head.</li>
+  <li><b>Deposits.</b> She creates two deposits, ticks the verified closeouts, types the slip references, and saves.</li>
+  <li><b>Trial balance.</b> Balanced. She prints it.</li>
+  <li><b>Income statement</b> for the month, and <b>Balance sheet</b> as of month-end. She prints both.</li>
+  <li><b>AR aging.</b> The tie-out difference is zero. She exports the over-90 list for follow-up.</li>
+  <li><b>Periods.</b> She closes the month.</li>
+</ol>
+<p>Total time: about one hour. The signed printouts go into the month's folder.</p>
+</div>
+
+<div class="part">
+<h1>Part 10 &mdash; When something goes wrong</h1>
+
+<h2>10.1 Error messages and messages you may see</h2>
+<table>
+  <tr><th style="width:52mm">What you see</th><th>What it means</th><th>What to do</th></tr>
+  <tr><td>You are sent back to the login screen</td><td>Your session was cleared, or the account was deactivated.</td><td>Log in again. If it repeats, ask the admin to check your account.</td></tr>
+  <tr><td>"This action is unauthorized" or a red 403 message</td><td>Your role is not allowed to do this.</td><td>Ask the person with the right role. Do not ask for a new role unless your job really needs it.</td></tr>
+  <tr><td>"The given data was invalid" with red text under fields</td><td>The form has a problem. The text under the field says which.</td><td>Read that text, fix the field, save again. Nothing was saved.</td></tr>
+  <tr><td>An amount is refused on a payment</td><td>The amount is more than the remaining balance.</td><td>Check the ledger. Take the correct amount, or overpayment must be handled another way.</td></tr>
+  <tr><td>A payment has no reference number error</td><td>The method is not cash, so a reference is required.</td><td>Type the check number, transfer reference or OR number.</td></tr>
+  <tr><td>"The student is on hold; settle the previous balance"</td><td>An earlier school year is unpaid.</td><td>Record a promissory note, or collect the old balance, then enroll again.</td></tr>
+  <tr><td>The quarter is locked</td><td>It was already submitted.</td><td>Ask the registrar to reopen it with a reason.</td></tr>
+  <tr><td>The class or room is already booked</td><td>The teacher, room or section has another class at that time.</td><td>Change the time, the teacher or the room. The message names the clash.</td></tr>
+  <tr><td>The business day is closed</td><td>Your closeout for that day was submitted.</td><td>Ask the accountant to reopen the day, or use the next business date.</td></tr>
+  <tr><td>An account, subject, section or plan cannot be deleted</td><td>It is already used in a record.</td><td>Deactivate it instead. History needs it.</td></tr>
+  <tr><td>A voucher cannot be approved</td><td>You are the person who prepared it, or you are not an admin.</td><td>Ask another admin to approve.</td></tr>
+  <tr><td>The report card has no grades</td><td>The class record for that quarter was not submitted.</td><td>Ask the teacher to submit the quarter.</td></tr>
+  <tr><td>"No school year is active"</td><td>The active year was switched off, or none was set.</td><td>The admin sets an active year.</td></tr>
+  <tr><td>"Student not found" at the gate</td><td>The card UID is not linked to a student.</td><td>Assign the card on the RFID Cards page.</td></tr>
+  <tr><td>The page looks empty</td><td>A filter is hiding rows, or the active year is wrong.</td><td>Clear the filters. Check the school year badge.</td></tr>
+  <tr><td>The screen will not save and nothing is red</td><td>Likely a lost network connection.</td><td>Do not click twice. Refresh, check whether the record exists, then retry once.</td></tr>
+</table>
+
+<h2>10.2 The ten questions new users ask</h2>
+<h3>1. I forgot my password. What now?</h3>
+<p>Ask the admin. There is no self-service reset. The admin sets a temporary password on <b>User accounts</b>.</p>
+
+<h3>2. Why can I not see the Billing menu?</h3>
+<p>Your role does not include it. A teacher and an HR officer never see billing.</p>
+
+<h3>3. Can I delete a wrong payment?</h3>
+<p>No. Void it with a reason. The record stays, marked cancelled, because the cash history must be complete.</p>
+
+<h3>4. Why does the student not appear in the assessment list?</h3>
+<p>Only enrolled students with no current bill appear. Check the enrollment first, then the school year filter.</p>
+
+<h3>5. Why is the attendance list missing a student?</h3>
+<p>The student did not tap, has no card, or the card is linked to another student. Check the card, then use the manual process your school agreed on.</p>
+
+<h3>6. Can I fix a wrong attendance time?</h3>
+<p>Not from the screen. The system records taps, and there is no edit button. Use the school's paper exception log and tell the admin, because this is a known gap (risk R20).</p>
+
+<h3>7. Why did a discount not change the bill?</h3>
+<p>The bill is a frozen snapshot. Add the discount, confirm the re-assessment, and print the new statement.</p>
+
+<h3>8. Why can the cashier not record a payment after 5 p.m.?</h3>
+<p>The cashier closed the day. The day is locked until the accountant reopens it.</p>
+
+<h3>9. Can two people use the same login?</h3>
+<p>They can, but do not. Every record names the account, so a shared login makes the record useless as proof.</p>
+
+<h3>10. Is my work saved if my laptop dies?</h3>
+<p>Yes, once the screen says it saved. Nothing is stored only in the browser. But the server itself needs a backup plan, which is risk R3 in the next part.</p>
+</div>
+
+<div class="part">
+<h1>Part 11 &mdash; Risk report</h1>
+<p class="lead">This part lists what can go wrong with the system, in plain words, with the fix for each item. It is written for school managers, not for programmers.</p>
+
+<div class="box info">
+  <span class="label">What this report is based on</span>
+  <p>This review read the source code of the website and the server, the route and role rules, the login and password code, the session settings, the database rules, and the automated test suite. It did <b>not</b> include a live penetration test, a review of the real server configuration, a review of the school's written policies, or a review of the mobile app code. A production server can be better or worse than the example settings in the code.</p>
+</div>
+
+<h2>11.1 How to read the risk report</h2>
+<p>Each risk has four labels:</p>
+<table>
+  <tr><th style="width:30mm">Label</th><th>Meaning</th></tr>
+  <tr><td><b>What it is</b></td><td>The weak point, in one sentence.</td></tr>
+  <tr><td><b>What it means</b></td><td>The same thing in everyday words, with an example.</td></tr>
+  <tr><td><b>Level</b></td><td>Critical: stop and fix now. High: fix this term. Medium: plan it. Low: keep an eye on it.</td></tr>
+  <tr><td><b>Fix</b></td><td>The practical action, and who owns it.</td></tr>
+</table>
+<p>The level combines how likely the problem is with how much damage it does. A rare problem that leaks every student record is still critical.</p>
+
+<h2>11.2 Summary table of all risks</h2>
+<table>
+  <tr><th style="width:12mm">ID</th><th>Risk</th><th style="width:22mm">Area</th><th style="width:20mm">Level</th></tr>
+  <tr><td>R1</td><td>No limit on login attempts: passwords can be guessed by a machine</td><td>Access</td><td><span class="tag sev-critical">Critical</span></td></tr>
+  <tr><td>R2</td><td>Login sessions never expire, and the key is kept in the browser</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R3</td><td>No backup and restore procedure; one server holds everything</td><td>Data safety</td><td><span class="tag sev-critical">Critical</span></td></tr>
+  <tr><td>R4</td><td>Weak example passwords and a demo account</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R5</td><td>No second factor at login</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R6</td><td>One person can hold every role; no forced separation of duties</td><td>Controls</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R7</td><td>Almost no audit trail for changes to bills, grades, setup and master data</td><td>Controls</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R8</td><td>The gate scan address is open to anyone on the network</td><td>Attendance</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R9</td><td>Error details can leak if the live server is left in debug mode</td><td>Access</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R10</td><td>Privacy law duties are not built into the system</td><td>Privacy</td><td><span class="tag sev-high">High</span></td></tr>
+  <tr><td>R11</td><td>RFID cards can be copied and do not prove who is holding them</td><td>Attendance</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R12</td><td>Personal data is easy to print, export and leave on a desk</td><td>Privacy</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R13</td><td>No HTTPS rule, so passwords and data can travel in clear text</td><td>Access</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R14</td><td>Weak password rules and temporary passwords shown on screen</td><td>Access</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R15</td><td>A cashier can void a payment alone; an accountant can reopen a day alone</td><td>Cash</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R16</td><td>No attendance correction process for a forgotten card</td><td>Attendance</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R17</td><td>Notifications depend on a background worker that nobody watches</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R18</td><td>E-mail sending is not set up, so mail-based alerts do not arrive</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R19</td><td>Uploaded files and the database are stored on the same server, with no off-site copy</td><td>Data safety</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R20</td><td>Fixed 07:30 late rule and no trimester grading support</td><td>Rules</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R21</td><td>No monitoring or alerting; failures are found by users</td><td>Operations</td><td><span class="tag sev-medium">Medium</span></td></tr>
+  <tr><td>R22</td><td>Outside services (push, real-time) receive student data</td><td>Privacy</td><td><span class="tag sev-low">Low</span></td></tr>
+  <tr><td>R23</td><td>The payroll module records inputs but does not produce payslips</td><td>Scope</td><td><span class="tag sev-low">Low</span></td></tr>
+</table>
+
+<h2>11.3 The risks in detail</h2>
+
+<div class="risk">
+<h3>R1 &mdash; No limit on login attempts <span class="tag sev-critical">Critical</span></h3>
+<table>
+  <tr><td>What it is</td><td>The login page accepts an unlimited number of attempts. Only the gate scan addresses are rate-limited, not the login.</td></tr>
+  <tr><td>What it means</td><td>A person or a simple script can try thousands of passwords on one account. Passwords must be at least 8 characters, but nothing stops <code>password1</code> or the school name plus a year. There is also no lockout after repeated failures and no record of failed attempts.</td></tr>
+  <tr><td>Example</td><td>A former employee knows the admin's e-mail. A free tool tries common passwords overnight. By morning it has the admin account, which can approve vouchers and change any record.</td></tr>
+  <tr><td>Why it matters</td><td>The admin account is the master key. Every other control in this report can be bypassed with it.</td></tr>
+  <tr><td>Fix</td><td>Add a login rate limit and a temporary lockout after about 5 failures, and log failed attempts. Until then, use long passwords of at least 12 characters with a number and a symbol, and keep the admin account for one named person only.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R2 &mdash; Sessions never expire, and the key sits in the browser <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The login token has no expiry setting, and the website keeps the token and the user record in the browser's local storage.</td></tr>
+  <tr><td>What it means</td><td>Once you log in, the browser can act as you until you press Log out. Closing the tab does not end the session. Anyone who opens that browser profile later is you. A malicious script on the page could also read the stored token.</td></tr>
+  <tr><td>Example</td><td>The cashier closes the window at 5 p.m. without logging out. The cleaning staff uses the same computer at 7 p.m., presses the browser's restore button, and the cashier's dashboard appears, logged in.</td></tr>
+  <tr><td>Why it matters</td><td>Shared office computers are normal in schools. A stolen session can record, void or approve money movements.</td></tr>
+  <tr><td>Fix</td><td>Set a token lifetime (for example 8 hours) and a shorter idle timeout on the server. Train every user to log out. Turn on the operating system's screen lock after 2 minutes. Consider a browser profile per role.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R3 &mdash; No backup and restore procedure <span class="tag sev-critical">Critical</span></h3>
+<table>
+  <tr><td>What it is</td><td>Nothing in the code takes a scheduled backup, tests a restore, or copies data to a second place. The development copy uses a single database file on one disk.</td></tr>
+  <tr><td>What it means</td><td>One failed disk, one accidental deletion, one stolen laptop or one bad update can erase the school's enrollment, billing, accounting and HR records. There is no second copy to go back to.</td></tr>
+  <tr><td>Example</td><td>The server's disk fails in June, at the peak of enrollment. The last export anyone remembers is from March. Fees, payments and grades for three months are gone, and parents have receipts the school cannot match.</td></tr>
+  <tr><td>Why it matters</td><td>This is the risk most likely to end the system's use in the school, and it is also the cheapest to fix.</td></tr>
+  <tr><td>Fix</td><td>Take a daily automatic database backup, keep 30 days, and store a copy on a different machine or in cloud storage. Once a month, restore a backup into a test copy and check that the data is complete. Write the restore steps on one page and name the person who does it. Do this before the next enrollment season.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R4 &mdash; Weak example passwords and a demo account <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example settings ship with an admin address and the password <code>123</code>, and the seed data creates a demo cashier account.</td></tr>
+  <tr><td>What it means</td><td>If the live server is set up from the example file and nobody changes it, the first password anyone would guess opens the master account. The demo cashier is a second known login.</td></tr>
+  <tr><td>Example</td><td>The system is installed in a hurry in July. The installer copies the example file, seeds the data and forgets the admin password. In August a student tries <code>admin@gmail.com</code> with <code>123</code> and gets in.</td></tr>
+  <tr><td>Why it matters</td><td>It is a complete bypass of the login screen with no skill needed.</td></tr>
+  <tr><td>Fix</td><td>At install time, set a long unique admin password and a real admin address. Delete or deactivate the demo cashier. Add a first-login forced password change for every new staff account, as the mobile app already does.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R5 &mdash; No second factor at login <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>A password is the only proof of identity. There is no code by phone, no authenticator app, no device approval.</td></tr>
+  <tr><td>What it means</td><td>If a password is guessed, seen over a shoulder, written on a note or reused from another site, the account is open. Adding a second step means a stolen password alone is not enough.</td></tr>
+  <tr><td>Example</td><td>The accountant uses the same password for the MIS and for an online shop. The shop is breached, the password appears in a list, and someone logs into the school's books.</td></tr>
+  <tr><td>Why it matters</td><td>The admin and accountant accounts can move money and change the books. They deserve the strongest login.</td></tr>
+  <tr><td>Fix</td><td>Plan a second factor for admin, accountant and HR accounts first. In the meantime, use unique passwords stored in a password manager, and never reuse a school password anywhere else.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R6 &mdash; One person can hold every role <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>An account can carry several roles at once. A small school can easily give one person admin, registrar, cashier and accountant.</td></tr>
+  <tr><td>What it means</td><td>Many good controls in this system assume two people: the cashier counts and the accountant verifies; one person prepares a voucher and another approves it. If one person holds both roles, the check becomes a formality, and an error or theft leaves no independent witness.</td></tr>
+  <tr><td>Example</td><td>The registrar is also the cashier. She enrolls a student, records the payment, voids it later, and closes the day. Nothing in the system stops her. The school discovers the gap only when a parent complains about a balance.</td></tr>
+  <tr><td>Why it matters</td><td>Separation of duties is the cheapest fraud control a school has. Combining roles removes it.</td></tr>
+  <tr><td>Fix</td><td>Write a rule: no one holds both a money role and a money-checking role. Keep the admin account for one named person, used only for approvals. Review the role list every year.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R7 &mdash; Almost no audit trail for important changes <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>Employee sensitive-field reveals and HR records have an audit log. Most other changes do not keep a before-and-after history: edits to students, fee schedules, assessments, discounts, grades after a reopen, and setup records.</td></tr>
+  <tr><td>What it means</td><td>The system records who created a record and who posted or voided money. It does not reliably record who changed a fee amount, a discount, a student's details or a grade, or what the value was before. You can see the current state, not the story.</td></tr>
+  <tr><td>Example</td><td>A parent disputes a 2,000-peso discount that disappeared. The bill shows no discount. Nobody can prove whether it was never granted or granted and later removed, or by whom.</td></tr>
+  <tr><td>Why it matters</td><td>In a dispute, in an audit, or in a privacy complaint, "we cannot tell" is a bad answer. It also makes quiet misuse hard to detect.</td></tr>
+  <tr><td>Fix</td><td>Add a change log for master data and money records: who, when, field, old value, new value. Until then, keep printed statements at each change of bill, and a paper log of discounts granted with a signature.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R8 &mdash; The gate scan address is open to the network <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The attendance scan address (<code>POST /api/scan</code>) needs no login. It only has a request limit of 60 per minute per address. Any device that can reach the server can call it.</td></tr>
+  <tr><td>What it means</td><td>The card reader has to work without a password, which is reasonable. The side effect is that anyone on the school network who knows a card number can mark that student present from a phone, or send a flood of fake taps to bury the real ones.</td></tr>
+  <tr><td>Example</td><td>A student learns their own card number from the reader, writes a small script, and marks themselves present from home every morning through a school Wi-Fi connection.</td></tr>
+  <tr><td>Why it matters</td><td>Attendance data drives parent notifications and is used in school records. Fake taps make the data untrustworthy.</td></tr>
+  <tr><td>Fix</td><td>Give the reader a shared secret key in a request header, and put the scan address on the school network only, not the public internet. Add a review report of taps per device or per address.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R9 &mdash; Error details can leak in debug mode <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example server settings turn on debug mode, which shows technical details of errors. There is no written production checklist that says to turn it off.</td></tr>
+  <tr><td>What it means</td><td>Debug pages can show file paths, database queries and configuration values to whoever triggers the error. That is a map for an attacker and a leak of internal detail for everyone else.</td></tr>
+  <tr><td>Example</td><td>A malformed link produces a full error page listing the server folder names and part of a database query. A curious student screenshots it and shares it.</td></tr>
+  <tr><td>Why it matters</td><td>It turns a small bug into an information leak, and it looks unprofessional to parents.</td></tr>
+  <tr><td>Fix</td><td>Set debug off on the live server, test one forced error to confirm that only a friendly message appears, and write the setting into the deployment checklist. Log the detail to a file only the administrator can read.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R10 &mdash; Privacy law duties are not built in <span class="tag sev-high">High</span></h3>
+<table>
+  <tr><td>What it is</td><td>The system holds names, addresses, birth dates, government numbers, bank details, grades and attendance of children. It has no consent record, no privacy notice, no retention or deletion rule, no data export for a person, and no breach procedure.</td></tr>
+  <tr><td>What it means</td><td>Under the Data Privacy Act, a school is a personal information controller. It must tell people what it collects and why, keep the data safe, keep it only as long as needed, and report a serious breach. The software does not do any of this for you; it is policy and paperwork that the school must add.</td></tr>
+  <tr><td>Example</td><td>A parent asks for a copy of everything the school holds about their child, and asks for it to be deleted after transfer. Staff must assemble it by hand from six screens, and there is no agreed answer on deletion because grades and money records must be kept.</td></tr>
+  <tr><td>Why it matters</td><td>This is a legal duty with fines, not only a good practice. Schools also face reputational damage when a child's data leaks.</td></tr>
+  <tr><td>Fix</td><td>Adopt a privacy notice, a consent form at enrollment, a retention schedule (for example keep money and grade records 10 years, delete applicant data after one year), an access-request procedure, and a breach response plan with a named officer. Name a Data Protection Officer.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R11 &mdash; RFID cards can be copied and do not prove identity <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The card holds only a number. Cheap cards can be read and copied. No photo, PIN or second check is involved in a gate tap.</td></tr>
+  <tr><td>What it means</td><td>One student can hand a card to a friend, or copy it, and the friend's arrival is recorded as the owner's. The system cannot tell who held the card.</td></tr>
+  <tr><td>Example</td><td>A student who arrives late asks a classmate to tap their card at 07:15. The record says present, the parent gets "arrived" at 07:15, and the late arrival is invisible.</td></tr>
+  <tr><td>Why it matters</td><td>Attendance becomes advisory, not evidence. The parent notification becomes wrong information.</td></tr>
+  <tr><td>Fix</td><td>Treat the gate as a convenience system. Keep a teacher's daily roll check for the official record. Use cards that are harder to copy if the budget allows. Remove lost cards at once.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R12 &mdash; Personal data is easy to print and export <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Report cards, statements, class lists, closeouts and attendance records all print, and attendance exports to a CSV file. There is no watermark, no "confidential" marking and no export log.</td></tr>
+  <tr><td>What it means</td><td>A file on a desktop or a stack of paper on a counter can leave the school without anyone noticing. A CSV file is easy to forward by chat.</td></tr>
+  <tr><td>Example</td><td>The registrar exports the attendance of all students to a CSV for a report, saves it on the shared drive, and the file is still there two years later, readable by every staff account.</td></tr>
+  <tr><td>Why it matters</td><td>Most real data leaks in schools are not hackers; they are ordinary files in the wrong place.</td></tr>
+  <tr><td>Fix</td><td>Set a rule: exports go to a named folder, get deleted after use, and are never sent by personal chat. Add a "confidential" footer to printouts. Clean the printer tray. Restrict shared-drive folders by role.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R13 &mdash; No HTTPS rule <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example addresses use plain <code>http</code>. Nothing in the system forces an encrypted connection.</td></tr>
+  <tr><td>What it means</td><td>Without HTTPS, the password at login and every page of student data travel readable across the network. Anyone with access to the same Wi-Fi can capture them.</td></tr>
+  <tr><td>Example</td><td>Staff use the school's open guest Wi-Fi. A visitor runs a small capture tool and collects several login sessions in one morning.</td></tr>
+  <tr><td>Why it matters</td><td>It undoes the value of strong passwords, because the password itself is visible on the way in.</td></tr>
+  <tr><td>Fix</td><td>Serve the system only over HTTPS with a valid certificate, force the redirect, and keep staff on a separate network from guests. Test that <code>http</code> redirects to <code>https</code>.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R14 &mdash; Weak password rules and temporary passwords on screen <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Staff passwords need only 8 characters. There is no check for common passwords, no expiry, no reuse history, and no forced change at first login. Temporary passwords are shown once on the screen.</td></tr>
+  <tr><td>What it means</td><td>People choose easy passwords, keep them for years, and reuse them. A temporary password can be photographed or read by the next person at the counter.</td></tr>
+  <tr><td>Example</td><td>The new cashier's temporary password is <code>mis12345</code>. It is written on a sticky note stuck to the monitor for a month.</td></tr>
+  <tr><td>Why it matters</td><td>Weak passwords are the most common way accounts are taken over.</td></tr>
+  <tr><td>Fix</td><td>Raise the minimum to 12 characters, block the 100 most common passwords, force a change at first staff login, and hand temporary passwords in a sealed envelope. Never write them on the monitor.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R15 &mdash; A cashier can void a payment alone; an accountant can reopen a day alone <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>A cashier may void any payment they recorded on the same day, with a reason but no second approval. An accountant may reopen a closed day, with a reason but no second approval.</td></tr>
+  <tr><td>What it means</td><td>The rules are sensible for ordinary mistakes, and better than most schools have. But a dishonest cashier can take cash, void the payment, then close the day with the money missing and a vague reason. A dishonest accountant can reopen a verified day and change its record.</td></tr>
+  <tr><td>Example</td><td>A cashier receives 5,000 pesos, voids the receipt as "wrong entry", keeps the cash and closes the day short. The only trace is a void reason that nobody reads.</td></tr>
+  <tr><td>Why it matters</td><td>It is a small but real path to cash loss, and it relies on someone noticing a reason text.</td></tr>
+  <tr><td>Fix</td><td>Require a supervisor's approval for any void above a set amount, and for every reopen. Review the void list and the reopen list every week, with the school head's initials.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R16 &mdash; No way to correct attendance for a forgotten card <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Attendance comes only from taps. There is no manual entry or edit screen, and no "late slip" function.</td></tr>
+  <tr><td>What it means</td><td>A student who forgets the card, or whose card is broken, is absent until the card is fixed. Staff must correct this outside the system, so the official record and the system record disagree.</td></tr>
+  <tr><td>Example</td><td>Ten students forget their cards on the first rainy day. The system shows ten absences. The teacher's paper roll shows them present. The parent app shows absent, and parents call the office all morning.</td></tr>
+  <tr><td>Why it matters</td><td>A wrong attendance record damages trust in the whole system, quickly.</td></tr>
+  <tr><td>Fix</td><td>Add a supervised manual attendance entry with a reason and an audit trail. Until then, keep a paper exception log signed by the teacher, and use it when attendance is reviewed.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R17 &mdash; Notifications depend on an unwatched background worker <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Parent and student messages are sent by a background queue. If the worker is not running, the tap is still recorded but the message is not sent. A failed send is written to a log file.</td></tr>
+  <tr><td>What it means</td><td>Silent failure. Parents simply do not get the arrival message, and nobody at school notices unless someone checks the log.</td></tr>
+  <tr><td>Example</td><td>The server restarts after a power cut. The web service comes back, the queue worker does not. A whole week of taps sends no notifications, and parents assume the system is broken.</td></tr>
+  <tr><td>Why it matters</td><td>The notification is a promised service to parents. Quiet failure looks like the school stopped caring.</td></tr>
+  <tr><td>Fix</td><td>Run the queue worker as a supervised service that restarts itself, and set up a daily check that the last 24 hours of taps produced messages. Show a warning in the app when a scan was recorded but the notification failed.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R18 &mdash; E-mail is not really sent <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The example settings send e-mail to a log file instead of a mail server.</td></tr>
+  <tr><td>What it means</td><td>Any feature that depends on e-mail, such as a future password reset or a notice to a parent, quietly writes to a file. Nobody receives it.</td></tr>
+  <tr><td>Example</td><td>The office tells parents "watch your e-mail for the statement". No mail is ever sent, because the mail setting was never changed.</td></tr>
+  <tr><td>Fix</td><td>Configure a real mail account, send one test message to a real inbox, and write the test into the setup checklist. Keep phone and paper as fallbacks.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R19 &mdash; Files and database sit on one machine, with no off-site copy <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>Uploaded requirement scans, HR documents and contracts are stored on the server's own disk. The database is on the same machine.</td></tr>
+  <tr><td>What it means</td><td>A fire, theft or disk failure takes the records and the paperwork in one event. A cloud storage option exists in the code, but the needed package is not installed, so the school cannot switch to it yet.</td></tr>
+  <tr><td>Example</td><td>The office computer is stolen. The database backup is on a USB stick in the same drawer. Both are gone.</td></tr>
+  <tr><td>Fix</td><td>Keep one copy of the database and the uploaded files off site, encrypted. Finish the cloud storage setup, or copy the backup folder to a cloud drive nightly. Test a restore.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R20 &mdash; Fixed late rule and no trimester grading <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>The late cut-off is one setting (07:30 by default) for the whole school. Grading is built on four quarters and refuses a trimester school year.</td></tr>
+  <tr><td>What it means</td><td>Different grade levels or shifts cannot use different cut-offs. A school that grades by trimester cannot use the class record and report cards as built.</td></tr>
+  <tr><td>Example</td><td>The Senior High shift starts at 08:00, so an 07:45 arrival is marked late, which is wrong for that shift. Or a trimester school reaches the class record and finds it will not open.</td></tr>
+  <tr><td>Why it matters</td><td>It forces manual workarounds in the most visible part of the system.</td></tr>
+  <tr><td>Fix</td><td>Decide the rule before the year starts. Ask for a per-shift cut-off and trimester grading support if the school needs them. Until then, tell parents and teachers the rule in writing.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R21 &mdash; No monitoring or alerting <span class="tag sev-medium">Medium</span></h3>
+<table>
+  <tr><td>What it is</td><td>There is no health check, no uptime monitor and no alert when errors increase. Problems are found when a user cannot work.</td></tr>
+  <tr><td>What it means</td><td>An outage at 08:00 on enrollment day is discovered at the counter, with a queue of parents. A slow disk or a full disk is discovered when saving fails.</td></tr>
+  <tr><td>Example</td><td>The disk fills with log files over a weekend. On Monday the first payment cannot be saved, and the cashier calls the admin, who is not on site.</td></tr>
+  <tr><td>Why it matters</td><td>Downtime during enrollment and collection days costs the school real money and goodwill.</td></tr>
+  <tr><td>Fix</td><td>Add a simple uptime check every 5 minutes with an alert to the admin's phone, a disk-space alert, and a weekly look at the error log. Keep one named person on call in enrollment week.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R22 &mdash; Outside services receive student data <span class="tag sev-low">Low</span></h3>
+<table>
+  <tr><td>What it is</td><td>Phone notifications go through a push service, and the card assignment screen uses a real-time message service. Both are outside the school's servers.</td></tr>
+  <tr><td>What it means</td><td>Small pieces of student data, such as a name and an arrival time, pass through a supplier. The supplier's terms, location and security become part of the school's privacy duty.</td></tr>
+  <tr><td>Example</td><td>A parent notification reads "Jose arrived at 07:22". That message is stored briefly by the push provider.</td></tr>
+  <tr><td>Why it matters</td><td>It is a normal and small exposure, but it must be listed in the privacy notice and covered by a supplier agreement.</td></tr>
+  <tr><td>Fix</td><td>List the suppliers in the privacy notice, keep the message text to the minimum, and check that the accounts are under school control, not a personal e-mail.</td></tr>
+</table>
+</div>
+
+<div class="risk">
+<h3>R23 &mdash; Payroll is setup only <span class="tag sev-low">Low</span></h3>
+<table>
+  <tr><td>What it is</td><td>The HR and payroll module records employees, rates, statutory tables, schedules, recurring items and loans. It does not compute or print a payslip, and it does not post a payroll run to the books.</td></tr>
+  <tr><td>What it means</td><td>A school that expects the MIS to run payroll will still need a spreadsheet or another system. Two sets of numbers mean two chances to disagree.</td></tr>
+  <tr><td>Example</td><td>HR records a loan deduction, then the payroll clerk computes pay in a spreadsheet and forgets the loan. The employee is overpaid for three months.</td></tr>
+  <tr><td>Why it matters</td><td>It is a scope gap, not a fault. It becomes a risk only if staff assume the payslip is done.</td></tr>
+  <tr><td>Fix</td><td>Say clearly in training that payslips are outside the system for now. Keep one owner for the loan list. Ask for the payroll run as the next phase if the school wants one system.</td></tr>
+</table>
+</div>
+
+<h2>11.4 What the system already does well</h2>
+<p>A fair report lists the strong points too. These controls reduce risk today:</p>
+<table>
+  <tr><th style="width:52mm">Control</th><th>Why it matters</th></tr>
+  <tr><td>Roles are checked on the server, not only hidden in the menu</td><td>Typing a web address directly does not open a page your role cannot use. Both the menu and the server enforce the same list.</td></tr>
+  <tr><td>Money records are never edited or deleted</td><td>Payments, closeouts, deposits, claims and posted journal entries are voided or reversed with a reason. The history stays complete.</td></tr>
+  <tr><td>Document numbers have no gaps</td><td>Receipts (AR), journal vouchers (JV), deposits (DS), claims (GC) and disbursement vouchers (DV) are allocated inside the save. A failed save does not burn a number.</td></tr>
+  <tr><td>Bills and grades are frozen snapshots</td><td>A later change to a fee schedule or a subject weight does not rewrite an old bill or a submitted grade.</td></tr>
+  <tr><td>Two-person rules exist where they matter most</td><td>A voucher preparer cannot approve their own voucher; a cashier cannot verify their own closeout; only an admin posts the year-end close.</td></tr>
+  <tr><td>The server computes the grades</td><td>The browser cannot send a made-up quarterly grade. The server applies the weights and rounds the result.</td></tr>
+  <tr><td>Duplicate scans are ignored</td><td>A double read by the gate reader within 60 seconds cannot create two records.</td></tr>
+  <tr><td>Files are private</td><td>Uploaded documents open through the system with a login, not through a public link. File types are checked twice.</td></tr>
+  <tr><td>Login does not reveal which accounts exist</td><td>A wrong password and an unknown address give the same message, so an attacker cannot build a list of valid accounts easily.</td></tr>
+  <tr><td>The mobile app forces a password change</td><td>A student or parent with a temporary password cannot use the app until they set their own.</td></tr>
+  <tr><td>Strong automated tests</td><td>About 3,760 server tests and about 2,000 website tests run on every change. Most of the rules above are protected by a test, so a future change is less likely to break them.</td></tr>
+</table>
+
+<h2>11.5 The ten actions to take first</h2>
+<ol>
+  <li><b>Back up daily and test a restore.</b> Do it this week. (R3)</li>
+  <li><b>Add a login rate limit and lockout.</b> Five failures, then a short block. (R1)</li>
+  <li><b>Set a session lifetime and train everyone to log out.</b> (R2)</li>
+  <li><b>Change the admin password, remove the demo cashier, and turn debug off on the live server.</b> (R4, R9)</li>
+  <li><b>Put the system behind HTTPS and keep staff off the guest network.</b> (R13)</li>
+  <li><b>Close the gate scan address with a shared key and a network rule.</b> (R8)</li>
+  <li><b>Write the separation-of-duties rule and review the role list.</b> (R6)</li>
+  <li><b>Add a change log for bills, discounts, grades and setup records.</b> (R7)</li>
+  <li><b>Adopt the privacy notice, consent form, retention schedule and breach plan.</b> Name a Data Protection Officer. (R10)</li>
+  <li><b>Add a supervised manual attendance entry, and a weekly review of voids and reopens.</b> (R15, R16)</li>
+</ol>
+
+<div class="box">
+  <span class="label">A realistic schedule</span>
+  <p>Items 1 to 4 in the first two weeks. Items 5 to 7 before the next enrollment. Items 8 to 10 in the next term. Give each item one named owner and a date, or it will not happen.</p>
+</div>
+
+<h2 style="page-break-before: always">11.6 Risk register you can copy</h2>
+<p>Copy this table into a spreadsheet. Add an owner and a due date for each line. Review it every quarter.</p>
+<table>
+  <tr><th>ID</th><th>Risk</th><th>Level</th><th>Owner</th><th>Action</th><th>Due</th><th>Status</th></tr>
+  <tr><td>R1</td><td>No login attempt limit</td><td>Critical</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R2</td><td>Sessions never expire</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R3</td><td>No backup and restore</td><td>Critical</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R4</td><td>Weak example passwords</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R5</td><td>No second factor</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R6</td><td>All roles in one person</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R7</td><td>No change log</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R8</td><td>Open gate scan address</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R9</td><td>Debug mode can leak detail</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R10</td><td>Privacy duties not built in</td><td>High</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R11</td><td>Cards can be copied</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R12</td><td>Print and export exposure</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R13</td><td>No HTTPS rule</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R14</td><td>Weak password rules</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R15</td><td>Single-person void and reopen</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R16</td><td>No attendance correction</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R17</td><td>Unwatched queue worker</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R18</td><td>E-mail not configured</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R19</td><td>Files on one machine</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R20</td><td>Fixed late rule, no trimester</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R21</td><td>No monitoring</td><td>Medium</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R22</td><td>Outside services see data</td><td>Low</td><td></td><td></td><td></td><td>Open</td></tr>
+  <tr><td>R23</td><td>Payroll is setup only</td><td>Low</td><td></td><td></td><td></td><td>Open</td></tr>
+</table>
+
+<div class="box warn">
+  <span class="label">One last word for the school head</span>
+  <p>The software is well built in the places that are hard to fix later: money history, numbering, grade snapshots and role checks. Its weak places are the ones that need a decision from people, not from code: backups, password habits, separation of duties, privacy paperwork and monitoring. Those are cheap to fix now and very expensive to fix after an incident.</p>
+</div>
+</div>
+
+</body>
+</html>

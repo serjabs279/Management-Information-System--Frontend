@@ -78,7 +78,15 @@ describe('buildReportCard blocks', () => {
     expect(blocks.map((block) => block.averageText)).toEqual(['88.25', '90.00'])
     const threeQuarterBlock = buildReportCard(buildCard([buildSubject(1, null, [1, 2, 3])], [])).blocks[0]
     expect(threeQuarterBlock.quarterNumbers).toEqual([1, 2, 3])
+    expect(threeQuarterBlock.quarterLabels).toEqual(['Q1', 'Q2', 'Q3'])
     expect(threeQuarterBlock.rows[0].quarterTexts).toHaveLength(3)
+  })
+
+  it('(3b) labels trimester periods as T1 to T3', () => {
+    const trimesterCard = { ...buildCard([buildSubject(1, 1, [1]), buildSubject(2, 2, [2])], []), school_year: { id: 9, name: '2026-2027', term_type: 'trimester' } }
+    const { blocks } = buildReportCard(trimesterCard)
+    expect(blocks.map((block) => block.title)).toEqual(['1st Trimester', '2nd Trimester'])
+    expect(blocks.map((block) => block.quarterLabels)).toEqual([['T1'], ['T2']])
   })
 
   it('(4) shows the average and descriptor, or dashes when missing', () => {

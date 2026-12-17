@@ -8,6 +8,7 @@ import {
 } from '@/utils/enrollmentStatus.js'
 import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import { STUDENT_GENDER_OPTIONS } from '@/utils/studentForm.js'
+import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 
 export const ROSTER_BASE_COLUMNS = Object.freeze(
@@ -17,6 +18,13 @@ export const ROSTER_BASE_COLUMNS = Object.freeze(
     { key: 'lrn', label: 'LRN' },
     { key: 'gender', label: 'Gender' },
     { key: 'status', label: 'Status' },
+  ].map((column) => Object.freeze(column)),
+)
+
+export const PROFILE_COLUMNS = Object.freeze(
+  [
+    { key: 'birthdate', label: 'Birthdate' },
+    { key: 'age', label: 'Age' },
   ].map((column) => Object.freeze(column)),
 )
 
@@ -36,6 +44,8 @@ export const LEFT_STATUSES = Object.freeze([
 ])
 
 const GUARDIAN_PROBE_KEY = 'guardian_name'
+const PROFILE_PROBE_KEY = 'birth_date'
+const BIRTH_DATE_PATTERN = /^(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})$/
 const SORT_OPTIONS = Object.freeze({ sensitivity: 'base' })
 
 function isRecordObject(record) {
@@ -52,9 +62,16 @@ export function hasGuardianFields(rosterGroups) {
   return allRows.some((rosterRow) => Object.hasOwn(rosterRow, GUARDIAN_PROBE_KEY))
 }
 
-export function buildRosterColumns(isGuardianVisible) {
-  if (!isGuardianVisible) return [...ROSTER_BASE_COLUMNS]
-  return [...ROSTER_BASE_COLUMNS, ...GUARDIAN_COLUMNS]
+export function hasProfileFields(rosterGroups) {
+  if (!isRecordObject(rosterGroups)) return false
+  const allRows = [...listRows(rosterGroups.listedRows), ...listRows(rosterGroups.leftRows)]
+  return allRows.some((rosterRow) => Object.hasOwn(rosterRow, PROFILE_PROBE_KEY))
+}
+
+export function buildRosterColumns(isGuardianVisible, isProfileVisible = false) {
+  const profileColumns = isProfileVisible ? PROFILE_COLUMNS : []
+  const guardianColumns = isGuardianVisible ? GUARDIAN_COLUMNS : []
+  return [...ROSTER_BASE_COLUMNS, ...profileColumns, ...guardianColumns]
 }
 
 function compareNames(firstRow, secondRow) {
@@ -69,6 +86,27 @@ function compareNames(firstRow, secondRow) {
 function buildGenderText(gender) {
   const genderOption = STUDENT_GENDER_OPTIONS.find((option) => option.value === gender)
   return genderOption ? genderOption.label : NO_VALUE_LABEL
+}
+
+export function calculateAge(birthDateIso, todayDate = new Date()) {
+  const dateParts = String(birthDateIso ?? '').match(BIRTH_DATE_PATTERN)?.groups
+  if (!dateParts) return null
+  const birthYear = Number(dateParts.year)
+  const birthMonth = Number(dateParts.month)
+  const birthDay = Number(dateParts.day)
+  let age = todayDate.getFullYear() - birthYear
+  const monthDifference = todayDate.getMonth() + 1 - birthMonth
+  if (monthDifference < 0 || (monthDifference === 0 && todayDate.getDate() < birthDay)) age -= 1
+  return age >= 0 ? age : null
+}
+
+function buildAgeText(birthDateIso) {
+  const age = calculateAge(birthDateIso)
+  return age === null ? NO_VALUE_LABEL : String(age)
+}
+
+function buildBirthDateText(birthDateIso) {
+  return birthDateIso ? formatDisplayDate(birthDateIso) : NO_VALUE_LABEL
 }
 
 function copyGuardianFields(sourceRow, displayRow) {
@@ -87,6 +125,8 @@ function buildRosterRow(sourceRow, rowIndex) {
     lrn: sourceRow.lrn || NO_VALUE_LABEL,
     gender: buildGenderText(sourceRow.gender),
     statusChip: getEnrollmentStatusChip(sourceRow.status),
+    birthdate: buildBirthDateText(sourceRow.birth_date),
+    age: buildAgeText(sourceRow.birth_date),
   }
   return copyGuardianFields(sourceRow, displayRow)
 }

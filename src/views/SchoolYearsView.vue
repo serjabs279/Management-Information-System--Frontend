@@ -18,12 +18,14 @@ import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { useSchoolYearStore } from '@/stores/schoolYearStore.js'
 import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { TERM_TYPE_SEMESTER } from '@/utils/termDisplay.js'
+import { findTransmutationOption, TRANSMUTATION_PRIOR_2026 } from '@/utils/transmutationDisplay.js'
 
 const SCHOOL_YEAR_COLUMNS = [
   { key: 'name', label: 'Name' },
   { key: 'start_date', label: 'Start' },
   { key: 'end_date', label: 'End' },
   { key: 'description', label: 'Description' },
+  { key: 'transmutation_policy', label: 'Transmutation' },
   { key: 'is_active', label: 'Status' },
 ]
 const MISSING_DESCRIPTION_TEXT = '—'
@@ -59,7 +61,14 @@ const PRIMARY_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 function createEmptySchoolYearForm() {
-  return { name: '', start_date: '', end_date: '', description: '', term_type: TERM_TYPE_SEMESTER }
+  return {
+    name: '',
+    start_date: '',
+    end_date: '',
+    description: '',
+    term_type: TERM_TYPE_SEMESTER,
+    transmutation_policy: TRANSMUTATION_PRIOR_2026,
+  }
 }
 
 function buildFormFromSchoolYear(schoolYear) {
@@ -69,6 +78,7 @@ function buildFormFromSchoolYear(schoolYear) {
     end_date: schoolYear.end_date,
     description: schoolYear.description ?? '',
     term_type: schoolYear.term_type ?? TERM_TYPE_SEMESTER,
+    transmutation_policy: schoolYear.transmutation_policy ?? TRANSMUTATION_PRIOR_2026,
   }
 }
 
@@ -88,6 +98,7 @@ function buildSchoolYearPayload(formValues) {
     end_date: formValues.end_date,
     description: trimmedDescription || null,
     term_type: formValues.term_type,
+    transmutation_policy: formValues.transmutation_policy,
   }
 }
 
@@ -293,6 +304,9 @@ onMounted(loadSchoolYears)
       <template #cell-description="{ value }">
         <span v-if="value" class="block max-w-80 truncate text-ink-muted" :title="value">{{ value }}</span>
         <span v-else class="text-ink-muted" aria-label="No description">{{ MISSING_DESCRIPTION_TEXT }}</span>
+      </template>
+      <template #cell-transmutation_policy="{ value }">
+        <span class="whitespace-nowrap text-ink-muted">{{ findTransmutationOption(value).label }}</span>
       </template>
       <template #cell-is_active="{ value }">
         <span class="rounded-full px-2.5 py-0.5 text-xs font-bold" :class="getStatusChip(value).colorClass">

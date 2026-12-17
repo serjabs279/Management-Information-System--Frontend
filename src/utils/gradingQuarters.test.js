@@ -21,18 +21,26 @@ describe('listClassQuarters', () => {
     expect(listClassQuarters(buildHeader(2))).toEqual([3, 4])
   })
 
-  it('(3) gives no quarters to a trimester class or a bad header', () => {
-    expect(listClassQuarters(buildHeader(null, 'trimester'))).toEqual([])
-    expect(listClassQuarters(buildHeader(2, 'trimester'))).toEqual([])
+  it('(3) gives a trimester class one quarter per trimester and none to a bad header', () => {
+    expect(listClassQuarters(buildHeader(null, 'trimester'))).toEqual([1, 2, 3])
+    expect(listClassQuarters(buildHeader(1, 'trimester'))).toEqual([1])
+    expect(listClassQuarters(buildHeader(2, 'trimester'))).toEqual([2])
+    expect(listClassQuarters(buildHeader(3, 'trimester'))).toEqual([3])
+    expect(listClassQuarters(buildHeader(4, 'trimester'))).toEqual([])
     expect(listClassQuarters(null)).toEqual([])
   })
 })
 
 describe('buildQuarterOptions', () => {
-  it('(4) labels each quarter', () => {
+  it('(4) labels each quarter, and the trimesters as T1 to T3', () => {
     expect(buildQuarterOptions([1, 2])).toEqual([
       { value: '1', label: 'Quarter 1' },
       { value: '2', label: 'Quarter 2' },
+    ])
+    expect(buildQuarterOptions([1, 2, 3], 'trimester')).toEqual([
+      { value: '1', label: 'T1' },
+      { value: '2', label: 'T2' },
+      { value: '3', label: 'T3' },
     ])
   })
 })

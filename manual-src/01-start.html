@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIS Training Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.5; color: #1c2430; margin: 0;
+  }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: #0f3b4c; line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; }
+  h2 { font-size: 15pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 1.2pt solid #c9a227; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1mm; font-family: "Segoe UI", Arial, sans-serif; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+  th { background: #0f3b4c; color: #fff; text-align: left; padding: 1.8mm 2mm; font-weight: 600; }
+  td { border: 0.5pt solid #b9c4cc; padding: 1.6mm 2mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f7f9; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef2f5; padding: 0 1mm; }
+  .part { page-break-before: always; }
+  .nobreak { page-break-inside: avoid; }
+  .cover { page-break-after: always; text-align: center; padding-top: 45mm; }
+  .cover .rule { width: 60mm; height: 1.4mm; background: #c9a227; margin: 6mm auto; }
+  .cover h1 { font-size: 34pt; margin-bottom: 2mm; }
+  .cover .sub { font-size: 14pt; color: #3d5866; margin-bottom: 3mm; }
+  .cover .meta { font-size: 10pt; color: #5b6b76; margin-top: 60mm; line-height: 1.8; }
+  .box { border-left: 3pt solid #c9a227; background: #fbf7ea; padding: 3mm 4mm; margin: 3mm 0 4mm; page-break-inside: avoid; }
+  .box.info { border-left-color: #2b7a8c; background: #eef6f8; }
+  .box.warn { border-left-color: #b03a2e; background: #fbeeec; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .box .label { display: block; font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.5pt; color: #6b5a13; margin-bottom: 1mm; }
+  .box.info .label { color: #1d5c6b; }
+  .box.warn .label { color: #8c2b21; }
+  .lead { font-size: 11.5pt; color: #33454f; }
+  .toc { font-size: 10pt; }
+  .toc div { padding: 1mm 0; border-bottom: 0.4pt dotted #b9c4cc; }
+  .toc .l1 { font-weight: 700; margin-top: 3mm; border-bottom: none; color: #0f3b4c; }
+  .toc .l2 { padding-left: 6mm; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 0.3mm 1.6mm; border-radius: 1mm; text-transform: uppercase; letter-spacing: 0.3pt; }
+  .sev-critical { background: #7b1a13; color: #fff; }
+  .sev-high { background: #b03a2e; color: #fff; }
+  .sev-medium { background: #c9a227; color: #2b2405; }
+  .sev-low { background: #4b7d5d; color: #fff; }
+  .small { font-size: 8.5pt; color: #5b6b76; }
+  .cols2 { column-count: 2; column-gap: 8mm; }
+  .step { margin: 0 0 2mm; }
+  .step b { color: #0f3b4c; }
+  .example { border: 0.5pt solid #b9c4cc; border-radius: 1.5mm; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; font-size: 9.5pt; page-break-inside: avoid; }
+  .example .label { font-weight: 700; color: #2b7a8c; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.4pt; display: block; margin-bottom: 1mm; }
+  .example p:last-child { margin-bottom: 0; }
+  .risk { page-break-inside: avoid; margin-bottom: 5mm; }
+  .risk h3 { margin-top: 0; }
+  .risk table { margin-bottom: 2mm; }
+  .risk td:first-child { width: 32mm; font-weight: 600; background: #f4f7f9; }
+  .risk tr:nth-child(even) td:first-child { background: #f4f7f9; }
+  .coverimg { width: 100%; height: 38mm; background: linear-gradient(135deg, #0f3b4c 0%, #2b7a8c 60%, #c9a227 100%); border-radius: 2mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="coverimg"></div>
+  <div class="rule"></div>
+  <h1>Management Information System</h1>
+  <div class="sub">Training Manual for First-Time Users</div>
+  <div class="rule"></div>
+  <p class="lead">A plain-language guide to every screen, every button and every report<br>of the school MIS &mdash; plus a full risk report at the end.</p>
+  <div class="meta">
+    For school staff: registrar, cashier, accountant, HR, teachers and administrators<br>
+    Edition 1 &nbsp;|&nbsp; December 2026<br>
+    Software version: frontend build <code>3d82ded</code>, backend build <code>4bf291e</code> (branch <code>develop</code>)
+  </div>
+</div>
+
+<h1>How to use this manual</h1>
+
+<p class="lead">This manual teaches you the MIS from zero. It assumes you have never used a school computer system before.</p>
+
+<h3>What the MIS is</h3>
+<p>The MIS is one website that runs the school office. It keeps the list of students, the class lists, the attendance from the RFID gate, the tuition bills, the payments, the accounting books, the employee records and the payroll setup. Every staff member logs in with their own account and sees only the parts that their job needs.</p>
+
+<h3>How the manual is organised</h3>
+<ul>
+  <li><b>Part 1 &ndash; Getting started.</b> Logging in, the screen, the menu, the six staff roles, and the habits that every page shares.</li>
+  <li><b>Parts 2 to 8 &ndash; The work areas.</b> One part per group of the menu: Setup, People, Academics, Billing, Accounting, HR and Payroll, Mobile, Dashboard.</li>
+  <li><b>Part 9 &ndash; A day in the life.</b> Four complete walk-throughs, written as stories.</li>
+  <li><b>Part 10 &ndash; When something goes wrong.</b> The error messages you will really see, and what each one means.</li>
+  <li><b>Part 11 &ndash; Risk report.</b> The weak points of the system, in plain words, with the fix for each one.</li>
+</ul>
+
+<div class="box info">
+  <span class="label">How to read a screen instruction</span>
+  <p>Menu paths look like this: <b>Billing &rarr; Assessments</b>. That means: find the group <i>Billing</i> in the left menu, then click <i>Assessments</i> under it. Words in <b>bold</b> are the names you will see on the screen.</p>
+</div>
+
+<div class="box">
+  <span class="label">The one rule to remember</span>
+  <p>In this system you almost never delete a record that has been used. You <b>deactivate</b> it, or you <b>void</b> it. That keeps the history correct. If a button says <b>Delete</b>, the record is unused and can safely go.</p>
+</div>
+
+<h3>Words used in this manual</h3>
+<table>
+  <tr><th style="width:34mm">Word</th><th>What it means here</th></tr>
+  <tr><td>Record</td><td>One row of information: one student, one payment, one employee.</td></tr>
+  <tr><td>Page / module</td><td>One screen of the system, such as the Students screen.</td></tr>
+  <tr><td>Field</td><td>One box you type into, such as <b>Last name</b>.</td></tr>
+  <tr><td>Filter</td><td>A control at the top of a list that hides rows you do not want to see.</td></tr>
+  <tr><td>Active</td><td>In use and shown in pick lists.</td></tr>
+  <tr><td>Inactive / deactivated</td><td>Kept in the history but hidden from pick lists. It can be brought back.</td></tr>
+  <tr><td>Void</td><td>Cancel a money record without erasing it. The record stays, marked as cancelled, with a reason.</td></tr>
+  <tr><td>Post</td><td>Copy a business event into the accounting books, so the ledgers show it.</td></tr>
+  <tr><td>Assessment</td><td>The bill of one student for one school year. Also called the statement of account.</td></tr>
+  <tr><td>School year</td><td>One year of school, for example 2026&ndash;2027. Everything important is tied to a school year.</td></tr>
+  <tr><td>Term</td><td>A part of the school year: a trimester, a semester or a quarter.</td></tr>
+  <tr><td>Section</td><td>One class group, for example Grade 7 &ndash; Rizal.</td></tr>
+</table>
+
+<h2>Contents</h2>
+<div class="toc">
+  <div class="l1">Part 1 &mdash; Getting started</div>
+  <div class="l2">1.1 Before you log in</div>
+  <div class="l2">1.2 Logging in and out</div>
+  <div class="l2">1.3 Your first login and your password</div>
+  <div class="l2">1.4 The screen: sidebar, top bar and page</div>
+  <div class="l2">1.5 The six staff roles and what each one sees</div>
+  <div class="l2">1.6 Permission matrix (who can do what)</div>
+  <div class="l2">1.7 Habits that work on every page</div>
+  <div class="l2">1.8 Printing</div>
+
+  <div class="l1">Part 2 &mdash; Setup (administrator)</div>
+  <div class="l2">2.1 School years and terms</div>
+  <div class="l2">2.2 Programs, sections and rooms</div>
+  <div class="l2">2.3 Subjects and curriculum</div>
+  <div class="l2">2.4 Class schedules</div>
+  <div class="l2">2.5 User accounts</div>
+
+  <div class="l1">Part 3 &mdash; People (registrar)</div>
+  <div class="l2">3.1 Students</div>
+  <div class="l2">3.2 Enrollment</div>
+  <div class="l2">3.3 Requirements</div>
+  <div class="l2">3.4 Parents</div>
+  <div class="l2">3.5 RFID cards</div>
+  <div class="l2">3.6 Attendance</div>
+
+  <div class="l1">Part 4 &mdash; Academics (teacher)</div>
+  <div class="l2">4.1 My classes and the class list</div>
+  <div class="l2">4.2 The class record and grading</div>
+  <div class="l2">4.3 Report cards</div>
+
+  <div class="l1">Part 5 &mdash; Billing and cashiering</div>
+  <div class="l2">5.1 Fee items and fee schedules</div>
+  <div class="l2">5.2 Payment plans</div>
+  <div class="l2">5.3 Discounts</div>
+  <div class="l2">5.4 Assessments and the statement of account</div>
+  <div class="l2">5.5 Recording payments</div>
+  <div class="l2">5.6 The student ledger</div>
+  <div class="l2">5.7 Day-end and cashier closeout</div>
+  <div class="l2">5.8 Payment holds and promissory notes</div>
+
+  <div class="l1">Part 6 &mdash; Accounting</div>
+  <div class="l2">6.1 Chart of accounts</div>
+  <div class="l2">6.2 Journal entries</div>
+  <div class="l2">6.3 Posting settings and unposted events</div>
+  <div class="l2">6.4 General ledger and financial reports</div>
+  <div class="l2">6.5 Cash control: closeouts and bank deposits</div>
+  <div class="l2">6.6 Government claims and receivables</div>
+  <div class="l2">6.7 Payees, disbursements and the check register</div>
+  <div class="l2">6.8 Accounting periods and year-end close</div>
+
+  <div class="l1">Part 7 &mdash; HR and Payroll</div>
+  <div class="l2">7.1 Departments, positions and document types</div>
+  <div class="l2">7.2 Employees</div>
+  <div class="l2">7.3 Documents, contracts and rate changes</div>
+  <div class="l2">7.4 Statutory tables</div>
+  <div class="l2">7.5 Pay schedules and pay periods</div>
+  <div class="l2">7.6 Pay item types, recurring items and loans</div>
+
+  <div class="l1">Part 8 &mdash; Mobile app, notifications and dashboard</div>
+  <div class="l2">8.1 Student and parent accounts</div>
+  <div class="l2">8.2 What students and parents see</div>
+  <div class="l2">8.3 The dashboard</div>
+
+  <div class="l1">Part 9 &mdash; A day in the life</div>
+  <div class="l2">9.1 The registrar on enrollment day</div>
+  <div class="l2">9.2 The cashier at the counter</div>
+  <div class="l2">9.3 The teacher at the end of a quarter</div>
+  <div class="l2">9.4 The accountant at month-end</div>
+
+  <div class="l1">Part 10 &mdash; When something goes wrong</div>
+  <div class="l2">10.1 Error messages and messages you may see</div>
+  <div class="l2">10.2 The ten questions new users ask</div>
+
+  <div class="l1">Part 11 &mdash; Risk report</div>
+  <div class="l2">11.1 How to read the risk report</div>
+  <div class="l2">11.2 Summary table of all risks</div>
+  <div class="l2">11.3 The risks in detail</div>
+  <div class="l2">11.4 What the system already does well</div>
+  <div class="l2">11.5 The ten actions to take first</div>
+  <div class="l2">11.6 Risk register you can copy</div>
+</div>
+
+<div class="part">
+<h1>Part 1 &mdash; Getting started</h1>
+
+<h2>1.1 Before you log in</h2>
+<p>The MIS is a website. It runs in a normal browser. Use a recent Chrome, Edge or Firefox on a laptop or desktop. A tablet works but some tables are wide.</p>
+<ul>
+  <li><b>You need an account.</b> The administrator creates it for you. You cannot sign yourself up.</li>
+  <li><b>You need your school e-mail address</b> and the password given to you.</li>
+  <li><b>You need the address of the system.</b> It looks like <code>http://127.0.0.1:5180</code> on a test machine, or a normal web address in the school.</li>
+  <li><b>You need a stable internet or school network connection.</b> The system saves to a server. Nothing is stored only on your laptop.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">Do not share a login</span>
+  <p>Every action is stamped with the account that did it: a payment shows who recorded it, a closeout shows who counted the cash, an HR file shows who opened it. If two people share one account, that record becomes useless as proof. Ask the administrator for your own account.</p>
+</div>
+
+<h2>1.2 Logging in and out</h2>
+<h3>Log in</h3>
+<ol>
+  <li>Open the browser and type the MIS address.</li>
+  <li>The login screen appears with the school photo on one side and the form on the other.</li>
+  <li>Type your <b>e-mail address</b>.</li>
+  <li>Type your <b>password</b>. It is case-sensitive: <code>Rizal2026</code> is not <code>rizal2026</code>.</li>
+  <li>Click <b>Sign in</b>.</li>
+  <li>The system opens your landing page. For every staff member this is the <b>Dashboard</b>.</li>
+</ol>
+
+<h3>Log out</h3>
+<p>Click your name or the account button at the bottom of the left menu, then <b>Log out</b>. The system deletes the session token on the server, so the browser can no longer act as you.</p>
+
+<div class="box">
+  <span class="label">Always log out on a shared computer</span>
+  <p>The browser keeps you signed in until you log out or the browser data is cleared. The system does not time you out on its own. On the registrar's counter computer, a forgotten session lets the next person act as you.</p>
+</div>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>Maria is the cashier. She records three payments, then goes to lunch. She closes the browser window but does not log out. Her seat is taken by a parent who wants to ask about a bill. The parent now has Maria's screen open. Always click <b>Log out</b> before leaving the counter.</p>
+</div>
+
+<h2>1.3 Your first login and your password</h2>
+<p>The administrator gives you a temporary password. The first time you log in, change it.</p>
+<ol>
+  <li>Log in with the temporary password.</li>
+  <li>Open your account menu and choose <b>Change password</b>.</li>
+  <li>Type the old password, then the new one twice.</li>
+  <li>A new password needs at least <b>8 characters</b> and must be typed the same way twice.</li>
+  <li>Save. The system signs you out and you log in again with the new password.</li>
+</ol>
+
+<div class="box info">
+  <span class="label">There is no "forgot password" link</span>
+  <p>If you forget your password, the administrator sets a new temporary one for you on the <b>User accounts</b> page. This is on purpose: it stops a stranger from resetting an account by e-mail. The cost is that you must ask a person.</p>
+</div>
+
+<h2>1.4 The screen: sidebar, top bar and page</h2>
+<p>After login every screen has the same three parts.</p>
+
+<h3>The left sidebar (the menu)</h3>
+<p>The menu is grouped. You only see the groups your role may use.</p>
+<table>
+  <tr><th style="width:30mm">Group</th><th>Screens inside</th></tr>
+  <tr><td>Dashboard</td><td>The welcome page with the school's numbers.</td></tr>
+  <tr><td>People</td><td>Students, Enrollment, Missing requirements, Requirement types, User accounts, RFID Cards, Parents.</td></tr>
+  <tr><td>HR</td><td>Employees, Departments, Positions, Document types, Expiring contracts.</td></tr>
+  <tr><td>Payroll</td><td>Statutory tables, Pay schedules, Pay item types.</td></tr>
+  <tr><td>Attendance</td><td>Today, Records.</td></tr>
+  <tr><td>Setup</td><td>School Years, Programs, Sections, Rooms.</td></tr>
+  <tr><td>Academics</td><td>Subjects, Curriculum, Class schedules, My classes.</td></tr>
+  <tr><td>Billing</td><td>Fee schedules, Payment plans, Discount types, Student discounts, Assessments, Payments, Day-end, Payment holds.</td></tr>
+  <tr><td>Accounting</td><td>Chart of accounts, Journal entries, General ledger, Closeouts, Deposits, Government claims, Payees, Disbursements, Posting settings, Trial balance, Income statement, Balance sheet, AR aging, Government receivables, Check register, Periods.</td></tr>
+</table>
+
+<h3>The top bar</h3>
+<ul>
+  <li><b>School year badge.</b> Shows the active school year. If the wrong year is active, every list you open will show the wrong year. Check it before you work.</li>
+  <li><b>Term badge.</b> Shows the active term, for example "2nd Trimester".</li>
+  <li><b>Account button.</b> Change your password or log out.</li>
+</ul>
+
+<h3>The page</h3>
+<p>Most pages have the same shape, top to bottom:</p>
+<ol>
+  <li>A title, and a button on the right for the main action, such as <b>Add student</b>.</li>
+  <li>A row of filters: a search box, drop-downs, sometimes a date range.</li>
+  <li>The list or table of records, with a row of page numbers at the bottom.</li>
+  <li>Row actions on the right of each line: <b>Edit</b>, <b>Deactivate</b>, or a link into the detail page.</li>
+</ol>
+
+<h2>1.5 The six staff roles and what each one sees</h2>
+<p>A role is a job label. Your role decides which menu groups appear. The system has six staff roles and two mobile roles.</p>
+
+<table>
+  <tr><th style="width:24mm">Role</th><th>Plain description</th><th>What this role can open</th></tr>
+  <tr>
+    <td><b>admin</b></td>
+    <td>The person with the master key. Usually the school head or the MIS owner.</td>
+    <td>Everything. Only the admin can create school years, programs, sections, rooms, fee schedules, payment plans, discounts and user accounts. Only the admin approves disbursement vouchers, activates statutory tables, posts and undoes the year-end close, and reopens a closed accounting period.</td>
+  </tr>
+  <tr>
+    <td><b>registrar</b></td>
+    <td>Front office: students, class lists, records, parents, RFID cards.</td>
+    <td>Students, Enrollment, Requirements, Parents, RFID, Attendance, Sections (view), Class schedules, Subjects, Curriculum, Students' grades and report cards, and read-only billing (assessments, payments, ledger). Cannot record or void a payment.</td>
+  </tr>
+  <tr>
+    <td><b>cashier</b></td>
+    <td>The person at the money counter.</td>
+    <td>Dashboard, Assessments and Payments (read), the student ledger, receipts, Payment holds, and Day-end. Can record a payment, void only the payment they recorded today, and close their own day.</td>
+  </tr>
+  <tr>
+    <td><b>accountant</b></td>
+    <td>Keeps the books and checks the cash.</td>
+    <td>All of Accounting, plus read-only Billing, plus dashboard money panels. Verifies cashier closeouts, makes bank deposits, approves nothing (approval is admin only), closes and reopens accounting periods.</td>
+  </tr>
+  <tr>
+    <td><b>hr</b></td>
+    <td>Employee records and payroll setup.</td>
+    <td>All of the HR and Payroll groups: employees, departments, positions, document types, contracts, statutory tables, pay schedules, pay item types, recurring items and loans.</td>
+  </tr>
+  <tr>
+    <td><b>teacher</b></td>
+    <td>Classroom work only.</td>
+    <td>Dashboard, My classes, the class list, the class record, and report cards. Nothing about money, people files or setup. The cashier, in turn, cannot see class lists.</td>
+  </tr>
+  <tr>
+    <td><b>student</b> (mobile)</td>
+    <td>A learner with the phone app.</td>
+    <td>Own grades, own attendance, notifications.</td>
+  </tr>
+  <tr>
+    <td><b>parent</b> (mobile)</td>
+    <td>A linked guardian with the phone app.</td>
+    <td>Each linked child's grades and attendance, notifications.</td>
+  </tr>
+</table>
+
+<div class="box info">
+  <span class="label">One person, more than one role</span>
+  <p>An account can hold several roles. A small school often gives the registrar the cashier role too. The menu then shows both sets of pages. This is convenient, but it removes the check that two different people handle records and money. See risk R6 in Part 11.</p>
+</div>
+
+<h2>1.6 Permission matrix (who can do what)</h2>
+<p>Rows are the work. Columns are the roles. <b>F</b> = full (add, edit, deactivate). <b>R</b> = read only. <b>&ndash;</b> = no access.</p>
+<table>
+  <tr><th>Work area</th><th>admin</th><th>registrar</th><th>cashier</th><th>accountant</th><th>hr</th><th>teacher</th></tr>
+  <tr><td>Dashboard</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+  <tr><td>Students</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Enrollment</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Requirements</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Parents and RFID cards</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Attendance Today / Records</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>School years, programs, sections, rooms</td><td>F</td><td>R (sections)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Subjects, curriculum</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R</td></tr>
+  <tr><td>Class schedules</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R (own timetable)</td></tr>
+  <tr><td>My classes, class record, report cards</td><td>F</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>F</td></tr>
+  <tr><td>Fee schedules, payment plans, discounts</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Assessments, statement of account</td><td>F</td><td>F</td><td>R</td><td>R</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Payments: record</td><td>F</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Payments: void</td><td>Any payment</td><td>&ndash;</td><td>Own payment, same day</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Day-end (own closeout)</td><td>F</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Closeout verify / reopen</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Accounting (books, reports, deposits)</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Disbursement approve</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>R</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>Year-end close post / undo</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>Prepare only</td><td>&ndash;</td><td>&ndash;</td></tr>
+  <tr><td>HR and Payroll</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>F</td><td>&ndash;</td></tr>
+  <tr><td>Statutory table activate</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>R</td><td>&ndash;</td></tr>
+  <tr><td>User accounts</td><td>F</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+</table>
+<p class="small">Source: the route role map in the frontend and the role middleware in the backend. If a button is missing, your role is the reason. The system hides it; it does not fail after you click.</p>
+
+<h2>1.7 Habits that work on every page</h2>
+
+<h3>Search first, then filter</h3>
+<p>The search box looks in names and numbers. The drop-downs narrow by category. Use both, then clear them. A list that seems empty is usually filtered.</p>
+
+<h3>Pagination</h3>
+<p>Long lists show a page at a time (15 or 20 rows). The page numbers sit under the table. Changing a filter brings you back to page 1.</p>
+
+<h3>Deactivate, do not delete</h3>
+<p>When a record has been used, the system offers <b>Deactivate</b>. An inactive student, subject or fee item stays in history but disappears from pick lists and new records. You can reactivate later. <b>Delete</b> appears only for records with no history, such as a section typed by mistake.</p>
+
+<h3>Confirm what you typed</h3>
+<p>Forms check the basics before saving: required fields, number formats, dates. If something is wrong, a red message appears under the field and nothing is saved. Read the field message, fix it, save again.</p>
+
+<h3>Watch the small message at the corner</h3>
+<p>The system shows a short message after every save, for example "Payment recorded". A red message means the action failed. A red 403 message means your role is not allowed.</p>
+
+<h3>Two-person rules</h3>
+<p>Some actions need a second person: cash closeouts must be verified by the accountant; vouchers must be approved by the admin. Plan for it. Do not promise a supplier a check on the same hour the voucher is typed.</p>
+
+<h3>Dates and time</h3>
+<p>Attendance and cash control use <b>Manila time</b>. A payment belongs to the business day of its <b>payment date</b>, not to the hour you typed it. A late scan is decided by the school's cut-off, which is 07:30 by default.</p>
+
+<h3>The active school year decides everything</h3>
+<p>If a list looks wrong, check the school year badge. Enrollment, billing, attendance and grade screens all read the active year and term. During the change of year, the admin switches the active year on purpose, and staff should be told.</p>
+
+<h2>1.8 Printing</h2>
+<p>Many pages are made for paper: the statement of account, report cards, the class list, the class record, receipts, closeouts, deposits, vouchers, the check register and the financial reports.</p>
+<ol>
+  <li>Open the record.</li>
+  <li>Click <b>Print</b>. The browser print window opens with the paper already formatted.</li>
+  <li>Choose the printer, or <b>Save as PDF</b> to keep a copy.</li>
+  <li>Paper size is already set: portrait for most pages, landscape for the class record.</li>
+</ol>
+<p>Printed pages are forced to black text on white paper, so a colour printer is not needed. Other screen elements are hidden while printing, so the paper shows only the document.</p>
+
+<div class="box">
+  <span class="label">Printing and privacy</span>
+  <p>A printed statement or report card holds a child's name, address, grades and money balance. Do not leave printed pages on the printer tray or the counter. See risk R12.</p>
+</div>
+</div>

@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import HrEmployeeEmploymentFields from '@/components/HrEmployeeEmploymentFields.vue'
 import HrEmployeeGovernmentIdFields from '@/components/HrEmployeeGovernmentIdFields.vue'
-import HrEmployeePayFields from '@/components/HrEmployeePayFields.vue'
 import HrEmployeePersonalFields from '@/components/HrEmployeePersonalFields.vue'
 import Modal from '@/components/modal/Modal.vue'
 import { fetchAllDepartments } from '@/services/departmentService.js'
@@ -175,15 +174,6 @@ watch(
       <section class="space-y-3">
         <h3 :class="SECTION_TITLE_CLASS">Government IDs</h3>
         <HrEmployeeGovernmentIdFields
-          v-model="formValues"
-          :field-errors="fieldErrors"
-          :is-creating="isCreating"
-          :is-disabled="isSaving"
-        />
-      </section>
-      <section class="space-y-3">
-        <h3 :class="SECTION_TITLE_CLASS">Pay</h3>
-        <HrEmployeePayFields
           v-model="formValues"
           :field-errors="fieldErrors"
           :is-creating="isCreating"

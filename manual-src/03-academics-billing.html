@@ -1,0 +1,308 @@
+<div class="part">
+<h1>Part 4 &mdash; Academics</h1>
+<p class="lead">Teachers work here. The system turns daily scores into a quarterly grade, and the quarterly grades into a report card.</p>
+
+<h2>4.1 My classes and the class list</h2>
+<ol>
+  <li>Log in and open <b>Academics &rarr; My classes</b>.</li>
+  <li>Choose the school year at the top. The page lists the classes where you are the teacher, and your advisory section.</li>
+  <li>Click a class to open its <b>class list</b>: the students, their details and the ones who left the class.</li>
+  <li>Print the class list when you need a paper copy for the first day.</li>
+</ol>
+<p>The registrar and the admin can open every class list. A teacher sees only their own classes and their advisory section.</p>
+
+<h2>4.2 The class record and grading</h2>
+<p>The class record is the teacher's grade book. It works by <b>quarter</b>. Each quarter has three parts, and each part has a fixed weight for each subject:</p>
+<table>
+  <tr><th style="width:34mm">Part</th><th>Code</th><th>What goes in it</th></tr>
+  <tr><td>Written work</td><td>WW</td><td>Quizzes, seatwork, short tests.</td></tr>
+  <tr><td>Performance task</td><td>PT</td><td>Projects, group work, practical tests, oral recitation.</td></tr>
+  <tr><td>Quarterly assessment</td><td>QA</td><td>The quarterly exam. Only one per quarter.</td></tr>
+</table>
+<p>The weights depend on the subject's <b>weight group</b>. For example, a Junior High science or math subject counts written work 40%, performance task 40% and quarterly assessment 20%. A MAPEH or TLE subject counts 20%, 60% and 20%. The weights appear at the top of the class record, so you do not have to remember them.</p>
+
+<h3>Add an activity</h3>
+<ol>
+  <li>Open <b>My classes</b>, choose a class, then open the <b>class record</b>.</li>
+  <li>Pick the quarter.</li>
+  <li>Click <b>Add activity</b> under the part you need: written work, performance task or quarterly assessment.</li>
+  <li>Type the title, the highest possible score (1 to 999) and, if you like, the date.</li>
+  <li>Save. A column appears in the table.</li>
+</ol>
+
+<h3>Type the scores</h3>
+<ol>
+  <li>Click in a cell and type the score. Leave the cell empty if the student did not take it.</li>
+  <li>Scores may have one decimal place (for example 18.5).</li>
+  <li>Click <b>Save scores</b>. All rows save together, or none. A score above the highest possible score is refused.</li>
+</ol>
+
+<h3>How the grade is computed</h3>
+<p>For each student, the system does this:</p>
+<ol>
+  <li>Adds up the scores in each part and divides by the total possible, to get a percentage for WW, PT and QA.</li>
+  <li>Multiplies each percentage by the weight of its part, and adds the three results. This is the <b>initial grade</b>.</li>
+  <li>Rounds the initial grade to the <b>quarterly grade</b>, using the school's rounding rule.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example (plain numbers)</span>
+  <p>Ana's written work is 85%, her performance task is 90%, her quarterly assessment is 88%. For a subject weighted 40/40/20 the initial grade is 85&times;0.40 + 90&times;0.40 + 88&times;0.20 = 34 + 36 + 17.6 = <b>87.6</b>. The quarterly grade shown on the card is the rounded value.</p>
+</div>
+
+<div class="box">
+  <span class="label">Blank is not zero</span>
+  <p>An empty cell means "not graded yet" and is left out of the average. A typed 0 means the student scored nothing. Choose on purpose: typing 0 to clear a cell lowers the grade.</p>
+</div>
+
+<h3>Submit the quarter</h3>
+<ol>
+  <li>Check the scores one last time.</li>
+  <li>Click <b>Submit quarter</b>.</li>
+  <li>The quarter is now locked. The system stores a copy of every grade exactly as computed at that moment.</li>
+</ol>
+<p>After submit, a later change to a subject's weight group does not change the stored grades. That is the point: the report card you printed stays true.</p>
+
+<h3>Reopen a submitted quarter</h3>
+<p>Only the registrar can reopen. A reason is required and is saved. The stored copy is removed, and the grades are computed fresh at the next submit. Use this for a real correction, not for convenience: the history shows every reopen with its reason.</p>
+
+<div class="box warn">
+  <span class="label">Only the class teacher can write scores</span>
+  <p>The registrar and the adviser can read the class record but cannot type scores. If a teacher is absent, the class must be reassigned to another teacher on the class schedule page. Plan cover before the quarter ends.</p>
+</div>
+
+<h2>4.3 Report cards</h2>
+<h3>One student</h3>
+<ol>
+  <li>Open the class list, then click the student's <b>Report card</b>.</li>
+  <li>Choose the school year.</li>
+  <li>The card shows each subject, the quarterly grades and the final grade, plus attendance.</li>
+  <li>Click <b>Print</b>.</li>
+</ol>
+
+<h3>A whole section</h3>
+<ol>
+  <li>On <b>My classes</b>, open the section's <b>Report cards</b> action.</li>
+  <li>The system prepares every card in the section.</li>
+  <li>Print one by one, or save the print output as a PDF file.</li>
+</ol>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>It is the last day of the quarter. The teacher submits all four classes before lunch. In the afternoon the registrar opens the section report cards and prints 40 cards. Because each quarter was submitted, the numbers on paper match the numbers in the system, and no one can quietly change them later.</p>
+</div>
+
+<div class="box info">
+  <span class="label">Grade levels use quarters</span>
+  <p>Quarterly grading works for Junior High and Senior High. A trimester school year is refused by the class record, because the grading rules are built on four quarters (term 1 covers quarters 1 and 2, term 2 covers quarters 3 and 4). If your school uses trimesters for grading too, this is a gap to discuss before the year starts.</p>
+</div>
+</div>
+
+<div class="part">
+<h1>Part 5 &mdash; Billing and cashiering</h1>
+<p class="lead">This part covers the money that comes in: what the school charges, what each student owes, what was paid, and how the cash is counted at the end of the day.</p>
+
+<h2>5.1 Fee items and fee schedules</h2>
+<p>Two ideas, in this order:</p>
+<ul>
+  <li>A <b>fee item</b> is a thing the school charges for: tuition, miscellaneous, laboratory, ID, books.</li>
+  <li>A <b>fee schedule</b> is the list of fee items and amounts that applies to one grade level (and program) in one school year.</li>
+</ul>
+
+<h3>Create fee items</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Fee schedules</b> and the <b>Fee items</b> panel.</li>
+  <li>Click <b>Add fee item</b>. Type the name and choose the category: tuition, miscellaneous or other.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Create a fee schedule</h3>
+<ol>
+  <li>On <b>Fee schedules</b>, choose the school year.</li>
+  <li>Click <b>Add fee schedule</b>. Choose the grade level and, for Senior High or College, the program. Leave the program empty for all programs.</li>
+  <li>Add the lines: fee item and amount. Mark the tuition lines as tuition, because discounts and plans treat tuition differently.</li>
+  <li>Save. The total appears at the bottom.</li>
+</ol>
+
+<h3>Copy a schedule to a new year</h3>
+<p>Click <b>Copy</b>, choose the source year and the target year. The system copies the schedules and reports how many were copied and which were skipped, usually because a schedule already exists for that level.</p>
+
+<div class="box warn">
+  <span class="label">A schedule is the source of every bill</span>
+  <p>If a schedule is wrong, every student assessed after that gets the wrong bill, and fixing it means reassessing each student. Check the totals with the school head before you assess the first student. Changing a schedule later does not change bills that already exist.</p>
+</div>
+
+<h2>5.2 Payment plans</h2>
+<p>A payment plan decides <b>when</b> the money is due: cash on enrollment, or a down payment plus dated installments.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payment plans</b>. Choose the school year.</li>
+  <li>Click <b>Add payment plan</b>. Type the name, for example "Quarterly &ndash; 4 payments".</li>
+  <li>Set the down payment: a fixed amount or a percentage. A plan with installments needs a down payment.</li>
+  <li>Add the due dates. A plan can have up to 12. Dates must be inside the school year and in order.</li>
+  <li>Optionally add an adjustment: a <b>discount</b> (cash plans only) or a <b>surcharge</b> (installment plans only), fixed or percent. The adjustment applies to tuition only.</li>
+  <li>Save.</li>
+</ol>
+<p>A plan with no due dates is a <b>Cash</b> plan: the whole amount is due at once. Use <b>Copy</b> to bring plans into the next school year; the due dates move with the year.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>The school offers "Cash with 5% discount" and "Quarterly, 10% down, four due dates". The registrar picks a plan when assessing each student. A family that pays in full at once saves 5%. A family on the quarterly plan gets a bill that shows four dated amounts.</p>
+</div>
+
+<h2>5.3 Discounts</h2>
+
+<h3>Discount types</h3>
+<p>A discount type is the catalog entry: "Sibling discount 10% on tuition", "Full scholar 100%", "Government voucher".</p>
+<ol>
+  <li>Open <b>Billing &rarr; Discount types</b>.</li>
+  <li>Click <b>Add discount type</b>. Type the name, choose where it applies (tuition, miscellaneous, other) and the amount: percent or fixed.</li>
+  <li>Mark a <b>government</b> discount type when the money comes from a government program, because the government claims module uses it.</li>
+  <li>Save.</li>
+</ol>
+
+<h3>Student discounts</h3>
+<p>This is the actual grant to a student for one school year.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Student discounts</b>. Choose the school year.</li>
+  <li>Click <b>Add student discount</b>. Choose the student and the discount type.</li>
+  <li>Type the reference number and a remark, for example the scholarship letter number.</li>
+  <li>Save.</li>
+</ol>
+<p>Rules you will meet:</p>
+<ul>
+  <li>The same discount type can be given to a student only once in a school year.</li>
+  <li>Only one government discount type per student per year.</li>
+  <li>The discount must fit the student's level. A Senior High discount does not apply to a Grade 7 student.</li>
+  <li>The qualification is checked against the level of the student at the time.</li>
+</ul>
+
+<div class="box">
+  <span class="label">Changing a discount after the bill was made</span>
+  <p>The existing bill does not change by itself. When you add or remove a discount on a student who already has a bill, the system asks you to confirm a <b>re-assessment</b>. Confirm it: the old bill is kept as history and a new bill is created with the new total.</p>
+</div>
+
+<h2>5.4 Assessments and the statement of account</h2>
+<p>An <b>assessment</b> is one student's bill for one school year. It is a snapshot: the amounts are frozen at the moment you save. A later change to a fee schedule does not change it.</p>
+
+<h3>Assess a student</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Assessments</b>. Choose the school year.</li>
+  <li>Click <b>Assess student</b>. The list shows students who are enrolled but have no bill yet.</li>
+  <li>Choose the student. The system finds the matching fee schedule by grade level and program.</li>
+  <li>Choose the payment plan.</li>
+  <li>Check the preview: gross tuition, miscellaneous, other, discounts, the plan adjustment, the <b>net total</b>, the down payment and the installment schedule.</li>
+  <li>Save. The bill is created with a status of <b>current</b>.</li>
+</ol>
+
+<h3>Print the statement of account</h3>
+<ol>
+  <li>Click the assessment row to open the detail page.</li>
+  <li>Click <b>Print</b>. The paper is formatted for A4 portrait and shows the fee lines, the discounts, the net total and the schedule.</li>
+  <li>Give it to the family. This is the document they will pay against.</li>
+</ol>
+
+<h3>Re-assess</h3>
+<p>Click <b>Re-assess</b> when the bill must change: a discount was granted late, the plan changed, or a fee line was wrong. The old bill becomes <b>superseded</b> and stays visible in the history. Payments already made keep their link to the old bill; the new bill shows the balance after those payments.</p>
+
+<div class="box warn">
+  <span class="label">Never reassess to "test" a number</span>
+  <p>Every reassessment creates a new bill in the history. A family or an auditor may ask why the total changed. Write the reason in your own notebook, and keep the printed old statement. The system does not ask you for a reason text on a re-assessment.</p>
+</div>
+
+<h2>5.5 Recording payments</h2>
+<p>Only the cashier and the admin can record a payment. The registrar can look but not touch.</p>
+
+<h3>Take a payment</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Payments</b>.</li>
+  <li>Click <b>Record payment</b>.</li>
+  <li>Search for the student and choose the current bill.</li>
+  <li>Type the amount. It cannot be more than the remaining balance.</li>
+  <li>Choose the <b>method</b>: cash, check, bank transfer, online or card.</li>
+  <li>For anything except cash, type the <b>reference number</b>. The system refuses a non-cash payment without one.</li>
+  <li>Add a remark if useful, then save.</li>
+</ol>
+<p>The system gives the payment a receipt number in the form <code>AR-000001</code>. The numbers run in order with no gaps and no repeats.</p>
+
+<h3>Print the receipt</h3>
+<p>Click <b>Receipt</b> on the payment row, then <b>Print</b>. Give the paper to the payer. The receipt shows the amount, the method, the balance before and after, and who received the money.</p>
+
+<h3>Void a payment</h3>
+<p>Sometimes a payment is wrong: the wrong student, the wrong amount, a bounced check.</p>
+<ol>
+  <li>Find the payment and click <b>Void</b>.</li>
+  <li>Type the reason. The reason is required.</li>
+  <li>Confirm. The record stays, marked cancelled, and the balance goes back up.</li>
+</ol>
+<p>Rules:</p>
+<ul>
+  <li>An <b>admin</b> can void any payment.</li>
+  <li>A <b>cashier</b> can void only a payment they recorded themselves, on the same business day.</li>
+  <li>Nobody can edit a payment. There is no edit button, by design.</li>
+  <li>When the cashier's day is already closed, the system refuses the void until the accountant reopens that day.</li>
+</ul>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>At 15:40 the cashier receives 5,000 pesos for a Grade 8 student. At 15:45 she sees the money was entered on the wrong student. She voids her own payment with the reason "wrong student", then records it again on the correct bill. Both actions are on her own day, and both stay in the history with her name.</p>
+</div>
+
+<h2>5.6 The student ledger</h2>
+<p>The ledger is the one page that answers "what does this family owe, and what did they pay".</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payments</b> and use the student search, or open the student's <b>Ledger</b> from the student list.</li>
+  <li>Choose the school year.</li>
+  <li>Read: the net total, the total paid, the balance, the next amount due, the schedule with each installment marked paid, partial or unpaid, all payments, and any promissory notes.</li>
+</ol>
+<p>Older payments fill the oldest due date first. A due date in the past that is not fully paid is marked overdue.</p>
+
+<h2>5.7 Day-end and cashier closeout</h2>
+<p>At the end of the counter day, the cashier counts the money and closes the day. This is how the school proves the cash matches the records.</p>
+
+<h3>Close your day</h3>
+<ol>
+  <li>Open <b>Billing &rarr; Day-end</b>.</li>
+  <li>The top shows the <b>expected</b> totals: how much cash and how much in checks the system says you received today, based on the payments you recorded.</li>
+  <li>Count the cash drawer. Type the number of each bill and coin. The system adds them up.</li>
+  <li>Type the counted check total.</li>
+  <li>The system shows <b>over</b> or <b>short</b>: counted minus expected. A negative number is short.</li>
+  <li>Add a remark if the amounts do not match, then click <b>Submit</b>.</li>
+</ol>
+
+<div class="box warn">
+  <span class="label">After submit, the day is locked</span>
+  <p>Once you submit, no one can record or void a payment on that business day for you. Any late payment must be entered with a different date, or the accountant must reopen the day. Count carefully before you submit.</p>
+</div>
+
+<h3>Verify a closeout (accountant)</h3>
+<ol>
+  <li>Open <b>Accounting &rarr; Closeouts</b>.</li>
+  <li>Open the cashier's closeout for the day.</li>
+  <li>Compare the counted amounts with the expected amounts and with the deposit slip.</li>
+  <li>Click <b>Verify</b>. The closeout is approved and becomes available for a bank deposit.</li>
+</ol>
+
+<h3>Reopen a closeout</h3>
+<p>The accountant can reopen a closeout with a written reason. This unlocks the day for that cashier. Expect a question from the auditor about every reopen.</p>
+
+<h2>5.8 Payment holds and promissory notes</h2>
+<p>A <b>hold</b> is an unpaid balance from an earlier school year. A student on hold cannot enroll in the new year.</p>
+<ol>
+  <li>Open <b>Billing &rarr; Payment holds</b>. The list shows each student with a balance, the year, the amount and the note state.</li>
+  <li>Search a name to check one family at the counter.</li>
+</ol>
+
+<h3>Give a promissory note</h3>
+<ol>
+  <li>Click <b>Promissory note</b> on the student's row.</li>
+  <li>Type the promised amount and the promise date. The date cannot be in the past.</li>
+  <li>The amount cannot be more than the balance.</li>
+  <li>Save. The hold is lifted for enrollment while the note is active.</li>
+</ol>
+<p>Cancel a note with a reason when the promise is broken. The history keeps the note, its state and the reason.</p>
+
+<div class="example">
+  <span class="label">Example</span>
+  <p>A parent asks to enroll a child but still owes 4,000 pesos from last year. The cashier cannot clear a past year. The accountant or cashier records a promissory note for 4,000 pesos due on 30 June. The registrar can now enroll the child. If the family does not pay by 30 June, the note is cancelled with a reason and the hold returns.</p>
+</div>
+</div>

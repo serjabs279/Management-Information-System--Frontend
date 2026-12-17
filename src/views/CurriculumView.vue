@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import { Copy, Plus } from '@lucide/vue'
+import CompositeSubjectGroupModal from '@/components/CompositeSubjectGroupModal.vue'
 import DataTable from '@/components/DataTable.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import CurriculumFilterBar from '@/components/CurriculumFilterBar.vue'
@@ -10,8 +11,12 @@ import CurriculumAddModalView from '@/views/CurriculumAddModalView.vue'
 import CurriculumCopyModalView from '@/views/CurriculumCopyModalView.vue'
 import { ADMIN_REGISTRAR_ROLES } from '@/routeRoles.js'
 import {
+  createCompositeGroup,
+  deleteCompositeGroup,
+  fetchCompositeGroups,
   fetchCurriculumEntries,
   removeCurriculumEntry,
+  updateCompositeGroup,
   updateCurriculumEntrySortOrder,
 } from '@/services/curriculumService.js'
 import { fetchGradeLevels } from '@/services/gradeLevelService.js'
@@ -34,6 +39,12 @@ import {
   listCurriculumGradeLevels,
   listCurriculumPrograms,
 } from '@/utils/curriculumForm.js'
+import {
+  buildCompositeGroupPayload,
+  buildCompositeGroupRows,
+  buildCompositeScope,
+  listCompositeEntryOptions,
+} from '@/utils/compositeGroupDisplay.js'
 import { CURRICULUM_COLUMNS, buildRemoveEntryMessage } from '@/utils/curriculumDisplay.js'
 import { buildMoveDownUpdates, buildMoveUpUpdates, isFirstEntry, isLastEntry } from '@/utils/curriculumOrder.js'
 import { findGroupTotalHours } from '@/utils/curriculumTotals.js'
@@ -60,6 +71,18 @@ const LOAD_FAILED_MESSAGE = 'Could not load the curriculum.'
 const REMOVE_SUCCESS_MESSAGE = 'Subject removed from the curriculum.'
 const REMOVE_FAILED_MESSAGE = 'Could not remove the subject.'
 const REORDER_FAILED_MESSAGE = 'Could not reorder the subjects.'
+const GROUPS_LOAD_FAILED_MESSAGE = 'Could not load composite groups.'
+const GROUP_SAVE_FAILED_MESSAGE = 'Could not save the composite group.'
+const GROUP_SAVE_SUCCESS_MESSAGE = 'Composite group saved.'
+const GROUP_REMOVE_FAILED_MESSAGE = 'Could not remove the composite group.'
+const GROUP_REMOVE_SUCCESS_MESSAGE = 'Composite group removed.'
+const REMOVE_GROUP_TITLE = 'Remove composite group'
+const REMOVE_GROUP_CONFIRM_LABEL = 'Remove'
+const COMPOSITE_TITLE = 'Composite subjects'
+const COMPOSITE_HINT = 'Group two or more subjects into one fused subject, for example MAPEH = Music & Arts + PE & Health.'
+const ADD_GROUP_LABEL = 'Add composite group'
+const EMPTY_GROUPS_TEXT = 'No composite groups for this school year and grade level yet.'
+const LOADING_GROUPS_TEXT = 'Loading composite groups…'
 
 const SECONDARY_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
@@ -78,10 +101,20 @@ const groupTotals = ref([])
 const isListLoading = ref(false)
 const isAddOpen = ref(false)
 const isCopyOpen = ref(false)
+const compositeGroups = ref([])
+const compositeEntries = ref([])
+const isGroupsLoading = ref(false)
+const isGroupModalOpen = ref(false)
+const editingGroup = ref(null)
+const isSavingGroup = ref(false)
+const groupServerErrorText = ref('')
+const removingGroup = ref(null)
+const isRemovingGroup = ref(false)
 const removingEntry = ref(null)
 const isRemoving = ref(false)
 const isMoving = ref(false)
 let listRequestId = 0
+let groupsRequestId = 0
 
 const toast = useToast()
 const authStore = useAuthStore()
@@ -116,6 +149,26 @@ const canCopy = computed(
 const canAdd = computed(() => isGroupComplete.value && !isStrandInactive.value)
 const isRemoveConfirmOpen = computed(() => removingEntry.value !== null)
 const removeMessage = computed(() => buildRemoveEntryMessage(removingEntry.value))
+const compositeScope = computed(() =>
+  buildCompositeScope(
+    toRecordId(filters.value.schoolYearId),
+    toRecordId(filters.value.gradeLevelId),
+    isShs.value ? toRecordId(filters.value.programId) : null,
+    isShs.value,
+  ),
+)
+const isCompositeScopeReady = computed(() => compositeScope.value !== null)
+const compositeScopeKey = computed(() => (compositeScope.value === null ? '' : JSON.stringify(compositeScope.value)))
+const compositeGroupRows = computed(() => buildCompositeGroupRows(compositeGroups.value))
+const compositeEntryOptions = computed(() =>
+  listCompositeEntryOptions(compositeEntries.value, compositeGroups.value, editingGroup.value?.id ?? null),
+)
+const isRemoveGroupConfirmOpen = computed(() => removingGroup.value !== null)
+const removeGroupMessage = computed(() =>
+  removingGroup.value
+    ? `Remove ${removingGroup.value.label}? Its component subjects stay in the curriculum and become separate subjects again.`
+    : '',
+)
 const emptyText = computed(() => {
   if (!isOptionsLoading.value && !areOptionsLoaded.value) return OPTIONS_FAILED_TEXT
   if (areOptionsLoaded.value && schoolYears.value.length === 0) return NO_SCHOOL_YEAR_TEXT
@@ -146,6 +199,111 @@ async function loadOptions() {
     toastRequestError(error, OPTIONS_FAILED_MESSAGE)
   } finally {
     isOptionsLoading.value = false
+  }
+}
+
+async function loadCompositeGroups() {
+  const requestId = ++groupsRequestId
+  if (compositeScope.value === null) {
+    compositeGroups.value = []
+    compositeEntries.value = []
+    isGroupsLoading.value = false
+    return
+  }
+  isGroupsLoading.value = true
+  try {
+    const [groupsResponse, entriesResponse] = await Promise.all([
+      fetchCompositeGroups(compositeScope.value),
+      fetchCurriculumEntries(compositeScope.value),
+    ])
+    if (requestId !== groupsRequestId) return
+    compositeGroups.value = groupsResponse?.composite_groups ?? []
+    compositeEntries.value = entriesResponse?.curriculum_entries ?? []
+  } catch (error) {
+    if (requestId !== groupsRequestId) return
+    compositeGroups.value = []
+    compositeEntries.value = []
+    toastRequestError(error, GROUPS_LOAD_FAILED_MESSAGE)
+  } finally {
+    if (requestId === groupsRequestId) isGroupsLoading.value = false
+  }
+}
+
+function readFirstError(error, fallbackMessage) {
+  const validationErrors = error.response?.data?.errors ?? {}
+  const firstErrors = Object.values(validationErrors)[0]
+  return firstErrors?.[0] ?? error.response?.data?.message ?? fallbackMessage
+}
+
+function openAddGroup() {
+  if (!canEdit.value || compositeScope.value === null) return
+  editingGroup.value = null
+  groupServerErrorText.value = ''
+  isGroupModalOpen.value = true
+}
+
+function openEditGroup(groupRow) {
+  const group = compositeGroups.value.find((candidate) => candidate.id === groupRow.id) ?? null
+  if (!group || !canEdit.value) return
+  editingGroup.value = group
+  groupServerErrorText.value = ''
+  isGroupModalOpen.value = true
+}
+
+function closeGroupModal() {
+  if (isSavingGroup.value) return
+  isGroupModalOpen.value = false
+  editingGroup.value = null
+  groupServerErrorText.value = ''
+}
+
+async function saveGroupGroup(draft) {
+  if (isSavingGroup.value || compositeScope.value === null) return
+  isSavingGroup.value = true
+  groupServerErrorText.value = ''
+  try {
+    const payload = buildCompositeGroupPayload(compositeScope.value, draft)
+    if (editingGroup.value) {
+      await updateCompositeGroup(editingGroup.value.id, payload)
+    } else {
+      await createCompositeGroup(payload)
+    }
+    toast.success(GROUP_SAVE_SUCCESS_MESSAGE)
+    isGroupModalOpen.value = false
+    editingGroup.value = null
+    await loadCompositeGroups()
+  } catch (error) {
+    const status = error.response?.status
+    if (status !== HTTP_UNAUTHORIZED && status !== HTTP_FORBIDDEN) {
+      groupServerErrorText.value = readFirstError(error, GROUP_SAVE_FAILED_MESSAGE)
+    }
+  } finally {
+    isSavingGroup.value = false
+  }
+}
+
+function requestRemoveGroup(groupRow) {
+  const group = compositeGroups.value.find((candidate) => candidate.id === groupRow.id) ?? null
+  if (group) removingGroup.value = group
+}
+
+function cancelRemoveGroup() {
+  if (isRemovingGroup.value) return
+  removingGroup.value = null
+}
+
+async function confirmRemoveGroup() {
+  if (isRemovingGroup.value || !removingGroup.value) return
+  isRemovingGroup.value = true
+  try {
+    await deleteCompositeGroup(removingGroup.value.id)
+    toast.success(GROUP_REMOVE_SUCCESS_MESSAGE)
+    await loadCompositeGroups()
+  } catch (error) {
+    toastRequestError(error, GROUP_REMOVE_FAILED_MESSAGE)
+  } finally {
+    isRemovingGroup.value = false
+    removingGroup.value = null
   }
 }
 
@@ -278,6 +436,7 @@ function moveEntryDown(entry) {
 }
 
 watch([areOptionsLoaded, () => schoolYearStore.isActiveSchoolYearLoading], initSchoolYearFilter)
+watch(compositeScopeKey, loadCompositeGroups)
 onMounted(loadOptions)
 </script>
 
@@ -319,6 +478,42 @@ onMounted(loadOptions)
       @update:program-id="changeProgram"
       @update:term-number="changeTerm"
     />
+    <section v-if="isCompositeScopeReady" class="border-b border-line px-4 py-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold text-ink">{{ COMPOSITE_TITLE }}</h3>
+          <p class="text-sm text-ink-muted">{{ COMPOSITE_HINT }}</p>
+        </div>
+        <button
+          v-if="canEdit"
+          type="button"
+          :class="[SECONDARY_BUTTON_CLASS, 'text-ink']"
+          :disabled="isGroupsLoading"
+          @click="openAddGroup"
+        >
+          <Plus :size="16" aria-hidden="true" />
+          {{ ADD_GROUP_LABEL }}
+        </button>
+      </div>
+      <p v-if="isGroupsLoading" class="mt-3 text-sm text-ink-muted">{{ LOADING_GROUPS_TEXT }}</p>
+      <p v-else-if="compositeGroupRows.length === 0" class="mt-3 text-sm text-ink-muted">{{ EMPTY_GROUPS_TEXT }}</p>
+      <ul v-else class="mt-3 space-y-2">
+        <li
+          v-for="groupRow in compositeGroupRows"
+          :key="groupRow.id"
+          class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-sm"
+        >
+          <div>
+            <span class="font-semibold text-ink">{{ groupRow.label }}</span>
+            <span class="text-ink-muted"> = {{ groupRow.componentsText }}</span>
+          </div>
+          <div v-if="canEdit" class="flex gap-2">
+            <button type="button" :class="[SECONDARY_BUTTON_CLASS, 'text-ink']" @click="openEditGroup(groupRow)">Edit</button>
+            <button type="button" :class="[SECONDARY_BUTTON_CLASS, 'text-danger']" @click="requestRemoveGroup(groupRow)">Remove</button>
+          </div>
+        </li>
+      </ul>
+    </section>
     <DataTable
       :columns="CURRICULUM_COLUMNS"
       :rows="entries"
@@ -373,6 +568,29 @@ onMounted(loadOptions)
     :target-school-year-id="filters.schoolYearId"
     @close="closeCopy"
     @copied="handleCopied"
+  />
+
+  <CompositeSubjectGroupModal
+    v-if="canEdit"
+    :is-open="isGroupModalOpen"
+    :group="editingGroup"
+    :entry-options="compositeEntryOptions"
+    :is-saving="isSavingGroup"
+    :server-error-text="groupServerErrorText"
+    @close="closeGroupModal"
+    @save="saveGroupGroup"
+  />
+
+  <ConfirmDialog
+    v-if="canEdit"
+    :is-open="isRemoveGroupConfirmOpen"
+    :title="REMOVE_GROUP_TITLE"
+    :message="removeGroupMessage"
+    :confirm-label="REMOVE_GROUP_CONFIRM_LABEL"
+    is-destructive
+    :is-loading="isRemovingGroup"
+    @confirm="confirmRemoveGroup"
+    @cancel="cancelRemoveGroup"
   />
 
   <ConfirmDialog

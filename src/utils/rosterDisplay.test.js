@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import {
   GUARDIAN_COLUMNS,
+  PROFILE_COLUMNS,
   ROSTER_BASE_COLUMNS,
   buildRosterColumns,
   buildRosterGroups,
+  calculateAge,
   hasGuardianFields,
+  hasProfileFields,
 } from '@/utils/rosterDisplay.js'
 
 function buildRow(overrides) {
@@ -48,6 +51,48 @@ describe('buildRosterColumns', () => {
       ...guardianKeys,
     ])
     expect(buildRosterColumns(false)).toEqual([...ROSTER_BASE_COLUMNS])
+  })
+
+  it('(3b) adds the profile columns before the guardian columns when asked', () => {
+    const profileKeys = PROFILE_COLUMNS.map((column) => column.key)
+    const guardianKeys = GUARDIAN_COLUMNS.map((column) => column.key)
+    expect(buildRosterColumns(true, true).map((column) => column.key)).toEqual([
+      'number',
+      'name',
+      'lrn',
+      'gender',
+      'status',
+      ...profileKeys,
+      ...guardianKeys,
+    ])
+    expect(buildRosterColumns(false, true).map((column) => column.key)).toEqual([
+      'number',
+      'name',
+      'lrn',
+      'gender',
+      'status',
+      ...profileKeys,
+    ])
+  })
+})
+
+describe('hasProfileFields', () => {
+  it('(2b) tests key ownership, not truthiness', () => {
+    expect(hasProfileFields({ listedRows: [{ birth_date: null }], leftRows: [] })).toBe(true)
+    expect(hasProfileFields({ listedRows: [{ name: 'a' }], leftRows: [{ name: 'b' }] })).toBe(false)
+    expect(hasProfileFields(null)).toBe(false)
+  })
+})
+
+describe('calculateAge', () => {
+  it('(2c) counts full years and rejects bad input', () => {
+    const today = new Date(2026, 11, 15)
+    expect(calculateAge('2010-12-15', today)).toBe(16)
+    expect(calculateAge('2010-12-16', today)).toBe(15)
+    expect(calculateAge('2010-12-14', today)).toBe(16)
+    expect(calculateAge('future', today)).toBeNull()
+    expect(calculateAge(null, today)).toBeNull()
+    expect(calculateAge('2030-01-01', today)).toBeNull()
   })
 })
 
@@ -95,12 +140,16 @@ describe('buildRosterGroups numbering', () => {
 describe('buildRosterGroups row display', () => {
   it('(7) formats the row and copies guardian keys only when owned', () => {
     const plainRow = buildRosterGroups({ students: [buildRow({})] }).listedRows[0]
-    expect(plainRow).toMatchObject({ studentId: 1, name: 'Cruz, Ana B.', gender: 'Female', lrn: '123456789012' })
+    expect(plainRow).toMatchObject({ studentId: 1, name: 'Cruz, Ana B.', gender: 'Female', lrn: '123456789012', birthdate: '—', age: '—' })
     expect(plainRow.statusChip).toMatchObject({ label: 'Enrolled', colorClass: 'bg-success-soft text-success' })
     expect(Object.hasOwn(plainRow, 'guardian_name')).toBe(false)
 
     const emptyRow = buildRosterGroups({ students: [buildRow({ gender: 'x', lrn: null })] }).listedRows[0]
-    expect(emptyRow).toMatchObject({ gender: '—', lrn: '—' })
+    expect(emptyRow).toMatchObject({ gender: '—', lrn: '—', birthdate: '—', age: '—' })
+
+    const profileRow = buildRosterGroups({ students: [buildRow({ birth_date: '2010-05-14' })] }).listedRows[0]
+    expect(profileRow.birthdate).toBe('May 14, 2010')
+    expect(profileRow.age).toMatch(/^\d+$/)
 
     const guardianRow = buildRosterGroups({
       students: [buildRow({ guardian_name: 'Maria', guardian_relationship: null, guardian_contact: '0917' })],

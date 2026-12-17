@@ -115,6 +115,7 @@ export function buildAdvisoryBlock(advisoryResponse) {
     sectionText: buildSectionOptionLabel(section),
     adviserText: formatSectionAdviser(section),
     roomText: buildRoomLabel(section.room) || NO_VALUE_LABEL,
+    programText: pickText(section.program?.name),
     enrolledText: String(section.enrolled_count ?? 0),
     termNumber: advisorySection.term_number ?? null,
     scheduleRows,

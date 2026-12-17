@@ -13,10 +13,6 @@ import EmployeeContractsPanelView from '@/views/EmployeeContractsPanelView.vue'
 import EmployeeDocumentsPanelView from '@/views/EmployeeDocumentsPanelView.vue'
 import EmployeeHistoryPanelView from '@/views/EmployeeHistoryPanelView.vue'
 import EmployeeLinkUserModalView from '@/views/EmployeeLinkUserModalView.vue'
-import EmployeeLoansPanelView from '@/views/EmployeeLoansPanelView.vue'
-import EmployeePaySchedulePanelView from '@/views/EmployeePaySchedulePanelView.vue'
-import EmployeeRateChangeModalView from '@/views/EmployeeRateChangeModalView.vue'
-import EmployeeRecurringItemsPanelView from '@/views/EmployeeRecurringItemsPanelView.vue'
 import EmployeeSensitiveFieldsPanelView from '@/views/EmployeeSensitiveFieldsPanelView.vue'
 import EmployeeSeparateModalView from '@/views/EmployeeSeparateModalView.vue'
 import HrEmployeeFormModalView from '@/views/HrEmployeeFormModalView.vue'
@@ -28,35 +24,28 @@ import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import {
   buildEmployeeDeleteMessage,
   buildEmploymentRows,
-  buildPayRows,
   buildPersonalRows,
   buildUnlinkMessage,
   formatEmployeeName,
   getEmploymentStatusChip,
   isSeparatedEmployee,
 } from '@/utils/hrEmployeeDisplay.js'
-import { BANK_ACCOUNT_KEYS, GOVERNMENT_ID_KEYS } from '@/utils/sensitiveFieldDisplay.js'
+import { GOVERNMENT_ID_KEYS } from '@/utils/sensitiveFieldDisplay.js'
 
 const TAB_ID_PREFIX = 'employee-detail'
 const TAB_PERSONAL = 'personal'
 const TAB_EMPLOYMENT = 'employment'
 const TAB_GOVERNMENT_IDS = 'government-ids'
-const TAB_PAY = 'pay'
 const TAB_DOCUMENTS = 'documents'
 const TAB_CONTRACTS = 'contracts'
 const TAB_HISTORY = 'history'
-const TAB_RECURRING_ITEMS = 'recurring-items'
-const TAB_LOANS = 'loans'
 const TABS = Object.freeze([
   { key: TAB_PERSONAL, label: 'Personal' },
   { key: TAB_EMPLOYMENT, label: 'Employment' },
   { key: TAB_GOVERNMENT_IDS, label: 'Government IDs' },
-  { key: TAB_PAY, label: 'Pay' },
   { key: TAB_DOCUMENTS, label: 'Documents' },
   { key: TAB_CONTRACTS, label: 'Contracts' },
   { key: TAB_HISTORY, label: 'History' },
-  { key: TAB_RECURRING_ITEMS, label: 'Recurring items' },
-  { key: TAB_LOANS, label: 'Loans' },
 ])
 const HTTP_NOT_FOUND = 404
 const BACK_LABEL = 'Back to employees'
@@ -89,7 +78,6 @@ const reloadKey = ref(0)
 const isEditOpen = ref(false)
 const isLinkOpen = ref(false)
 const isSeparateOpen = ref(false)
-const isRateOpen = ref(false)
 const isUnlinkOpen = ref(false)
 const isDeleteOpen = ref(false)
 const isUnlinking = ref(false)
@@ -102,7 +90,6 @@ const isSeparated = computed(() => isSeparatedEmployee(employee.value))
 const statusChip = computed(() => getEmploymentStatusChip(employee.value?.employment_status))
 const personalRows = computed(() => (employee.value ? buildPersonalRows(employee.value) : []))
 const employmentRows = computed(() => (employee.value ? buildEmploymentRows(employee.value) : []))
-const payRows = computed(() => (employee.value ? buildPayRows(employee.value) : []))
 const unlinkMessage = computed(() => buildUnlinkMessage(employee.value))
 const deleteMessage = computed(() => buildEmployeeDeleteMessage(employee.value))
 
@@ -157,10 +144,6 @@ function handleLinked() {
 
 function handleSeparated() {
   closeAndReload(() => (isSeparateOpen.value = false))
-}
-
-function handleRateSaved() {
-  closeAndReload(() => (isRateOpen.value = false))
 }
 
 async function confirmUnlink() {
@@ -299,16 +282,6 @@ watch(
         <div v-if="activeTab === TAB_GOVERNMENT_IDS" v-bind="getPanelProps(TAB_GOVERNMENT_IDS)" class="px-4 py-4">
           <EmployeeSensitiveFieldsPanelView :employee="employee" :field-keys="GOVERNMENT_ID_KEYS" />
         </div>
-        <div v-if="activeTab === TAB_PAY" v-bind="getPanelProps(TAB_PAY)" class="space-y-4 px-4 py-4">
-          <div v-if="!isSeparated" class="flex justify-end">
-            <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isRateOpen = true">
-              Change rate
-            </button>
-          </div>
-          <HrEmployeeDetailFields :rows="payRows" />
-          <EmployeeSensitiveFieldsPanelView :employee="employee" :field-keys="BANK_ACCOUNT_KEYS" />
-          <EmployeePaySchedulePanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
-        </div>
         <div v-if="activeTab === TAB_DOCUMENTS" v-bind="getPanelProps(TAB_DOCUMENTS)">
           <EmployeeDocumentsPanelView
             :key="reloadKey"
@@ -325,12 +298,6 @@ watch(
             @download="downloadContract"
           />
         </div>
-        <div v-if="activeTab === TAB_RECURRING_ITEMS" v-bind="getPanelProps(TAB_RECURRING_ITEMS)">
-          <EmployeeRecurringItemsPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
-        </div>
-        <div v-if="activeTab === TAB_LOANS" v-bind="getPanelProps(TAB_LOANS)">
-          <EmployeeLoansPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
-        </div>
         <div v-if="activeTab === TAB_HISTORY" v-bind="getPanelProps(TAB_HISTORY)">
           <EmployeeHistoryPanelView :key="reloadKey" :employee-id="employee.id" />
         </div>
@@ -345,7 +312,6 @@ watch(
       @close="isSeparateOpen = false"
       @saved="handleSeparated"
     />
-    <EmployeeRateChangeModalView :is-open="isRateOpen" :employee="employee" @close="isRateOpen = false" @saved="handleRateSaved" />
 
     <ConfirmDialog
       :is-open="isUnlinkOpen"

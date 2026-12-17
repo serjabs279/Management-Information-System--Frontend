@@ -103,6 +103,7 @@ function buildAdvisoryResponse() {
         name: 'Rizal',
         grade_level: { id: 1, name: 'Grade 7' },
         room: ROOM,
+        program: { id: 2, code: 'STEM', name: 'Science, Technology, Engineering and Mathematics' },
         adviser: { id: 12, name: 'Ana Cruz' },
         enrolled_count: 31,
       },
@@ -125,6 +126,7 @@ describe('buildAdvisoryBlock', () => {
       sectionText: 'Grade 7 · Rizal',
       adviserText: 'Ana Cruz',
       roomText: 'Rm 101 · Main',
+      programText: 'Science, Technology, Engineering and Mathematics',
       enrolledText: '31',
       termNumber: null,
     })
